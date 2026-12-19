@@ -1,0 +1,38 @@
+{
+  "context": {
+    "apiVersion": "4.5.1",
+    "slot": 483565421
+  },
+  "value": {
+    "data": {
+      "parsed": {
+        "info": {
+          "isNative": true,
+          "mint": "So11111111111111111111111111111111111111112",
+          "owner": "F4qo92nuRSrxADD1LZrN2qDi9sZwwzqdLtTKh1Pcwjq3",
+          "rentExemptReserve": {
+            "amount": "754475",
+            "decimals": 9,
+            "uiAmount": 0.000754475,
+            "uiAmountString": "0.000754475"
+          },
+          "state": "initialized",
+          "tokenAmount": {
+            "amount": "57099482445",
+            "decimals": 9,
+            "uiAmount": 57.099482445,
+            "uiAmountString": "57.099482445"
+          }
+        },
+        "type": "account"
+      },
+      "program": "spl-token",
+      "space": 165
+    },
+    "executable": false,
+    "lamports": 57100236920,
+    "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "rentEpoch": 18446744073709551615,
+    "space": 165
+  }
+}

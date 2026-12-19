@@ -1,0 +1,110 @@
+{
+  "verified_creator_wallet": "FiRXNvGST9SFQKq1KzmXxyYD2BFDj8QyGhazhfvAX7uz",
+  "fee_sharing_config_pda": "G5qPNJkmgu4eKUTQuwgNicCxPBmKwk6uwMkpvobXrhCp",
+  "social_fee_pda": "FL8qnATMjjXbjDeYxUE3DdSDsXhmwMwKgkCnJGrJvDNN",
+  "fee_claimer_wallet": "De5f1AYp4Kj6JGvHf81RFXUCzwxrgYZbjmJTbhr5rEA5",
+  "unclaimed_fee_vault": "HxAWP6nxrbEZyFBmGVKB44VCe83zCgx2i5AArGeipkCk",
+  "creator_escrow_recipient": "8torN9gKpYwwwmm9SShYCRUfyChhnWJLJVKTfesJ3eXj",
+  "categories": [
+    {
+      "category": "creator_fee_revenue",
+      "amount_sol": "103.841440889",
+      "amount_usd": "6202.70",
+      "unclaimed_vault_sol_post_cutoff_snapshot": "57.099482445",
+      "unclaimed_vault_usd_est": "3445.38",
+      "tx_count": 7,
+      "evidence_signatures": [
+        "dhCuqRw4aQTGk5qD46Z9XtadUi27PjAt2U8idU1KfTztKoEoSogkcN6nDwKZhFsXCzm9S6FW4MwCcdsUykmu8DU",
+        "5oBm8bkBqCg5drNAP2wCqbKzJZ4yksyvm4mZVZydwR8npyDuPizgz2xoC8eh993X4VddX9F54zJBrLxw1mZhDXeK",
+        "3MS718b1ftFmCs791DTgmqVSvpgv7bNtcUs4Qh735dcbTvatoYwQBDhKTiCbXEguth2Evm7bLjtc32q1mGgbfbzZ",
+        "2fs2suLRHuDctjW8iauaRiASKaQFVBymbPu7yxWTTZoBhRh3tyKua1XxW99tarv1RYDKshFdEXNPxz4vAYazM1RE",
+        "3fa8NXbhzHFHmEDLNi3qScB5YPEixiVV3QbJNrStqVGdeiYrqWS9aKPYo6BscdYXjpSmF8KZHVzSueP3QAy3XQ24",
+        "qgu2ZKiR7arbgbuGdXdaMTaBiia5wem8QQaXJewVGdbAcWDkwJRoTxBMEmqg4otD6BvvCCZYEPj2sxxdFYAciiQ",
+        "5kKG1UUuqQcCRkzyRssCWi5cPUqpe3hFS4MG9Yxt6duBst8RjgiZeAahiR4JyZ4jKgKpqiokQNBJ716sSUTYBLdv"
+      ],
+      "verification_level": "ONCHAIN_VERIFIED",
+      "notes": "Strictly SixM-only sweeps (7 txs) into Social Fee PDA FL8qnA.. claimed by De5f1A..; excludes 8.915611 SOL from other tokens on the same PDA. Additional 57.099482 SOL observed unclaimed in PumpSwap fee vault HxAWP6.. at slot 483565421."
+    },
+    {
+      "category": "gross_token_sale_proceeds",
+      "amount_sol": "0",
+      "amount_usd": "0",
+      "tx_count": 0,
+      "evidence_signatures": [],
+      "verification_level": "ONCHAIN_VERIFIED",
+      "notes": "Creator wallet FiRXNv.. did NOT sell any SixM on-chain before cutoff. 9,999,999.999999 SixM transferred to self-owned escrow/lock account 8torN9.. at bt=1797705185 remained unmoved at cutoff."
+    },
+    {
+      "category": "token_acquisition_costs",
+      "amount_sol": "0.283080182",
+      "amount_usd": "17.03",
+      "tx_count": 1,
+      "evidence_signatures": [
+        "2p7uyEd4USsR3Ld1ceucgsvo2dC1PFFwFxu3p8xVG7FubYVDvmVwNgoYzJ19XdmAo63svKJ5Zti1j7KEzjPpKPsc"
+      ],
+      "verification_level": "ONCHAIN_VERIFIED",
+      "notes": "Initial BuyV2 of 10,000,000 SixM (1.0% supply) inside creation tx."
+    },
+    {
+      "category": "network_and_trading_expenses",
+      "amount_sol": "0.370863728",
+      "amount_usd": "22.31",
+      "tx_count": 3,
+      "evidence_signatures": [
+        "2p7uyEd4USsR3Ld1ceucgsvo2dC1PFFwFxu3p8xVG7FubYVDvmVwNgoYzJ19XdmAo63svKJ5Zti1j7KEzjPpKPsc",
+        "3sMoY4YvH25BhQoqBnWCcucKPrNxftarrd2rjKsQtsBW8ecrRAMabaSzwmuvzj7a7jMENLhze3k1AcVLejUFETjH",
+        "5n9KwX1dJ13t3e3vzHv8ebPe17vuwRVHZSrK1xB4LzgYenPAAjGTH6mZm6kQW87b71sJZaM8hxAxAGmwF4VTUkuW"
+      ],
+      "verification_level": "ONCHAIN_VERIFIED",
+      "notes": "Includes mint/ATA/config rent, Jito tip (0.006 SOL), and 0.353172 SOL escrow/lock setup fee."
+    },
+    {
+      "category": "liquidity_related_flows",
+      "amount_sol": "0",
+      "amount_usd": "0",
+      "tx_count": 0,
+      "evidence_signatures": [],
+      "verification_level": "ONCHAIN_VERIFIED",
+      "notes": "Liquidity migrated automatically by Pump.fun MigrateV2 from bonding curve (69.501142 SOL + 201,923,718.16 SixM to PumpSwap; 100% LP locked/burned per RugCheck)."
+    },
+    {
+      "category": "realized_pnl",
+      "amount_sol": "103.187496979",
+      "amount_usd": "6163.36",
+      "tx_count": 10,
+      "evidence_signatures": [
+        "dhCuqRw4aQTGk5qD46Z9XtadUi27PjAt2U8idU1KfTztKoEoSogkcN6nDwKZhFsXCzm9S6FW4MwCcdsUykmu8DU",
+        "5oBm8bkBqCg5drNAP2wCqbKzJZ4yksyvm4mZVZydwR8npyDuPizgz2xoC8eh993X4VddX9F54zJBrLxw1mZhDXeK",
+        "3MS718b1ftFmCs791DTgmqVSvpgv7bNtcUs4Qh735dcbTvatoYwQBDhKTiCbXEguth2Evm7bLjtc32q1mGgbfbzZ",
+        "2fs2suLRHuDctjW8iauaRiASKaQFVBymbPu7yxWTTZoBhRh3tyKua1XxW99tarv1RYDKshFdEXNPxz4vAYazM1RE",
+        "3fa8NXbhzHFHmEDLNi3qScB5YPEixiVV3QbJNrStqVGdeiYrqWS9aKPYo6BscdYXjpSmF8KZHVzSueP3QAy3XQ24",
+        "qgu2ZKiR7arbgbuGdXdaMTaBiia5wem8QQaXJewVGdbAcWDkwJRoTxBMEmqg4otD6BvvCCZYEPj2sxxdFYAciiQ",
+        "5kKG1UUuqQcCRkzyRssCWi5cPUqpe3hFS4MG9Yxt6duBst8RjgiZeAahiR4JyZ4jKgKpqiokQNBJ716sSUTYBLdv"
+      ],
+      "verification_level": "ONCHAIN_VERIFIED",
+      "notes": "Net realized cash flow across verified SixM creator fee revenue claimed via Social Fee PDA minus creation/acquisition/setup costs (excludes unclaimed 57.10 SOL vault and unrealized 10M token escrow)."
+    },
+    {
+      "category": "unrealized_holdings",
+      "amount_sol": "28.612444",
+      "amount_usd": "1726.47",
+      "tx_count": 1,
+      "evidence_signatures": [
+        "5n9KwX1dJ13t3e3vzHv8ebPe17vuwRVHZSrK1xB4LzgYenPAAjGTH6mZm6kQW87b71sJZaM8hxAxAGmwF4VTUkuW"
+      ],
+      "verification_level": "ONCHAIN_VERIFIED",
+      "notes": "9,999,999.999999 SixM held in self-owned escrow/lock token account 8torN9gKpYwwwmm9SShYCRUfyChhnWJLJVKTfesJ3eXj at cutoff."
+    },
+    {
+      "category": "unattributed_transfers",
+      "amount_sol": "0.404087975",
+      "amount_usd": "24.18",
+      "tx_count": 1,
+      "evidence_signatures": [
+        "MAEL1hzoLbBsbPngJDNbtcLavK3EaVpHyYb1itXrQ9abhEEz3U1arQJACncB3ZYhAR6Jh1WGQ53BR6Sh5wiZm7q"
+      ],
+      "verification_level": "ONCHAIN_VERIFIED",
+      "notes": "0.404088 SOL withdrawn from creator wallet to AmhNVheFCYMy7yREeXcQT7znvqhwgz6BqtWWjXvt42az at bt=1797707059 (purpose/beneficial owner unverified)."
+    }
+  ]
+}

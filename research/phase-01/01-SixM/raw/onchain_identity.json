@@ -1,0 +1,98 @@
+{
+  "fetched_utc": "2026-12-19T22:07:53Z",
+  "mint_info": {
+    "context": {
+      "apiVersion": "4.5.1",
+      "slot": 483562651
+    },
+    "value": {
+      "data": {
+        "parsed": {
+          "info": {
+            "decimals": 6,
+            "extensions": [
+              {
+                "extension": "metadataPointer",
+                "state": {
+                  "authority": null,
+                  "metadataAddress": "HHZ7Mq8rGp8jSeFHqAB7KeC2RY3hzWfjsueGsJ6rpump"
+                }
+              },
+              {
+                "extension": "tokenMetadata",
+                "state": {
+                  "additionalMetadata": [],
+                  "mint": "HHZ7Mq8rGp8jSeFHqAB7KeC2RY3hzWfjsueGsJ6rpump",
+                  "name": "SixM",
+                  "symbol": "SixM",
+                  "updateAuthority": null,
+                  "uri": "https://ipfs.io/ipfs/bafkreigr7s5fnaqmiazmgpcddfapcktpjr3sdtpfjnbem64e5sjayikupy"
+                }
+              }
+            ],
+            "freezeAuthority": null,
+            "isInitialized": true,
+            "mintAuthority": null,
+            "supply": "984313205547590"
+          },
+          "type": "mint"
+        },
+        "program": "spl-token-2022",
+        "space": 406
+      },
+      "executable": false,
+      "lamports": 1375050,
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "rentEpoch": 18446744073709551615,
+      "space": 406
+    }
+  },
+  "bonding_curve_info": {
+    "context": {
+      "apiVersion": "4.5.1",
+      "slot": 483562651
+    },
+    "value": {
+      "data": [
+        "F7f4N2DYrGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAxqR+jQMAAeAcVkKW4P6sszp1eujykQN3XXN9AQ+psD2WlgFdG/IVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACsI/wGAAAAMNmCoYYEAABYC9h8AAAAAKSl0RwAAAAA2qAoxAtMKwWM2Si7zKqpZ8LOk4QT+hOdNKK4dCReV7k=",
+        "base64"
+      ],
+      "executable": false,
+      "lamports": 860050,
+      "owner": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "rentEpoch": 18446744073709551615,
+      "space": 206
+    }
+  },
+  "pool_info": {
+    "context": {
+      "apiVersion": "4.5.1",
+      "slot": 483562652
+    },
+    "value": {
+      "data": [
+        "8ZptBBGxbbz/AADQAU81aVPQ4zW6LXurFOF12W1ZtjpTD25fdIdsnt9KdPH4lxrPqanx75kVq62VkhUTTW/2ANqqaEeJUn2Oz/c/BpuIV/6rgYT7aH9jRhjANdrEOdwa6ztVmKDwAAAAAAF5Gp9GjsQr2J1jdMwzVVW1ghFG7l8b0TywzI2knX0hUSncW+kIp3gwgKa2pUYXvH4QnkMjbsi/ufU45C4iGfFQk1Hmyd1KWG0UI9LVAgaDeGhi1gD9vHWwgdpeSkLzW2OanWtZ0AMAAOAcVkKW4P6sszp1eujykQN3XXN9AQ+psD2WlgFdG/IVAABrv1jyAwAAAAAAAAAAAAAAAAAAAAAAAAAAANBDJQEAAAAAUD+gJAAAAAAAAAAAAAAAAAAAAAAAAA==",
+        "base64"
+      ],
+      "executable": false,
+      "lamports": 1104675,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "rentEpoch": 18446744073709551615,
+      "space": 301
+    }
+  },
+  "token_supply": {
+    "context": {
+      "apiVersion": "4.5.1",
+      "slot": 483562663
+    },
+    "value": {
+      "amount": "984313205547590",
+      "decimals": 6,
+      "uiAmount": 984313205.54759,
+      "uiAmountString": "984313205.54759"
+    }
+  },
+  "largest_accounts": null,
+  "largest_accounts_parsed": {}
+}

@@ -1,0 +1,36 @@
+{
+  "real_creator": {
+    "context": {
+      "apiVersion": "4.5.1",
+      "slot": 483564963
+    },
+    "value": {
+      "data": [
+        "",
+        "base64"
+      ],
+      "executable": false,
+      "lamports": 93284715,
+      "owner": "11111111111111111111111111111111",
+      "rentEpoch": 18446744073709551615,
+      "space": 0
+    }
+  },
+  "fee_recipient": {
+    "context": {
+      "apiVersion": "4.5.1",
+      "slot": 483564961
+    },
+    "value": {
+      "data": [
+        "i2A1ESqpzpb9AQkAAAAzNjcwNTc2ODkCmQDMQBoAAACu2yZrAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+        "base64"
+      ],
+      "executable": false,
+      "lamports": 790525,
+      "owner": "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ",
+      "rentEpoch": 18446744073709551615,
+      "space": 179
+    }
+  }
+}

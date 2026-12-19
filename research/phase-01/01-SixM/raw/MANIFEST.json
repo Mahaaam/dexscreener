@@ -1,0 +1,209 @@
+{
+  "generated_utc": "2026-12-19T22:41:57Z",
+  "files": [
+    {
+      "filename": "boost_vault_info.json",
+      "size_bytes": 88,
+      "sha256": "1cf48400ad101a32bd7b31d538c7376432641707c1f300cf9333d39d0ddf6744"
+    },
+    {
+      "filename": "creator_accounts_info.json",
+      "size_bytes": 936,
+      "sha256": "2b368e4ab698db0563fac6f1e9828ba8fe9dce3250e4e3b887d0bac38b8c7124"
+    },
+    {
+      "filename": "creator_recip_info.json",
+      "size_bytes": 799,
+      "sha256": "59ff76d8ae37b783c9cac822c9b6071e2e9aa5efe7347c1148f7cad69f71f561"
+    },
+    {
+      "filename": "dexscreener_token.json",
+      "size_bytes": 8858,
+      "sha256": "a4b1d498f25460eeebb91034e0b590b17180065a955b6d4b976569bed1f94e5e"
+    },
+    {
+      "filename": "fee_vault_info.json",
+      "size_bytes": 977,
+      "sha256": "6cb48c0750bbfc2cf05f6c42af5643a1743f6540dfe001fa46c42fd1b449f65e"
+    },
+    {
+      "filename": "geckoterminal_ohlcv_1m.json",
+      "size_bytes": 24207,
+      "sha256": "4890dfc4c3cf51e5856c2c0bee8a54ea0b546990b177f57e36bfa304b0d752ac"
+    },
+    {
+      "filename": "geckoterminal_pool.json",
+      "size_bytes": 1788,
+      "sha256": "fd1eb24f815aec4aad98413ebc7e3a6cd64b1fb38d4bed65680659b1e7aad108"
+    },
+    {
+      "filename": "geckoterminal_trades.json",
+      "size_bytes": 272,
+      "sha256": "fe01ad53fdd7d0cfad305454076eac66eb2621cb75eea3d52130e35f2b7a2542"
+    },
+    {
+      "filename": "key_txs_verified.json",
+      "size_bytes": 472360,
+      "sha256": "a868e6757bbb9953a903ceb93f4f1a8d3e47b4174d0f3d93672e5a82bcb73fde"
+    },
+    {
+      "filename": "onchain_identity.json",
+      "size_bytes": 3142,
+      "sha256": "d722fed1db313baab68ad6032db5b657ea7a25b7c3005d009a6c54c8fd27d20e"
+    },
+    {
+      "filename": "pagination_meta.json",
+      "size_bytes": 161,
+      "sha256": "52b13ea302ec1a7e69b429e1f8fba10c03424d86a05c9ca128813167e2eedf5e"
+    },
+    {
+      "filename": "rugcheck_report.json",
+      "size_bytes": 15402,
+      "sha256": "1ed53f1d2bab2fe0aea3ab9ce44a9229db11b42e14676b5cdbf2860841d30d3d"
+    },
+    {
+      "filename": "sigs_bonding_curve.json.gz",
+      "size_bytes": 2334180,
+      "sha256": "9c8a3ce4e3d0e042f8dfc702bc4df134024d2184340f1da2b214d9f0e837aedd"
+    },
+    {
+      "filename": "sigs_boost_vault.json",
+      "size_bytes": 8840,
+      "sha256": "8a336bd139f480d583cbe33eea234b27f0c76d325226afcff25e69ef79fa57a9"
+    },
+    {
+      "filename": "sigs_creator.json",
+      "size_bytes": 21160,
+      "sha256": "d0d0ecc8cc67aa65124525dd847695679b53c3c929e44023c590286fae8c00d0"
+    },
+    {
+      "filename": "sigs_creator_recip.json",
+      "size_bytes": 237,
+      "sha256": "a523207ee4f0271961595e7ae5c6f0af16d0202e545b105232e6f4b576771c3c"
+    },
+    {
+      "filename": "sigs_fee_recipient.json",
+      "size_bytes": 4276,
+      "sha256": "3f43874ff273d128050d1132198a2da384f65f3162eb49c08866ad0571f8aedb"
+    },
+    {
+      "filename": "sigs_pumpswap_pool.json.gz",
+      "size_bytes": 29403229,
+      "sha256": "2e42ead532353c8f77784391f24dbb0a2cd9f504731cdd450ee1afd047b61abf"
+    },
+    {
+      "filename": "sigs_real_creator.json",
+      "size_bytes": 8820,
+      "sha256": "4e45f3ff7ec5c810757dcf88ead0d65ab125409dd40282033e250571c9073834"
+    },
+    {
+      "filename": "tx_boost_vault.jsonl",
+      "size_bytes": 377843,
+      "sha256": "d1b2fb1a105c8243b82b5241b107dc5723fe4545215e432ebf4d9caa20ba75df"
+    },
+    {
+      "filename": "tx_creator.jsonl",
+      "size_bytes": 420856,
+      "sha256": "8f610fa593eb5ca9a07b5010358aa6e491275edb4cc49f591aff00f242aa2b89"
+    },
+    {
+      "filename": "tx_creator_recip.jsonl",
+      "size_bytes": 12377,
+      "sha256": "f0d857f6fecdc498e158242b74715ab3ced44f834938ade26c7148ffd5b9a1bc"
+    },
+    {
+      "filename": "tx_fee_recipient.jsonl",
+      "size_bytes": 199078,
+      "sha256": "99520d66ee6a464ff73c773bbeff62c88dd6d046958d2636218f45efc7ed50db"
+    },
+    {
+      "filename": "tx_full_sample.jsonl.gz",
+      "size_bytes": 3186337,
+      "sha256": "eceb2f0f833e2c2b5e6a1cc73ebfb04c232390088360066ff98d4d34870a5e3d"
+    },
+    {
+      "filename": "tx_pool_slot0.json",
+      "size_bytes": 436575,
+      "sha256": "514a3bf57ff1403308def89adef970a4d5b76c60dbfeef2006719a8814a3680a"
+    },
+    {
+      "filename": "tx_real_creator.jsonl",
+      "size_bytes": 213942,
+      "sha256": "69f094971e2aa770051450bd5a9c6904654b26cdc555b78f5ec258b2238f3a49"
+    },
+    {
+      "filename": "web_search.json",
+      "size_bytes": 18770,
+      "sha256": "e342abf8b2aee38ad77a60b814349f44360f2bd91e5c932f22095fce152cb172"
+    }
+  ],
+  "binary_storage": {
+    "reason": "GitHub MCP accepts text content only and rejects requests >~5 MB; binaries stored as base64 (.b64); base64 over 3 MB split into ordered .chunkNNN parts. Run REASSEMBLY.sh in research/phase-01/01-SixM to restore and verify SHA-256.",
+    "files": [
+      {
+        "file": "raw/tx_full_sample.jsonl.gz",
+        "stored_as": "raw/tx_full_sample.jsonl.gz.b64.chunk000..001",
+        "bytes": 3186337,
+        "sha256": "eceb2f0f833e2c2b5e6a1cc73ebfb04c232390088360066ff98d4d34870a5e3d"
+      },
+      {
+        "file": "raw/sigs_bonding_curve.json.gz",
+        "stored_as": "raw/sigs_bonding_curve.json.gz.b64.chunk000..001",
+        "bytes": 2334180,
+        "sha256": "9c8a3ce4e3d0e042f8dfc702bc4df134024d2184340f1da2b214d9f0e837aedd"
+      },
+      {
+        "file": "evidence/02_minute_volume_and_census.png",
+        "stored_as": "evidence/02_minute_volume_and_census.png.b64",
+        "bytes": 90478,
+        "sha256": "d67185f29737941eaa1f6428a7c91f4ade7d959278b39a622ef87915c5554aa2"
+      },
+      {
+        "file": "evidence/03_protocol_boost_buybacks.png",
+        "stored_as": "evidence/03_protocol_boost_buybacks.png.b64",
+        "bytes": 101361,
+        "sha256": "f52b0433209d7f4bfbbdab12c1e2f1d09002e83ad70a3b5b53c9b64dec39587c"
+      },
+      {
+        "file": "evidence/05_actor_categories_and_bot_metrics.png",
+        "stored_as": "evidence/05_actor_categories_and_bot_metrics.png.b64",
+        "bytes": 93601,
+        "sha256": "fd9ff91e2e55d3d1845bf0ea20977295390d08882afd6d1a6b73ca67fd764a21"
+      },
+      {
+        "file": "evidence/04_creator_financials_and_holders.png",
+        "stored_as": "evidence/04_creator_financials_and_holders.png.b64",
+        "bytes": 113578,
+        "sha256": "4ae4b5210e666a5dc901e37ed1bd7a55c0a272bcb830ea1973bc4b6337ef44cc"
+      },
+      {
+        "file": "evidence/01_price_mcap_drawdown.png",
+        "stored_as": "evidence/01_price_mcap_drawdown.png.b64",
+        "bytes": 178977,
+        "sha256": "0bf0b38bd8e95fa97c74b9d34e0f601d1d19772c0fe88b029965397bf0cf5ef3"
+      },
+      {
+        "file": "excel/01_SixM_Forensic_Research.xlsx",
+        "stored_as": "excel/01_SixM_Forensic_Research.xlsx.b64",
+        "bytes": 482771,
+        "sha256": "8404b9b5272bb72d8efdde7cb92ef5bd378de99325a88d03291a83c07497a434"
+      },
+      {
+        "file": "reports/01_SixM_Research_Report_FA.pdf",
+        "stored_as": "reports/01_SixM_Research_Report_FA.pdf.b64",
+        "bytes": 859299,
+        "sha256": "b62b2466f0068eedf959160c286d496b987ca99ac5c78ca169d876315b6c5fce"
+      }
+    ]
+  },
+  "not_pushed_to_github": [
+    {
+      "file": "raw/sigs_pumpswap_pool.json.gz",
+      "bytes": 29403229,
+      "sha256": "2e42ead532353c8f77784391f24dbb0a2cd9f504731cdd450ee1afd047b61abf",
+      "base64_bytes_estimate": 39204308,
+      "reason": "29.4 MB gzip (~39 MB base64) would need ~12 additional <3.5 MB commits via the text-only GitHub MCP; kept in local research cache only. Contents: full PumpSwap pool signature census (388,726 sigs <= cutoff plus excluded post-cutoff sigs). Derived counts are in raw/pagination_meta.json, processed/data_quality_reconciliation.json and summary.json.",
+      "local_path": "/workspace/solana-intel/research/phase-01/01-SixM/raw/sigs_pumpswap_pool.json.gz"
+    }
+  ]
+}

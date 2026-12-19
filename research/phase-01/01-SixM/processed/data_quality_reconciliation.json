@@ -1,0 +1,50 @@
+{
+  "research_start_utc": "2026-12-19T22:01:30Z",
+  "research_cutoff_utc": "2026-12-19T21:56:00Z",
+  "research_cutoff_tehran": "2026-12-20T01:26:00+03:30",
+  "research_cutoff_unix": 1797717360,
+  "earliest_recovered_tx_utc": "2026-12-19T18:26:50Z",
+  "latest_recovered_tx_utc": "2026-12-19T21:55:51Z",
+  "signature_census": {
+    "bonding_curve_total_le_cutoff": 31222,
+    "bonding_curve_ok": 18809,
+    "bonding_curve_failed": 12413,
+    "bonding_curve_post_cutoff_excluded": 0,
+    "bonding_curve_pagination_complete": true,
+    "pumpswap_pool_total_le_cutoff": 388726,
+    "pumpswap_pool_ok": 170389,
+    "pumpswap_pool_failed": 218337,
+    "pumpswap_pool_post_cutoff_excluded": 2879,
+    "pumpswap_pool_pagination_complete": true,
+    "creator_total_le_cutoff": 37,
+    "creator_pagination_complete": true,
+    "social_fee_pda_total_le_cutoff": 18,
+    "social_fee_pda_pagination_complete": true,
+    "boost_vault_total_le_cutoff": 34,
+    "boost_vault_pagination_complete": true
+  },
+  "full_tx_decoding": {
+    "unique_full_txs_decoded_le_cutoff": 1347,
+    "total_decoded_events": 691,
+    "executed_swap_events": 520,
+    "failed_txs_decoded": 54,
+    "null_or_missing_txs": 0,
+    "fetch_errors": 21,
+    "post_cutoff_txs_excluded": 0,
+    "dedup_removed": 0,
+    "tx_status_counts": {
+      "SUCCESS": 1293,
+      "FAILED": 54
+    },
+    "coverage_pct_of_ok_sigs": 0.712
+  },
+  "reconciliation": {
+    "dexscreener_pumpswap_buys_h24": 12667,
+    "dexscreener_pumpswap_sells_h24": 10890,
+    "dexscreener_pumpswap_vol_usd_h24": 961724.74,
+    "geckoterminal_1m_ohlcv_candles": 196,
+    "geckoterminal_1m_ohlcv_vol_usd": 1048112.72,
+    "reconciliation_gap_note": "On-chain PumpSwap pool has 170,389 succeeded signatures vs ~23,461 DexScreener trades because >80% of succeeded on-chain transactions touching the pool are zero-swap arbitrage checks, non-economic housekeeping, or sub-cent micro-routed legs filtered by DexScreener."
+  },
+  "completion_classification": "VERIFIED_PARTIAL"
+}

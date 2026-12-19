@@ -1,0 +1,30 @@
+{
+  "pumpswap_census_total_le_cutoff": 388726,
+  "pumpswap_census_failed": 218337,
+  "pumpswap_failure_rate_pct": 56.17,
+  "bonding_curve_census_total_le_cutoff": 31222,
+  "bonding_curve_census_failed": 12413,
+  "bonding_curve_failure_rate_pct": 39.76,
+  "pumpswap_unique_slots": 26239,
+  "pumpswap_multi_tx_slots": 19410,
+  "pumpswap_txs_in_multi_tx_slots": 381897,
+  "pumpswap_same_slot_share_pct": 98.24,
+  "pumpswap_max_txs_in_single_slot": 350,
+  "decoded_executed_swaps": 520,
+  "decoded_protocol_buybacks": 28,
+  "decoded_routed_swaps": 175,
+  "decoded_shared_signer_swaps": 201,
+  "failed_error_breakdown_sample": {
+    "{\"InstructionError\": [0, {\"Custom\": 1}]}": 11,
+    "{\"InstructionError\": [2, {\"Custom\": 6004}]}": 6,
+    "{\"InstructionError\": [0, {\"Custom\": 2768240640}]}": 6,
+    "{\"InstructionError\": [1, {\"Custom\": 6040}]}": 3,
+    "{\"InstructionError\": [0, {\"Custom\": 3}]}": 2,
+    "{\"InstructionError\": [3, {\"Custom\": 3}]}": 2,
+    "{\"InstructionError\": [1, {\"Custom\": 3}]}": 1,
+    "{\"InstructionError\": [0, {\"Custom\": 43493}]}": 1,
+    "{\"InstructionError\": [0, {\"Custom\": 7}]}": 1,
+    "{\"InstructionError\": [4, {\"Custom\": 7101}]}": 1
+  },
+  "methodology_note": "Same-slot clustering (95%+ of pool txs occur in multi-tx slots) and 56.17% PumpSwap failure rate are strong on-chain indicators of heavy MEV/arbitrage/sniper bot competition, not necessarily wash trading."
+}
