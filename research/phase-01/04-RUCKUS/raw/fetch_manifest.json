@@ -1,0 +1,38 @@
+{
+  "fetched_utc": "2026-12-19T22:36:53Z",
+  "mint": "9uNx3spzxySEvdqaBcVjuB46weTAruskQUKVkxyXpump",
+  "pool": "2urcbyRgXM94z44ZCmgmUqJULHFkPeQGu4jEoP22M7vW",
+  "bonding_curve": "87sgSNfLUsou7tAsY6AXtRXtZNypBvttr5Za3pNcENqv",
+  "creator": "EArQZbNCTQ8JDHNbCsoFVJK9qESqeiHguGtTSuT8kAXR",
+  "cutoff_unix": 1797717360,
+  "creation_unix": 1797704758,
+  "pagination_complete": {
+    "mint": true,
+    "pool": true,
+    "creator": true
+  },
+  "signature_census": {
+    "mint_total": 81258,
+    "mint_in_cutoff": 81242,
+    "mint_post_cutoff_excluded": 16,
+    "pool_total": 7058,
+    "pool_in_cutoff": 7041,
+    "pool_in_cutoff_ok": 3358,
+    "pool_in_cutoff_fail": 3683,
+    "pool_post_cutoff_excluded": 17,
+    "bc_only_in_cutoff": 74215,
+    "bc_only_ok": 64703,
+    "bc_only_fail": 9512,
+    "creator_sigs_total": 732,
+    "creator_in_cutoff": 732
+  },
+  "tx_fetch_summary": {
+    "queued": 5072,
+    "fetched_ok": 5072,
+    "fetched_err": 0,
+    "fetched_null": 0,
+    "elapsed_s": 1039.2
+  },
+  "sol_usd_reference": {
+    "creation": [
+      
