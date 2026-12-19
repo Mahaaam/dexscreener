@@ -22,11 +22,11 @@
   "categories": [
     {
       "category": "1_creator_fee_revenue",
-      "amount_sol": "6.856958609",
-      "amount_usd": "410.92063652189",
-      "tx_count": 24,
+      "amount_sol": "1.009635623",
+      "amount_usd": "60.436115",
+      "tx_count": 20,
       "verification_level": "ONCHAIN_VERIFIED",
-      "notes": "Verified sweep_creator_fee events on Pump.fun/PumpSwap (swept to creator fee vault/wallet)"
+      "notes": "Review 03 deduplicated SANTARALLY-only creator fees: 0.752838843 SOL (4 PumpSwap SweepCreatorFee txs) + 0.092376696 SOL (1 Pump.fun BC SweepCreatorFee tx 2DmdvgvP..) + 0.164420084 SOL (15 direct BC trade inflows). Excluded cross-pool duplicates & unrelated positive balance deltas from prior 6.856958609 SOL figure."
     },
     {
       "category": "2_gross_token_sale_proceeds",
@@ -62,11 +62,11 @@
     },
     {
       "category": "6_realized_pnl",
-      "amount_sol": "66.018961956",
-      "amount_usd": "3956.78313942123",
-      "tx_count": 71,
+      "amount_sol": "60.171638970",
+      "amount_usd": "3606.298618",
+      "tx_count": 67,
       "verification_level": "DERIVED",
-      "notes": "Gross sales + verified creator fee sweeps - acquisition cost - network fees (trading fees already net in sale proceeds)"
+      "notes": "Gross sales (89.162753346) + deduplicated SANTARALLY creator fees (1.009635623) - acquisition cost (29.999999999) - network fees (0.000750000)"
     },
     {
       "category": "7_unrealized_holdings",
@@ -90,132 +90,60 @@
       "signature": "2jUq7jiEqjuZuivWiLJ5g6jXLPZego2rSq23KYUQ3uCdQGd5A1pUjYyu6tVZ4rJHZfg2m1MvupwLXJHds2K2YV49",
       "utc": "2026-12-19T19:19:50Z",
       "platform": "PumpSwap",
-      "lamports": 342821395,
-      "sol": "0.342821395",
-      "usd": "20.51786049075",
+      "lamports": 328906623,
+      "sol": "0.328906623",
+      "usd": "19.685061",
       "direct_to_creator": false,
       "recipients": [
-        "RJghFLdYcm8hY6obXP5nUFgZHqezc5HTdynENoBCodh",
-        "A3cm36KqisUXVTSRCK6VQ7kvXLene4gsbQedhcd5MujQ"
-      ]
-    },
-    {
-      "signature": "2jUq7jiEqjuZuivWiLJ5g6jXLPZego2rSq23KYUQ3uCdQGd5A1pUjYyu6tVZ4rJHZfg2m1MvupwLXJHds2K2YV49",
-      "utc": "2026-12-19T19:19:50Z",
-      "platform": "PumpSwap",
-      "lamports": 342821395,
-      "sol": "0.342821395",
-      "usd": "20.51786049075",
-      "direct_to_creator": false,
-      "recipients": [
-        "RJghFLdYcm8hY6obXP5nUFgZHqezc5HTdynENoBCodh",
-        "A3cm36KqisUXVTSRCK6VQ7kvXLene4gsbQedhcd5MujQ"
-      ]
-    },
-    {
-      "signature": "2jUq7jiEqjuZuivWiLJ5g6jXLPZego2rSq23KYUQ3uCdQGd5A1pUjYyu6tVZ4rJHZfg2m1MvupwLXJHds2K2YV49",
-      "utc": "2026-12-19T19:19:50Z",
-      "platform": "PumpSwap",
-      "lamports": 342821395,
-      "sol": "0.342821395",
-      "usd": "20.51786049075",
-      "direct_to_creator": false,
-      "recipients": [
-        "RJghFLdYcm8hY6obXP5nUFgZHqezc5HTdynENoBCodh",
-        "A3cm36KqisUXVTSRCK6VQ7kvXLene4gsbQedhcd5MujQ"
+        "BtGu9prRnRY5zfBzthhLQ9rpmjJpE8SAcG4EzBnc45gL"
       ]
     },
     {
       "signature": "2DmdvgvPQdvHXUm9ndGQrHzoyJF1AvBHnsCXSu97BsXJ4NDAyvHU647ET1b42YTAgtxa6eaeAt5WtVwvT9tETe5g",
       "utc": "2026-12-19T19:20:04Z",
       "platform": "Pump.fun",
-      "lamports": 595681857,
-      "sol": "0.595681857",
-      "usd": "35.69325687144",
+      "lamports": 92376696,
+      "sol": "0.092376696",
+      "usd": "5.535212",
       "direct_to_creator": false,
       "recipients": [
-        "4MwyhDLmKumFYfMxdWDxPyyHWKikJQGN1PzhdNdcn2hA",
-        "FcHkRzW7egH7URz6B8WmPqTbrraVw26eg3geQ1U1gBDf",
-        "Fso3Ggq2Um1pQT6Uzq8wDicgRh62vANYZUT8uqJd2fXh",
-        "HBoWVh3a6rWWJw3ssATYK2XosF6b1KNXfvVhiwjhfZdY"
-      ]
-    },
-    {
-      "signature": "2DmdvgvPQdvHXUm9ndGQrHzoyJF1AvBHnsCXSu97BsXJ4NDAyvHU647ET1b42YTAgtxa6eaeAt5WtVwvT9tETe5g",
-      "utc": "2026-12-19T19:20:04Z",
-      "platform": "Pump.fun",
-      "lamports": 595681857,
-      "sol": "0.595681857",
-      "usd": "35.69325687144",
-      "direct_to_creator": false,
-      "recipients": [
-        "4MwyhDLmKumFYfMxdWDxPyyHWKikJQGN1PzhdNdcn2hA",
-        "FcHkRzW7egH7URz6B8WmPqTbrraVw26eg3geQ1U1gBDf",
-        "Fso3Ggq2Um1pQT6Uzq8wDicgRh62vANYZUT8uqJd2fXh",
-        "HBoWVh3a6rWWJw3ssATYK2XosF6b1KNXfvVhiwjhfZdY"
-      ]
-    },
-    {
-      "signature": "2DmdvgvPQdvHXUm9ndGQrHzoyJF1AvBHnsCXSu97BsXJ4NDAyvHU647ET1b42YTAgtxa6eaeAt5WtVwvT9tETe5g",
-      "utc": "2026-12-19T19:20:04Z",
-      "platform": "Pump.fun",
-      "lamports": 595681857,
-      "sol": "0.595681857",
-      "usd": "35.69325687144",
-      "direct_to_creator": false,
-      "recipients": [
-        "4MwyhDLmKumFYfMxdWDxPyyHWKikJQGN1PzhdNdcn2hA",
-        "FcHkRzW7egH7URz6B8WmPqTbrraVw26eg3geQ1U1gBDf",
-        "Fso3Ggq2Um1pQT6Uzq8wDicgRh62vANYZUT8uqJd2fXh",
-        "HBoWVh3a6rWWJw3ssATYK2XosF6b1KNXfvVhiwjhfZdY"
+        "4MwyhDLmKumFYfMxdWDxPyyHWKikJQGN1PzhdNdcn2hA"
       ]
     },
     {
       "signature": "5ByUvoWA2LmW1WUguK5YdJtgcWxC3NpkQztiZYDPzzjtYQkCcYjACDGizGNLT76yq4vwyvPPsUrCTMrtwb2SkEkN",
       "utc": "2026-12-19T19:24:54Z",
       "platform": "PumpSwap",
-      "lamports": 423046401,
-      "sol": "0.423046401",
-      "usd": "25.33201849188",
+      "lamports": 422415070,
+      "sol": "0.422415070",
+      "usd": "25.294214",
       "direct_to_creator": false,
       "recipients": [
-        "RJghFLdYcm8hY6obXP5nUFgZHqezc5HTdynENoBCodh"
-      ]
-    },
-    {
-      "signature": "5ByUvoWA2LmW1WUguK5YdJtgcWxC3NpkQztiZYDPzzjtYQkCcYjACDGizGNLT76yq4vwyvPPsUrCTMrtwb2SkEkN",
-      "utc": "2026-12-19T19:24:54Z",
-      "platform": "Pump.fun",
-      "lamports": 423046401,
-      "sol": "0.423046401",
-      "usd": "25.33201849188",
-      "direct_to_creator": false,
-      "recipients": [
-        "RJghFLdYcm8hY6obXP5nUFgZHqezc5HTdynENoBCodh"
-      ]
-    },
-    {
-      "signature": "5ByUvoWA2LmW1WUguK5YdJtgcWxC3NpkQztiZYDPzzjtYQkCcYjACDGizGNLT76yq4vwyvPPsUrCTMrtwb2SkEkN",
-      "utc": "2026-12-19T19:24:54Z",
-      "platform": "PumpSwap",
-      "lamports": 423046401,
-      "sol": "0.423046401",
-      "usd": "25.33201849188",
-      "direct_to_creator": false,
-      "recipients": [
-        "RJghFLdYcm8hY6obXP5nUFgZHqezc5HTdynENoBCodh"
+        "BtGu9prRnRY5zfBzthhLQ9rpmjJpE8SAcG4EzBnc45gL"
       ]
     },
     {
       "signature": "2QBgSt2var8CymJNxfVYU9o8QTbvBtGSML7XwSSa7mz5JHeWgqxnRGeqUh8qHPY3QCgPWJdJesaBTrRjZBapHB5o",
       "utc": "2026-12-19T19:33:41Z",
-      "platform": "Pump.fun",
-      "lamports": 1352224,
-      "sol": "0.001352224",
-      "usd": "0.08107935104",
+      "platform": "PumpSwap",
+      "lamports": 1347874,
+      "sol": "0.001347874",
+      "usd": "0.080819",
       "direct_to_creator": false,
       "recipients": [
-        "RJghFLdYcm8hY6obXP5nUFgZHqezc5HTdynENoBCodh"
+        "BtGu9prRnRY5zfBzthhLQ9rpmjJpE8SAcG4EzBnc45gL"
+      ]
+    },
+    {
+      "signature": "3hhJEi2onfo8yxbW9LzdrtjgGNjHfPJL4EXMCyAAaFvDEswCrfE5oqVKYpzHADf7Y8Y4ankUqqihU3yEBmgh2tu9",
+      "utc": "2026-12-19T19:51:03Z",
+      "platform": "PumpSwap",
+      "lamports": 169276,
+      "sol": "0.000169276",
+      "usd": "0.010133",
+      "direct_to_creator": false,
+      "recipients": [
+        "BtGu9prRnRY5zfBzthhLQ9rpmjJpE8SAcG4EzBnc45gL"
       ]
     }
   ],

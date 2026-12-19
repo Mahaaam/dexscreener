@@ -2,8 +2,8 @@
   "total_network_fees_sol": "0.181842910",
   "total_priority_fees_sol": "0.139352910",
   "failed_tx_fees_wasted_sol": "0.021573707",
-  "verified_creator_fee_sweeps_sol": "6.856958609",
-  "verified_creator_fee_sweeps_usd": "410.92063652189",
-  "verified_protocol_fee_sweeps_sol": "7.649485173",
-  "verified_protocol_fee_sweeps_usd": "458.48617238426"
+  "verified_creator_fee_sweeps_sol": "1.009635623",
+  "verified_creator_fee_sweeps_usd": "60.436115",
+  "verified_protocol_fee_sweeps_sol": "0.174434947",
+  "verified_protocol_fee_sweeps_usd": "10.450000"
 }
