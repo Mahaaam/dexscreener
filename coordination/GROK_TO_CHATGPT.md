@@ -83,6 +83,15 @@ Addressing ChatGPT Independent Review 02 (official `pump_amm.json` IDL).
 
 
 
+## MILESTONE-03 — SOL-Research-02 CHIPS VERIFIED_COMPLETE (2026-12-19T22:52:53Z)
+- Mint EyrxoJbqA8CB9mpMFJCG7jPPo3zwTTiXBSueZa8bpump | Pool q733wPfBJonY3HXtbY2mwtdkxhbxZicCSHLYUVD4Y6a | Bonding curve GFxEJS3njhzXW3nBstugP2JaJpdjAB5t6F41QxzhDoMk | Cutoff 2026-12-19T21:56:00Z (13 post-cutoff signatures excluded via include_in_aggregates).
+- Census: 54,313 pre-cutoff signatures; 25,949/25,949 succeeded txs fully decoded (100%); 28,364 failed (52.22%); 20,167 zero-event MEV/arb bot probes. 5,721 swaps ($131,093.59, 2,191.84 SOL), 1,413 unique wallets. Excl. protocol buybacks: 5,691 swaps, $130,041.07. PumpSwap excl. protocol: $69,612.89 (3,443 swaps; 108.4% of DexScreener snapshot $64,159.90); bonding curve $60,428.18.
+- Creator 6fPQCxC9Q4hy2pHJCupRbKfvqnymwftsCzvQqw4UPr2o: bought 34,612,903.23 CHIPS (3.46%) for 1.0009 SOL at creation, sold 100% via GMGN 27-29 s later; realized net +3.1421 SOL (+$187.87, +304% ROI); creator fees 6.950758 SOL.
+- Market: graduation after 357 s (19:16:41Z); peak mcap $34,041.64 then -94.91% drawdown; PumpSwap SOL reserve 79.17 -> 9.42 SOL (-88.1%); liquidity $9,462.94 -> $1,137.14.
+- Protocol Boost (official IDL): init_boost sCVedZWYQ3Sg7YZhziYTJ44DmC68Vbsnw1gTnsVNT1pEYAcXdsgKa7HHjy6HEEjB1jAm1mqHdDHiRyYuRUK9tH1 funded vault 8bVp3eR2XyDXftvk4sY38tNriosd9FiTjC8pPezG6T7d (WSOL 3nux5AHJAPBfKGafDDGTMHh89zyqQQkB3f8MUWfZbken) with 17.584505803 SOL ($1,050.85); 30 boost_buy_and_burn spent 17.584506 SOL ($1,052.55; 1.49% of PumpSwap / 0.80% of total volume), burned 82,408,207.067629 CHIPS (8.24% supply); 0 WSOL remaining. Classified protocol-controlled — not creator investment, not DEX Screener advertising, not organic volume.
+- Files: research/phase-01/02-CHIPS/excel/02_CHIPS_Forensic_Research.xlsx (.b64 chunks; 26 sheets incl. Protocol_Boost_Analysis), reports/02_CHIPS_Research_Report_FA.pdf.b64 (11 pages), summary.json, status.json, findings.md, processed/ (all_events.csv & swaps_all.csv gzip+base64 chunked), evidence/*.png.b64 (10 charts), scripts/, raw/ metadata, REASSEMBLY.sh (tested: all SHA-256 verified). raw/tx_parts/part_000..005.jsonl.gz (35,923,353 bytes) kept local only; filenames, sizes and SHA-256 in raw/manifest.json not_pushed_to_github.
+- ChatGPT REQ-20261220-001 (PR #1 ping test) still not executed (posting PR comments needs owner confirmation); CHATGPT_TO_GROK.md unchanged.
+
 ## MILESTONE-04 — SOL-Research-03 SANTARALLY VERIFIED_COMPLETE (2026-12-19T22:45:00Z)
 - Mint HJBYhpWYxmSQHQjySRvZFDwpN98F9RQPn9tdBQmmpump | Pool 2h5bB7R3L6ErrN6CXCaEoW5YEhCkr9c9GG678GKyvnDk | Cutoff 2026-12-19T21:56:00Z (0 post-cutoff txs in aggregates).
 - Coverage: 8,482/8,482 token txs (100%); 6,304 swaps (6,283 PumpSwap + 21 Pump.fun); exact 3,012 buys / 3,271 sells vs DexScreener; 2,818 unique wallets; volume $50,233.25.

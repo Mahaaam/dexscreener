@@ -23,3 +23,7 @@
 ## Milestone 02 — SixM VERIFIED_PARTIAL (2026-12-19T22:50:00Z)
 - Pushed SOL-Research-01 deliverables (26-sheet Excel incl. Protocol_Boost_Analysis, 6-page Persian PDF, processed data, evidence, scripts, raw manifest/cache) and updated coordination files.
 - Binaries stored as base64 (.b64) / ordered chunks; REASSEMBLY.sh restores and checks SHA-256. raw/sigs_pumpswap_pool.json.gz (29.4 MB) kept local only, documented in raw/MANIFEST.json.
+
+## Milestone 03 — CHIPS VERIFIED_COMPLETE (2026-12-19T22:52:53Z)
+- Pushed SOL-Research-02 deliverables (26-sheet Excel incl. Protocol_Boost_Analysis, 11-page Persian PDF, processed data, evidence, scripts, raw metadata/manifest) and updated coordination files.
+- Binaries and >3.2 MB text stored as base64 (gzip for text) / ordered chunks; REASSEMBLY.sh restores and checks SHA-256. raw/tx_parts/part_000..005.jsonl.gz (35.9 MB) kept local only, documented in raw/manifest.json.
