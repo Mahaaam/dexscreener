@@ -1,0 +1,87 @@
+{
+  "package": "SOLANA_LAUNCH_INTELLIGENCE_PHASE_01",
+  "schema_version": "1.2.0",
+  "review_03_reconciled": true,
+  "generated_utc": "2026-12-19T23:32:20Z",
+  "cutoff": {
+    "utc": "2026-12-19T21:56:00Z",
+    "tehran": "2026-12-20T01:26:00+03:30",
+    "unix": 1797717360
+  },
+  "file_count": 12,
+  "total_bytes": 14182018,
+  "files": [
+    {
+      "filename": "01_SixM_Forensic_Research.xlsx",
+      "source_path": "research/phase-01/01-SixM/excel/01_SixM_Forensic_Research.xlsx",
+      "bytes": 482879,
+      "sha256": "a5471c56cc966e0f0d29b98dd8d595efa8c9b481c2587b340f6fb26a55976afd"
+    },
+    {
+      "filename": "01_SixM_Research_Report_FA.pdf",
+      "source_path": "research/phase-01/01-SixM/reports/01_SixM_Research_Report_FA.pdf",
+      "bytes": 859297,
+      "sha256": "e782b263d0834303ce677365e8dae2c85ee8edf31abab86a755a51ea03a3bf10"
+    },
+    {
+      "filename": "02_CHIPS_Forensic_Research.xlsx",
+      "source_path": "research/phase-01/02-CHIPS/excel/02_CHIPS_Forensic_Research.xlsx",
+      "bytes": 2522774,
+      "sha256": "185c53875efeeb61c6e370aa6564041fef6c5cd1b894c8d386bb2e89b49d751f"
+    },
+    {
+      "filename": "02_CHIPS_Research_Report_FA.pdf",
+      "source_path": "research/phase-01/02-CHIPS/reports/02_CHIPS_Research_Report_FA.pdf",
+      "bytes": 1130366,
+      "sha256": "107df11374f69601ea1f7cced5b35f3c68d40172e7a6682260bd769f7c17e796"
+    },
+    {
+      "filename": "03_SANTARALLY_Forensic_Research.xlsx",
+      "source_path": "research/phase-01/03-SANTARALLY/excel/03_SANTARALLY_Forensic_Research.xlsx",
+      "bytes": 2949126,
+      "sha256": "5f32de46af00e446773f27beafde5d732cc1f14405d41158a502a0822fb79118"
+    },
+    {
+      "filename": "03_SANTARALLY_Research_Report_FA.pdf",
+      "source_path": "research/phase-01/03-SANTARALLY/reports/03_SANTARALLY_Research_Report_FA.pdf",
+      "bytes": 994645,
+      "sha256": "e40c985b930b5e246883482f76eec7a2e7d2ef0397241e703f3f592848e66fbd"
+    },
+    {
+      "filename": "04_RUCKUS_Forensic_Research.xlsx",
+      "source_path": "research/phase-01/04-RUCKUS/excel/04_RUCKUS_Forensic_Research.xlsx",
+      "bytes": 1128887,
+      "sha256": "6a6be8861b1c0abb8cccc7d0d12c98ea6cf8239046e74b8c7ea5619bc10c8cf2"
+    },
+    {
+      "filename": "04_RUCKUS_Research_Report_FA.pdf",
+      "source_path": "research/phase-01/04-RUCKUS/reports/04_RUCKUS_Research_Report_FA.pdf",
+      "bytes": 992760,
+      "sha256": "f3616a046ed4e3ae0a36591f8aff2a60d4cf202dd5ce0e880bb415bf555f4e38"
+    },
+    {
+      "filename": "05_CATILITY_Forensic_Research.xlsx",
+      "source_path": "research/phase-01/05-CATILITY/excel/05_CATILITY_Forensic_Research.xlsx",
+      "bytes": 888104,
+      "sha256": "e59fdebd34e729b4501dd858644b89b32514f7d080abf23ef58683f09d6da2b7"
+    },
+    {
+      "filename": "05_CATILITY_Research_Report_FA.pdf",
+      "source_path": "research/phase-01/05-CATILITY/reports/05_CATILITY_Research_Report_FA.pdf",
+      "bytes": 826080,
+      "sha256": "2d5ea1c465abf65ace6a2cc2d1e73cd64397d8f8a1e6460b18cad34f6d10c7dd"
+    },
+    {
+      "filename": "06_Solana_Comparative_Analysis.xlsx",
+      "source_path": "research/phase-01/comparative-analysis/excel/06_Solana_Comparative_Analysis.xlsx",
+      "bytes": 32240,
+      "sha256": "4c76590f0c2890be9e6e7c19113764aabbe094508e22686cb287baf55ae6fe6a"
+    },
+    {
+      "filename": "06_Solana_Comparative_Report_FA.pdf",
+      "source_path": "research/phase-01/comparative-analysis/reports/06_Solana_Comparative_Report_FA.pdf",
+      "bytes": 1374860,
+      "sha256": "4d5ff9ae5014c68053c1188406525a797e19e985dc0d7a2fae4d19e6d5735539"
+    }
+  ]
+}

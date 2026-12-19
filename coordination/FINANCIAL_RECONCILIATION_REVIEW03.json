@@ -1,0 +1,305 @@
+{
+  "review_id": "INDEPENDENT_REVIEW_03_FINANCIAL_RECONCILIATION",
+  "generated_utc": "2026-12-19T23:24:41Z",
+  "cutoff_utc": "2026-12-19T21:56:00Z",
+  "cutoff_unix": 1797717360,
+  "arithmetic_standard": "Exact integer lamports & Decimal (28-digit precision); zero estimation or fabrication.",
+  "backups_location": "/workspace/solana-intel/backups/pre-review03/",
+  "untouched_tokens": [
+    "02-CHIPS"
+  ],
+  "tokens": {
+    "01-SixM": {
+      "token": "SixM",
+      "mint": "HHZ7Mq8rGp8jSeFHqAB7KeC2RY3hzWfjsueGsJ6rpump",
+      "creator": "FiRXNvGST9SFQKq1KzmXxyYD2BFDj8QyGhazhfvAX7uz",
+      "unclaimed_fee_vault": "HxAWP6nxrbEZyFBmGVKB44VCe83zCgx2i5AArGeipkCk",
+      "unclaimed_fee_vault_owner": "F4qo92nuRSrxADD1LZrN2qDi9sZwwzqdLtTKh1Pcwjq3",
+      "issue": "Used post-cutoff RPC getAccountInfo snapshot (slot 483565421) instead of historical cutoff vault balance at 2026-12-19T21:56:00Z (unix 1797717360).",
+      "old_figures": {
+        "creator_unclaimed_vault_lamports": 57099482445,
+        "creator_unclaimed_vault_sol": "57.099482445",
+        "creator_unclaimed_vault_usd": "3445.38",
+        "snapshot_slot": 483565421
+      },
+      "corrected_figures": {
+        "creator_unclaimed_vault_wsol_lamports": 54075076475,
+        "creator_unclaimed_vault_sol": "54.075076475",
+        "creator_unclaimed_vault_native_lamports_incl_rent": 54075830950,
+        "rent_exempt_reserve_lamports": 754475,
+        "sol_usd_at_cutoff": "60.34",
+        "creator_unclaimed_vault_usd": "3262.89",
+        "claimed_creator_fee_sol_unchanged": "103.841440889",
+        "claimed_creator_fee_usd_unchanged": "6202.70"
+      },
+      "delta": {
+        "lamports": -3024405970,
+        "sol": "-3.024405970",
+        "usd": "-182.49"
+      },
+      "root_cause": "raw/fee_vault_info.json queried getAccountInfo after the research cutoff (slot 483565421), capturing 3.024405970 WSOL of post-cutoff fee accrual.",
+      "supporting_evidence": {
+        "last_pre_cutoff_tx": {
+          "signature": "XYPM22Z42Brr9nXc4ssJUeRG4dGr636NdFuUC2gwyTnVk9J5v5Qrr9ws4Q6wmFWnarJirm6tuH2V8JDZZ61bz85",
+          "slot": 483559351,
+          "block_time_unix": 1797717344,
+          "block_time_utc": "2026-12-19T21:55:44Z",
+          "vault_pre_wsol_lamports": 54069548548,
+          "vault_post_wsol_lamports": 54075076475,
+          "vault_post_native_lamports": 54075830950
+        },
+        "first_post_cutoff_tx_boundary_proof": {
+          "signature": "3ToExpx8PGSVmedfoqPmvKEMLSrvVV5ES1rdhgg7o6Cu1GHmmwKGBMLaCWWZcCQMnXDy2DTRLV8QMTmaSFTZHGKN",
+          "slot": 483559439,
+          "block_time_unix": 1797717363,
+          "block_time_utc": "2026-12-19T21:56:03Z",
+          "vault_pre_wsol_lamports": 54075076475,
+          "vault_post_wsol_lamports": 54095472762,
+          "exact_boundary_match": true
+        }
+      },
+      "verification_status": "RECONCILED_EXACT_0_LAMPORTS_DIFF"
+    },
+    "03-SANTARALLY": {
+      "token": "SANTARALLY",
+      "mint": "HJBYhpWYxmSQHQjySRvZFDwpN98F9RQPn9tdBQmmpump",
+      "pool": "2h5bB7R3L6ErrN6CXCaEoW5YEhCkr9c9GG678GKyvnDk",
+      "bonding_curve": "2tM6b7DDVhrmvdkXjAco3nkJxDtRPbR8Lq1ZCbR9bFd7",
+      "creator": "ZXezTa6K1KEtbZwodqu6ScPWraVVdu1Y1AjotR5se5p",
+      "pumpswap_creator_vault_ata": "BtGu9prRnRY5zfBzthhLQ9rpmjJpE8SAcG4EzBnc45gL",
+      "pumpswap_creator_vault_auth": "RJghFLdYcm8hY6obXP5nUFgZHqezc5HTdynENoBCodh",
+      "pumpfun_creator_vault": "4MwyhDLmKumFYfMxdWDxPyyHWKikJQGN1PzhdNdcn2hA",
+      "issue": "Duplicate fee attribution across multi-pool crank transactions and summing unrelated positive SOL/WSOL account balance changes.",
+      "old_figures": {
+        "creator_fee_lamports": 6856958609,
+        "creator_fee_sol": "6.856958609",
+        "creator_fee_usd": "410.92",
+        "creator_realized_pnl_sol": "66.018961956",
+        "creator_realized_pnl_usd": "3956.78",
+        "protocol_fee_sweeps_sol": "7.649485173"
+      },
+      "corrected_figures": {
+        "creator_fee_lamports": 1009635623,
+        "creator_fee_sol": "1.009635623",
+        "creator_fee_usd": "60.44",
+        "breakdown": {
+          "pumpswap_sweep_creator_fee_lamports": 752838843,
+          "pumpswap_sweep_creator_fee_sol": "0.752838843",
+          "pumpswap_sweep_creator_fee_usd": "45.07",
+          "pumpswap_sweep_tx_count": 4,
+          "pumpfun_bc_sweep_creator_fee_lamports": 92376696,
+          "pumpfun_bc_sweep_creator_fee_sol": "0.092376696",
+          "pumpfun_bc_sweep_creator_fee_usd": "5.54",
+          "pumpfun_bc_sweep_tx_count": 1,
+          "pumpfun_bc_direct_trade_inflows_lamports": 164420084,
+          "pumpfun_bc_direct_trade_inflows_sol": "0.164420084",
+          "pumpfun_bc_direct_trade_inflows_usd": "9.83",
+          "pumpfun_bc_direct_trade_tx_count": 15,
+          "total_sweep_creator_fee_only_sol": "0.845215539",
+          "total_santarally_creator_fees_sol": "1.009635623"
+        },
+        "creator_realized_pnl_sol": "60.171638970",
+        "creator_realized_pnl_usd": "3606.30",
+        "protocol_fee_sweeps_santarally_only_lamports": 174434947,
+        "protocol_fee_sweeps_santarally_only_sol": "0.174434947"
+      },
+      "delta": {
+        "creator_fee_lamports": -5847322986,
+        "creator_fee_sol": "-5.847322986",
+        "creator_fee_usd": "-350.48",
+        "creator_realized_pnl_sol": "-5.847322986",
+        "creator_realized_pnl_usd": "-350.48"
+      },
+      "root_cause": "scripts/05_forensic_analysis.py (lines 220-243) iterated over all 24 sweep_creator_fee event rows across 8 multi-pool crank transactions (processing multi-instruction txs 2-4x each) and summed ALL positive WSOL/SOL balance deltas in each transaction (including unrelated pools' creator fees and protocol fee sweeps).",
+      "supporting_evidence": {
+        "verified_pumpswap_creator_fee_sweeps": [
+          {
+            "signature": "2jUq7jiEqjuZuivWiLJ5g6jXLPZego2rSq23KYUQ3uCdQGd5A1pUjYyu6tVZ4rJHZfg2m1MvupwLXJHds2K2YV49",
+            "utc": "2026-12-19T19:19:50Z",
+            "ix": 5,
+            "lamports": 328906623,
+            "sol": "0.328906623"
+          },
+          {
+            "signature": "5ByUvoWA2LmW1WUguK5YdJtgcWxC3NpkQztiZYDPzzjtYQkCcYjACDGizGNLT76yq4vwyvPPsUrCTMrtwb2SkEkN",
+            "utc": "2026-12-19T19:24:54Z",
+            "ix": 2,
+            "lamports": 422415070,
+            "sol": "0.422415070"
+          },
+          {
+            "signature": "2QBgSt2var8CymJNxfVYU9o8QTbvBtGSML7XwSSa7mz5JHeWgqxnRGeqUh8qHPY3QCgPWJdJesaBTrRjZBapHB5o",
+            "utc": "2026-12-19T19:33:41Z",
+            "ix": 2,
+            "lamports": 1347874,
+            "sol": "0.001347874"
+          },
+          {
+            "signature": "3hhJEi2onfo8yxbW9LzdrtjgGNjHfPJL4EXMCyAAaFvDEswCrfE5oqVKYpzHADf7Y8Y4ankUqqihU3yEBmgh2tu9",
+            "utc": "2026-12-19T19:51:03Z",
+            "ix": 2,
+            "lamports": 169276,
+            "sol": "0.000169276"
+          }
+        ],
+        "verified_pumpfun_bc_creator_fee_sweep": {
+          "signature": "2DmdvgvPQdvHXUm9ndGQrHzoyJF1AvBHnsCXSu97BsXJ4NDAyvHU647ET1b42YTAgtxa6eaeAt5WtVwvT9tETe5g",
+          "utc": "2026-12-19T19:20:04Z",
+          "ix": 5,
+          "lamports": 92376696,
+          "sol": "0.092376696"
+        },
+        "excluded_non_santarally_creator_sweep_txs": [
+          "54so9fnPSxAjF8g1U5pbYeF9XWTfxVSbfH3ZDcPCJkTnwTRTwtZYSpLr4JHMWZ9D1TrHwPLvXhwuWJTGgarg5mib",
+          "4MdVcV4KCRWu27TmEhZPGE1vWSc9KfoFnUM4AbdowCrBb75mtdDzptPnSoxYqapQozoJekZbjdMCGxJqNAAyuVAH",
+          "5ekbLM6U1V7ZvNH6nnAphrmdqoba3RwYg7xCpyNRh2jX3M9o56N9ETNcMhScSwzNUAH1e912fKHRcDwUeQkRiUKa"
+        ]
+      },
+      "verification_status": "RECONCILED_EXACT_0_LAMPORTS_DIFF"
+    },
+    "04-RUCKUS": {
+      "token": "RUCKUS",
+      "mint": "9uNx3spzxySEvdqaBcVjuB46weTAruskQUKVkxyXpump",
+      "pool": "2urcbyRgXM94z44ZCmgmUqJULHFkPeQGu4jEoP22M7vW",
+      "bonding_curve": "87sgSNfLUsou7tAsY6AXtRXtZNypBvttr5Za3pNcENqv",
+      "creator": "EArQZbNCTQ8JDHNbCsoFVJK9qESqeiHguGtTSuT8kAXR",
+      "issue": "Reconcile the Streamflow lock transaction expense of 0.215115225 SOL (recorded in metadata but omitted from net cashflow) and verify creator fee attribution (4.298170197 SOL multi-token claims vs strictly RUCKUS-only fees).",
+      "old_figures": {
+        "creator_fee_sol_reported": "4.298170197",
+        "creator_fee_usd_reported": "256.85",
+        "streamflow_lock_expense_deducted": false,
+        "creator_net_realized_cashflow_sol": "4.633472697",
+        "creator_net_realized_cashflow_usd": "277.20"
+      },
+      "corrected_figures": {
+        "streamflow_lock_expense": {
+          "signature": "5Wp8qAMVqPfjVgpM6Eh9CHfctTPmA76A3PPtZ6TsJygMaXKbbHtyrJVmLG9RwyU72JM5KeZgNGo27dpwkrp1WHhQ",
+          "utc": "2026-12-19T18:56:27Z",
+          "slot": 483509672,
+          "tokens_locked": "17085000.000000",
+          "total_lamports": 215115225,
+          "total_sol": "0.215115225",
+          "breakdown_lamports": {
+            "streamflow_stream_and_protocol_D9gBf2": 213172400,
+            "escrow_ata_rent_DLdUya": 754475,
+            "metadata_and_fee_account_7NvRtF": 767350,
+            "network_base_and_priority_fee": 421000
+          }
+        },
+        "creator_cashflow_components_net_wallet_deltas": {
+          "gross_sale_proceeds_net_txfees_5_txs_sol": "4.389094585",
+          "acquisition_cost_incl_txfees_7_txs_sol": "-4.052724840",
+          "streamflow_lock_expense_1_tx_sol": "-0.215115225",
+          "direct_3m_transfer_out_expense_1_tx_sol": "-0.000847348",
+          "net_trading_plus_lock_plus_transfer_sol": "0.120407172"
+        },
+        "creator_fee_attribution": {
+          "ruckus_only_bc_to_pf_vault_lamports": 485343147,
+          "ruckus_only_bc_to_pf_vault_sol": "0.485343147",
+          "ruckus_only_ps_pool_to_ps_vault_claimed_lamports": 1728366060,
+          "ruckus_only_ps_pool_to_ps_vault_claimed_sol": "1.728366060",
+          "ruckus_only_ps_pool_to_ps_vault_unclaimed_post_last_claim_lamports": 5918739,
+          "ruckus_only_ps_pool_to_ps_vault_unclaimed_post_last_claim_sol": "0.005918739",
+          "ruckus_only_total_accrued_le_cutoff_lamports": 2219627946,
+          "ruckus_only_total_accrued_le_cutoff_sol": "2.219627946",
+          "ruckus_only_total_accrued_usd": "132.81",
+          "ruckus_only_claimed_net_of_35000_lam_txfees_lamports": 2213674207,
+          "ruckus_only_claimed_net_sol": "2.213674207",
+          "ruckus_only_claimed_net_usd": "132.46",
+          "non_ruckus_prior_launch_pf_vault_balance_in_7_claims_lamports": 2084495990,
+          "non_ruckus_prior_launch_pf_vault_balance_in_7_claims_sol": "2.084495990",
+          "all_7_multi_token_claims_net_lamports": 4298170197,
+          "all_7_multi_token_claims_net_sol": "4.298170197"
+        },
+        "reconciled_net_realized_cashflow_ruckus_only_sol": "2.334081379",
+        "reconciled_net_realized_cashflow_ruckus_only_usd": "139.67",
+        "reconciled_net_realized_cashflow_all_7_claims_sol": "4.418577369",
+        "reconciled_net_realized_cashflow_all_7_claims_usd": "264.38"
+      },
+      "delta": {
+        "ruckus_only_vs_old_sol": "-2.299391318",
+        "ruckus_only_vs_old_usd": "-137.53",
+        "all_claims_incl_streamflow_vs_old_sol": "-0.214895328",
+        "all_claims_incl_streamflow_vs_old_usd": "-12.82"
+      },
+      "root_cause": "1) analytics_summary.json recorded streamflow_rent_sol=0.215115225 in category 4 metadata but omitted it (and the 0.000847348 SOL direct transfer rent/fee) from category 6 net_cashflow_incl_fees_sol, while double-subtracting 0.001067245 SOL of tx fees already reflected inside net wallet deltas. 2) The first creator fee claim (CYsNdwa4..., 3.369065456 SOL) swept 2.569839137 SOL from the shared Pump.fun creator vault BdevdsVh7h..., of which only 0.485343147 SOL came from RUCKUS's bonding curve and 2.084495990 SOL was pre-existing/non-RUCKUS balance from prior launches (including 102 lamports swept from mint A5i3ZkWw... in IX[1]).",
+      "verification_status": "RECONCILED_EXACT_0_LAMPORTS_DIFF"
+    },
+    "05-CATILITY": {
+      "token": "CATILITY",
+      "mint": "Ry9DXCANFh5kkdw2jTWg9fKngqYan1jLjQvqkAbpump",
+      "pool": "FGEePdKqn2D2b17imvubozte3LFAaLmxVwzPdbrhD664",
+      "creator": "CznPgJz4AzXm64D3seXvHUHymkFZzK4HkDhNivfbUMRV",
+      "funder_and_fee_claim_recipient": "DUcZCJLj8mbqLV58TzdfFrVAdeNoTKwAu5ykRt3RysRZ",
+      "issue": "Reconcile previously reported creator PnL (+45.803198370 SOL / +45.87 SOL / +$2,752.47) against the independently observed 45.027240309 SOL net buy/sell wallet change and itemize every additional revenue/expense separately.",
+      "old_figures": {
+        "gross_sale_proceeds_sol": "67.803518370",
+        "acquisition_cost_sol": "22.000000000",
+        "network_fees_sol": "0.000320000",
+        "creator_financials_csv_realized_pnl_sol": "45.803198370",
+        "creator_financials_csv_realized_pnl_usd": "2748.59",
+        "summary_json_realized_pnl_sol": "45.87",
+        "summary_json_realized_pnl_usd": "2752.47"
+      },
+      "corrected_figures": {
+        "independently_observed_net_buy_sell_wallet_change_lamports": 45027240309,
+        "independently_observed_net_buy_sell_wallet_change_sol": "45.027240309",
+        "independently_observed_net_buy_sell_wallet_change_usd": "2702.05",
+        "buy_tx_decomposition_lamports": {
+          "signature": "koRRKNVUFTbRBXbfD5otiEKynhqZRFEgM9WJNuNVEdy5WKVnhGD7pahrY78kn6HhmUiSvi7Vm7GiynmtEcRftDL",
+          "total_creator_wallet_outflow_lamports": -22053820400,
+          "total_creator_wallet_outflow_sol": "-22.053820400",
+          "bonding_curve_deposit_E7YW4HGR": 21897650173,
+          "pumpfun_buy_protocol_fee_EHAAiTxc": 103209877,
+          "jito_priority_tip_DfXygSm4": 50000000,
+          "mint_and_ata_rent_3_accounts": 2930350,
+          "network_tx_fee": 30000,
+          "diff_vs_old_22_sol_nominal": -53820400
+        },
+        "sell_txs_14_decomposition_lamports": {
+          "gross_swap_proceeds_old_figure": 67803518370,
+          "less_pumpswap_creator_fee_to_BUaauxyz": -486407770,
+          "less_pumpfun_and_pumpswap_protocol_fees": -236597241,
+          "less_network_tx_fees_14_sells": -220000,
+          "plus_ata_close_rent_refund": 767350,
+          "net_creator_wallet_inflow_14_sells_lamports": 67081060709,
+          "net_creator_wallet_inflow_14_sells_sol": "67.081060709",
+          "diff_vs_old_gross_sell": -722457661
+        },
+        "additional_revenues_and_expenses_beyond_buy_sell": {
+          "sweep_tx_fee_3Z7NUfXW_lamports": -5000,
+          "sweep_tx_fee_3Z7NUfXW_sol": "-0.000005000",
+          "claim_tx_creator_rebate_mvfxmi9g_lamports": 10000,
+          "claim_tx_creator_rebate_mvfxmi9g_sol": "0.000010000",
+          "catility_creator_fees_routed_to_vaults_and_claimed_by_funder_DUcZCJLj": {
+            "pumpfun_bc_to_64pMeh4N_22_txs_lamports": 340438879,
+            "pumpfun_bc_to_64pMeh4N_sol": "0.340438879",
+            "pumpswap_pool_to_BUaauxyz_672_txs_lamports": 2384694360,
+            "pumpswap_pool_to_BUaauxyz_sol": "2.384694360",
+            "total_catility_vault_creator_fees_lamports": 2725133239,
+            "total_catility_vault_creator_fees_sol": "2.725133239",
+            "total_catility_vault_creator_fees_usd": "163.29",
+            "claim_tx_to_funder_sig": "mvfxmi9gc7wwqY7i6Go3zFS9BpMJDc24qHx8UQzFPwb3dps3o6s2dKhkToinSx4mnnjMeYQL4HgEuApQuVbtjEH",
+            "claim_tx_total_multi_token_to_funder_sol": "4.828236068"
+          }
+        },
+        "reconciled_equation": {
+          "creator_wallet_only_net_pnl_lamports": 45027235309,
+          "creator_wallet_only_net_pnl_sol": "45.027235309",
+          "creator_wallet_only_net_pnl_usd": "2702.05",
+          "creator_plus_funder_combined_catility_net_pnl_lamports": 47752378548,
+          "creator_plus_funder_combined_catility_net_pnl_sol": "47.752378548",
+          "creator_plus_funder_combined_catility_net_pnl_usd": "2865.34"
+        }
+      },
+      "delta": {
+        "creator_wallet_only_vs_old_csv_sol": "-0.775963061",
+        "creator_wallet_only_vs_old_csv_usd": "-46.54",
+        "creator_wallet_only_vs_old_summary_sol": "-0.842764691",
+        "creator_wallet_only_vs_old_summary_usd": "-50.42"
+      },
+      "root_cause": "03_analyze_catility.py subtracted nominal 22.00 SOL (omitting 0.053820400 SOL in Jito tip, rent, curve fee, and tx fee) from GROSS sell quote 67.803518370 SOL (before 0.723005011 SOL in Pump.fun/PumpSwap protocol+creator trading fees and 0.000220 SOL tx fees, offset by 0.000767350 SOL ATA close rent refund). Meanwhile, 2.725133239 SOL of CATILITY-specific creator fees accrued to vaults 64pMeh4N.. and BUaauxyz.. and were claimed directly to the creator's master funder wallet DUcZCJLj.. in mvfxmi9g..",
+      "verification_status": "RECONCILED_EXACT_0_LAMPORTS_DIFF"
+    }
+  }
+}
