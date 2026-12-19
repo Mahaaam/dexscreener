@@ -1,0 +1,189 @@
+{
+  "generated_utc": "2026-12-19T22:49:59Z",
+  "files": [
+    {
+      "filename": "accounts_and_meta.json",
+      "bytes": 2900,
+      "sha256": "4e26f809ff055bdf2e147264e7527f2b3a60751d0cf03f4ac7feff470f089cba"
+    },
+    {
+      "filename": "creation_tx.json",
+      "bytes": 36052,
+      "sha256": "339d00b43762b93f942912f9dd731c6d3003e426a687f3c7438e85b8aab4db7f"
+    },
+    {
+      "filename": "dexscreener_init_ruckus.json",
+      "bytes": 4074,
+      "sha256": "e95e51c2d029efb35e852327a3d69a253e16a3e946e0e144605fce80b01c2827"
+    },
+    {
+      "filename": "fetch_manifest.json",
+      "bytes": 1042,
+      "sha256": "d4cdbc787ca9b11fa1fcb7fedd5a79cd1b395de8a523095402e4707a786803d2"
+    },
+    {
+      "filename": "migration_tx.json",
+      "bytes": 21010,
+      "sha256": "2ea3f19da919dadb4666804b1b33492fdaa969d35a8b3907cdf35b31e22f644d"
+    },
+    {
+      "filename": "rugcheck_report.json",
+      "bytes": 16109,
+      "sha256": "2078d5b9b3bc1ced7597a27a14b481b6685eb9f0d7b64f75820333d21a573111"
+    },
+    {
+      "filename": "sigs_creator.json",
+      "bytes": 176234,
+      "sha256": "bc329ac805422af736015472b73617abb33c0bd8b95545e6697c5eea81131148"
+    },
+    {
+      "filename": "sigs_mint.json",
+      "bytes": 19847944,
+      "sha256": "513e0f8764d253a756d4f53d1930cd52ec6626094eb7aaa972177a0b340d7e7d"
+    },
+    {
+      "filename": "sigs_pool.json",
+      "bytes": 1850455,
+      "sha256": "f3b6c7c9ba8bfac7bb7dece57f6bd7cf458774499cf5afafd8dfd32822ac38ac"
+    },
+    {
+      "filename": "tx_cache.jsonl.gz",
+      "bytes": 13500510,
+      "sha256": "98dd79144937a9ac3071a8d1563b9537749917a09b791c256bcf4e68fa150cf0"
+    }
+  ],
+  "binary_storage": {
+    "reason": "GitHub MCP accepts text only and rejects requests >~5 MB; binaries stored as base64 (.b64); text >3.2 MB gzip+base64; base64 >3 MB split into ordered .chunkNNN parts. Run REASSEMBLY.sh in research/phase-01/04-RUCKUS to restore and verify SHA-256.",
+    "files": [
+      {
+        "file": "raw/sigs_mint.json",
+        "bytes": 19847944,
+        "sha256": "513e0f8764d253a756d4f53d1930cd52ec6626094eb7aaa972177a0b340d7e7d",
+        "encoding": "gzip+base64",
+        "stored_as": "raw/sigs_mint.json.gz.b64.chunk000..002"
+      },
+      {
+        "file": "evidence/02_volume_buy_sell_netflow.png",
+        "bytes": 104533,
+        "sha256": "f0211efdaf5d49c46e4c2a042ae0dcc71c05e14454a322fdead97bfe00cca70d",
+        "encoding": "base64",
+        "stored_as": "evidence/02_volume_buy_sell_netflow.png.b64"
+      },
+      {
+        "file": "evidence/06_creator_financials.png",
+        "bytes": 84248,
+        "sha256": "f5888b88287fe7f3a86bfe1c1cc3a690387510db5f1e966a41b9889df46c054f",
+        "encoding": "base64",
+        "stored_as": "evidence/06_creator_financials.png.b64"
+      },
+      {
+        "file": "evidence/03_liquidity_reserves.png",
+        "bytes": 128466,
+        "sha256": "59362198ae2646c1a1948b011d25c3bf08d2adf640b6d0e225a27b658f0a1ea8",
+        "encoding": "base64",
+        "stored_as": "evidence/03_liquidity_reserves.png.b64"
+      },
+      {
+        "file": "evidence/05_protocol_boost_burns.png",
+        "bytes": 88552,
+        "sha256": "1a01668b09bbba73b1bf1f7f9da1d28d6a674c4f10955635ad9e4842778fd8ab",
+        "encoding": "base64",
+        "stored_as": "evidence/05_protocol_boost_burns.png.b64"
+      },
+      {
+        "file": "evidence/04_participants_concentration.png",
+        "bytes": 82777,
+        "sha256": "cadbd3eb19843ae43fdfefc83015ec70b87c004816302953c25148b653c6b5c2",
+        "encoding": "base64",
+        "stored_as": "evidence/04_participants_concentration.png.b64"
+      },
+      {
+        "file": "evidence/01_price_mcap_drawdown.png",
+        "bytes": 139599,
+        "sha256": "7460638cd7d2b247154c2191f59065cd8bbb12a702460fc2c7922f903d697fca",
+        "encoding": "base64",
+        "stored_as": "evidence/01_price_mcap_drawdown.png.b64"
+      },
+      {
+        "file": "evidence/pdf_preview/page-5.png",
+        "bytes": 180427,
+        "sha256": "edfcea9e7d7a4bcc6958565894f18e76bdfd32cb4e9f2fc58518c771847ac39b",
+        "encoding": "base64",
+        "stored_as": "evidence/pdf_preview/page-5.png.b64"
+      },
+      {
+        "file": "evidence/pdf_preview/page-2.png",
+        "bytes": 231592,
+        "sha256": "8a951aa4251eda20996a4a28e6882eba0a0674a507bbc92622ddfcffc5f9b99b",
+        "encoding": "base64",
+        "stored_as": "evidence/pdf_preview/page-2.png.b64"
+      },
+      {
+        "file": "evidence/pdf_preview/page-3.png",
+        "bytes": 170505,
+        "sha256": "df8b7715883016bfc252d9c51b313118a9e9777e125290d4edeafde8db1c7bd9",
+        "encoding": "base64",
+        "stored_as": "evidence/pdf_preview/page-3.png.b64"
+      },
+      {
+        "file": "evidence/pdf_preview/page-6.png",
+        "bytes": 145091,
+        "sha256": "30d87b708da488a03f03440eb7449a70e7fafb3d79cc9f8f8f8688166c5c5920",
+        "encoding": "base64",
+        "stored_as": "evidence/pdf_preview/page-6.png.b64"
+      },
+      {
+        "file": "evidence/pdf_preview/page-1.png",
+        "bytes": 218166,
+        "sha256": "0ec503f60b8af6f93e485ad9acb86ec6ce9ca057b510ef54a3508dac155bcb32",
+        "encoding": "base64",
+        "stored_as": "evidence/pdf_preview/page-1.png.b64"
+      },
+      {
+        "file": "evidence/pdf_preview/page-4.png",
+        "bytes": 193470,
+        "sha256": "db1d988ef6eac50453eeaa5453bae6edf922486970bfec4ae51393c860bfe37f",
+        "encoding": "base64",
+        "stored_as": "evidence/pdf_preview/page-4.png.b64"
+      },
+      {
+        "file": "evidence/pdf_preview/page-7.png",
+        "bytes": 188099,
+        "sha256": "2da51461497f61a5f48e4dcbaf96136484bda5c75368168c232db9e6b1ba215d",
+        "encoding": "base64",
+        "stored_as": "evidence/pdf_preview/page-7.png.b64"
+      },
+      {
+        "file": "evidence/pdf_preview/page-8.png",
+        "bytes": 80347,
+        "sha256": "7228a2483e005d7701efb9675204564a1629520f31d099e970b422b2d81421dc",
+        "encoding": "base64",
+        "stored_as": "evidence/pdf_preview/page-8.png.b64"
+      },
+      {
+        "file": "excel/04_RUCKUS_Forensic_Research.xlsx",
+        "bytes": 1128610,
+        "sha256": "797c2fa20863c0c60f1aab50fcf83c1e0da3cc41d158dc42035d8771659853db",
+        "encoding": "base64",
+        "stored_as": "excel/04_RUCKUS_Forensic_Research.xlsx.b64"
+      },
+      {
+        "file": "reports/04_RUCKUS_Research_Report_FA.pdf",
+        "bytes": 991864,
+        "sha256": "6ce51b9fff73a0574248d454989ff275afde22736ef4f75e818f83cc3fcbf5c4",
+        "encoding": "base64",
+        "stored_as": "reports/04_RUCKUS_Research_Report_FA.pdf.b64"
+      }
+    ]
+  },
+  "not_pushed_to_github": [
+    {
+      "file": "raw/tx_cache.jsonl.gz",
+      "bytes": 13500510,
+      "sha256": "98dd79144937a9ac3071a8d1563b9537749917a09b791c256bcf4e68fa150cf0",
+      "base64_bytes_estimate": 18000680,
+      "reason": "13.5 MB gzip (~18 MB base64) kept in local research cache to keep the text-only GitHub MCP push fast; contains the 6,895 decoded full transactions. Derived data is in processed/*.csv, processed/analytics_summary.json and summary.json.",
+      "local_path": "/workspace/solana-intel/research/phase-01/04-RUCKUS/raw/tx_cache.jsonl.gz"
+    }
+  ]
+}

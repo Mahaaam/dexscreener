@@ -1,0 +1,91 @@
+{
+  "fetched_utc": "2026-12-19T22:09:37Z",
+  "mint_info": {
+    "context": {
+      "apiVersion": "4.5.1",
+      "slot": 483563168
+    },
+    "value": {
+      "data": {
+        "parsed": {
+          "info": {
+            "decimals": 6,
+            "extensions": [
+              {
+                "extension": "metadataPointer",
+                "state": {
+                  "authority": null,
+                  "metadataAddress": "9uNx3spzxySEvdqaBcVjuB46weTAruskQUKVkxyXpump"
+                }
+              },
+              {
+                "extension": "tokenMetadata",
+                "state": {
+                  "additionalMetadata": [],
+                  "mint": "9uNx3spzxySEvdqaBcVjuB46weTAruskQUKVkxyXpump",
+                  "name": "Ruckus",
+                  "symbol": "RUCKUS",
+                  "updateAuthority": null,
+                  "uri": "https://meta.uxento.io/data/9af74a11-0bae-4f42-860b-458c476bc20b"
+                }
+              }
+            ],
+            "freezeAuthority": null,
+            "isInitialized": true,
+            "mintAuthority": null,
+            "supply": "947628123873166"
+          },
+          "type": "mint"
+        },
+        "program": "spl-token-2022",
+        "space": 394
+      },
+      "executable": false,
+      "lamports": 1344150,
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "rentEpoch": 18446744073709551615,
+      "space": 394
+    }
+  },
+  "pool_info": {
+    "context": {
+      "apiVersion": "4.5.1",
+      "slot": 483563169
+    },
+    "value": {
+      "data": [
+        "8ZptBBGxbbz/AACvbF7PRK8PMMCf3prDxI0Im7epkDzx1i9buKkp4tjJQIRIg/Qly7Y+7bv1rq/b9zJTuRnZSEybH1C08zA/hATvBpuIV/6rgYT7aH9jRhjANdrEOdwa6ztVmKDwAAAAAAG4gBDNTYytdwak/NQphPkEomnM/5Q6wPgZ55k/9N+eZY9Uykn8je5uiT0UfuMLAeehIcVjx0cGQ04sPfBS6hySaDstELPTdD/7aOM0Uk8D73q/XVZVvv/4D6doa7yGX934/WtZ0AMAAMOuBWlR8PcRJ1cf3UHwdRhs9vnxPI1ri9b7P5fssK8QAADwD6QXBAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhHSgAAAAAAAuwvAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+        "base64"
+      ],
+      "executable": false,
+      "lamports": 1104675,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "rentEpoch": 18446744073709551615,
+      "space": 301
+    }
+  },
+  "largest_accounts": {
+    "error": "RPC getTokenLargestAccounts failed after retries"
+  },
+  "token_supply": {
+    "context": {
+      "apiVersion": "4.5.1",
+      "slot": 483563206
+    },
+    "value": {
+      "amount": "947628123873166",
+      "decimals": 6,
+      "uiAmount": 947628123.873166,
+      "uiAmountString": "947628123.873166"
+    }
+  },
+  "offchain_meta": {
+    "name": "Ruckus",
+    "symbol": "RUCKUS",
+    "image": "https://meta.uxento.io/ipfs/QmRApgaVM4PFT1kmPw5CMHKNwEgHzS4M35v9kAwK88QhsZ",
+    "description": "Launched on discord.gg/uxento",
+    "createdOn": "https://pump.fun",
+    "website": "https://x.com/Ruckus_thecat",
+    "twitter": "https://x.com/sunshinenath0/status/2134354383735341418"
+  }
+}

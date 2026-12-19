@@ -27,3 +27,7 @@
 ## Milestone 03 — CHIPS VERIFIED_COMPLETE (2026-12-19T22:52:53Z)
 - Pushed SOL-Research-02 deliverables (26-sheet Excel incl. Protocol_Boost_Analysis, 11-page Persian PDF, processed data, evidence, scripts, raw metadata/manifest) and updated coordination files.
 - Binaries and >3.2 MB text stored as base64 (gzip for text) / ordered chunks; REASSEMBLY.sh restores and checks SHA-256. raw/tx_parts/part_000..005.jsonl.gz (35.9 MB) kept local only, documented in raw/manifest.json.
+
+## Milestone 05 — RUCKUS VERIFIED_PARTIAL (2026-12-19T22:58:00Z)
+- Pushed SOL-Research-04 deliverables (26-sheet Excel incl. Protocol_Boost_Analysis, 8-page Persian PDF, processed data, evidence, scripts, raw metadata/manifest) and updated coordination files.
+- Binaries stored as base64 (.b64); raw/sigs_mint.json (19.8 MB) as gzip+base64 chunks; REASSEMBLY.sh restores and checks SHA-256. raw/tx_cache.jsonl.gz (13.5 MB) kept local only, documented in raw/manifest.json.
