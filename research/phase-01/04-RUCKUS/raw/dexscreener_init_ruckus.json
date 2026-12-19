@@ -1,0 +1,144 @@
+{
+  "fetched_utc": "2026-12-19T21:58:14Z",
+  "data": {
+    "schemaVersion": "1.0.0",
+    "pairs": [
+      {
+        "chainId": "solana",
+        "dexId": "pumpswap",
+        "url": "https://dexscreener.com/solana/2urcbyrgxm94z44zcmgmuqjulhfkpeqgu4jeop22m7vw",
+        "pairAddress": "2urcbyRgXM94z44ZCmgmUqJULHFkPeQGu4jEoP22M7vW",
+        "baseToken": {
+          "address": "9uNx3spzxySEvdqaBcVjuB46weTAruskQUKVkxyXpump",
+          "name": "Ruckus",
+          "symbol": "RUCKUS"
+        },
+        "quoteToken": {
+          "address": "So11111111111111111111111111111111111111112",
+          "name": "Wrapped SOL",
+          "symbol": "SOL"
+        },
+        "priceNative": "0.00000009932",
+        "priceUsd": "0.000005996",
+        "txns": {
+          "m5": {
+            "buys": 3,
+            "sells": 1
+          },
+          "h1": {
+            "buys": 143,
+            "sells": 121
+          },
+          "h6": {
+            "buys": 882,
+            "sells": 720
+          },
+          "h24": {
+            "buys": 882,
+            "sells": 720
+          }
+        },
+        "volume": {
+          "h24": 36413.28,
+          "h6": 36413.28,
+          "h1": 5662.42,
+          "m5": 59.11
+        },
+        "priceChange": {
+          "m5": 3.5,
+          "h1": -42.95,
+          "h6": -75.86,
+          "h24": -75.86
+        },
+        "liquidity": {
+          "base": 420740114,
+          "quote": 24.3059,
+          "usd": 3990.23
+        },
+        "fdv": 5986,
+        "marketCap": 5986,
+        "pairCreatedAt": 1797709941000,
+        "info": {
+          "imageUrl": "https://cdn.dexscreener.com/cms/images/Z2iVbzv4UDaWweFR?width=800&height=800&quality=95&format=auto",
+          "header": "https://cdn.dexscreener.com/cms/images/m6RdrhK4mjEUOmrI?width=1500&height=500&quality=95&format=auto",
+          "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/9uNx3spzxySEvdqaBcVjuB46weTAruskQUKVkxyXpump?timestamp=1797717300000",
+          "websites": [],
+          "socials": [
+            {
+              "url": "https://x.com/Ruckus_thecat",
+              "type": "twitter"
+            }
+          ]
+        }
+      }
+    ],
+    "pair": {
+      "chainId": "solana",
+      "dexId": "pumpswap",
+      "url": "https://dexscreener.com/solana/2urcbyrgxm94z44zcmgmuqjulhfkpeqgu4jeop22m7vw",
+      "pairAddress": "2urcbyRgXM94z44ZCmgmUqJULHFkPeQGu4jEoP22M7vW",
+      "baseToken": {
+        "address": "9uNx3spzxySEvdqaBcVjuB46weTAruskQUKVkxyXpump",
+        "name": "Ruckus",
+        "symbol": "RUCKUS"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.00000009932",
+      "priceUsd": "0.000005996",
+      "txns": {
+        "m5": {
+          "buys": 3,
+          "sells": 1
+        },
+        "h1": {
+          "buys": 143,
+          "sells": 121
+        },
+        "h6": {
+          "buys": 882,
+          "sells": 720
+        },
+        "h24": {
+          "buys": 882,
+          "sells": 720
+        }
+      },
+      "volume": {
+        "h24": 36413.28,
+        "h6": 36413.28,
+        "h1": 5662.42,
+        "m5": 59.11
+      },
+      "priceChange": {
+        "m5": 3.5,
+        "h1": -42.95,
+        "h6": -75.86,
+        "h24": -75.86
+      },
+      "liquidity": {
+        "base": 420740114,
+        "quote": 24.3059,
+        "usd": 3990.23
+      },
+      "fdv": 5986,
+      "marketCap": 5986,
+      "pairCreatedAt": 1797709941000,
+      "info": {
+        "imageUrl": "https://cdn.dexscreener.com/cms/images/Z2iVbzv4UDaWweFR?width=800&height=800&quality=95&format=auto",
+        "header": "https://cdn.dexscreener.com/cms/images/m6RdrhK4mjEUOmrI?width=1500&height=500&quality=95&format=auto",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/9uNx3spzxySEvdqaBcVjuB46weTAruskQUKVkxyXpump?timestamp=1797717300000",
+        "websites": [],
+        "socials": [
+          {
+            "url": "https://x.com/Ruckus_thecat",
+            "type": "twitter"
+          }
+        ]
+      }
+    }
+  }
+}
