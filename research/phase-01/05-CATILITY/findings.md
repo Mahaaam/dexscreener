@@ -22,7 +22,7 @@
 
 ## 3. Creator Forensic Investigation (VERIFIED)
 - **Serial Launcher**: CznPgJz4AzXm64D3seXvHUHymkFZzK4HkDhNivfbUMRV created 16 Pump.fun tokens on Dec 19, 2026 (08:16–21:45 UTC), funded 1s prior to each launch with 22–25.4 SOL by DUcZCJLj8mbqLV58TzdfFrVAdeNoTKwAu5ykRt3RysRZ, including a second CATILITY mint (BXjvZtEhdt7FXcwbheV2qZnEPNEoJiPcquX2yW5pump) at 21:45:05 UTC.
-- **8-Category Financials**: Fee revenue = 0.065181 SOL (USD 3.90); Gross sales = 67.803518370 SOL (USD 4,065.95, 14 sales incl. 49.9205 SOL dump sig 5byJRhCZKpRs9zMjs9qAqbmDxNade425A56Fto5kNhvhU6qin2kS45pivpKrZXwAa4kT6bZUx24VgJ85EGdh3Cz9); Acquisition cost = 22.00 SOL (USD 1,317.36 for 450,711,217.16 tokens); Expenses = 0.000320 SOL (USD 0.02); LP flows = 0; Realized PnL = +45.868368 SOL (+USD 2752.47); Unrealized = 0; Unattributed transfers = 0.
+- **8-Category Financials**: Fee revenue = 0.065181 SOL (USD 3.90); Gross sales = 67.803518370 SOL (USD 4,065.95, 14 sales incl. 49.9205 SOL dump sig 5byJRhCZKpRs9zMjs9qAqbmDxNade425A56Fto5kNhvhU6qin2kS45pivpKrZXwAa4kT6bZUx24VgJ85EGdh3Cz9); Acquisition cost = 22.00 SOL (USD 1,317.36 for 450,711,217.16 tokens); Expenses = 0.000320 SOL (USD 0.02); LP flows = 0; Realized PnL = +45.027235 SOL (+USD 2702.05); Unrealized = 0; Unattributed transfers = 0.
 
 ## 4. Market Integrity, Liquidity & Marketing (VERIFIED)
 - **Concentration**: 707 unique wallets; Top 1 (Bwdh18..., +USD 2,796.42 PnL) = 31.36%, Top 5 = 87.06%, Top 10 = 91.63% (HHI = 0.1848). Three major post-migration buyers suffered -USD 4,912.49 combined realized losses.

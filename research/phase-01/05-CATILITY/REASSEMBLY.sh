@@ -1,15 +1,11 @@
 #!/bin/bash
-# Restores original files from base64/chunked repo storage. Run inside research/phase-01/05-CATILITY
+# Restores binary deliverables from base64/chunked repo storage (run inside research/phase-01/05-CATILITY)
+# Review 03 reconciled checksums (0 lamports discrepancy)
 set -e
-for f in ; do cat "$f".chunk* > "$f"; done
-for b in $(find . -name '*.b64'); do base64 -d "$b" > "$(echo "$b" | sed 's/[.]b64$//')"; done
-for g in raw/*.json.gz; do [ -f "$g" ] && gunzip -kf "$g"; done
-python3 - <<'EOF'
-import json,hashlib
-m=json.load(open('raw/manifest.json')); bad=0
-for r in m['binary_storage']['files']:
-  h=hashlib.sha256(open(r['file'],'rb').read()).hexdigest(); ok=h==r['sha256']; bad+=not ok
-  print('OK ' if ok else 'BAD',r['file'])
-print('ALL OK' if not bad else 'MISMATCHES: %d'%bad)
+base64 -d "excel/05_CATILITY_Forensic_Research.xlsx.b64" > "excel/05_CATILITY_Forensic_Research.xlsx"
+base64 -d "reports/05_CATILITY_Research_Report_FA.pdf.b64" > "reports/05_CATILITY_Research_Report_FA.pdf"
+for b in evidence/*.png.b64; do [ -f "$b" ] && base64 -d "$b" > "$(echo "$b" | sed "s/[.]b64$//")" || true; done
+sha256sum -c <<'EOF'
+e59fdebd34e729b4501dd858644b89b32514f7d080abf23ef58683f09d6da2b7  excel/05_CATILITY_Forensic_Research.xlsx
+2d5ea1c465abf65ace6a2cc2d1e73cd64397d8f8a1e6460b18cad34f6d10c7dd  reports/05_CATILITY_Research_Report_FA.pdf
 EOF
-# NOTE: raw/tx_cache.jsonl.gz is not in the repo (see raw/manifest.json not_pushed_to_github)

@@ -164,57 +164,57 @@
   "creator_financials": [
     {
       "category": "1_creator_fee_revenue",
-      "amount_sol": "0.065169339",
-      "amount_usd": "3.90",
-      "tx_count": 2,
+      "amount_sol": "0.000000000",
+      "amount_usd": "0.00",
+      "tx_count": "0",
       "verification_level": "ONCHAIN_VERIFIED",
-      "notes": "Verified on-chain CATILITY creator fee sweep (2 events, sig 3Z7NUfXW1N8V2icn...)."
+      "notes": "Creator wallet CznPgJ.. received 0 CATILITY fee claims directly (+0.000010000 rebate in mvfxmi9g..); 2.725133239 SOL ($163.29) of CATILITY-specific creator fees accrued to vaults 64pMeh4N.. (0.340438879) & BUaauxyz.. (2.384694360) and were claimed directly by master funder DUcZCJLj.. in mvfxmi9g.."
     },
     {
       "category": "2_gross_token_sale_proceeds",
-      "amount_sol": "67.803518370",
-      "amount_usd": "4065.95",
-      "tx_count": 14,
+      "amount_sol": "67.081060709",
+      "amount_usd": "4022.63",
+      "tx_count": "14",
       "verification_level": "ONCHAIN_VERIFIED",
-      "notes": "Gross SOL/USD received from 14 verified on-chain CATILITY sales by creator."
+      "notes": "Net SOL received by creator wallet across 14 CATILITY sells (gross swap quote 67.803518370 minus 0.486407770 PS creator fee, 0.236597241 protocol fees, 0.000220000 tx fees, plus 0.000767350 ATA close refund)."
     },
     {
       "category": "3_token_acquisition_costs",
-      "amount_sol": "22",
-      "amount_usd": "1317.36",
-      "tx_count": 1,
+      "amount_sol": "22.053820400",
+      "amount_usd": "1320.58",
+      "tx_count": "1",
       "verification_level": "ONCHAIN_VERIFIED",
-      "notes": "SOL/USD spent on 1 verified CATILITY purchases (22.00 SOL dev buy in creation tx for 450,711,217.16 tokens)."
+      "notes": "Total creator wallet SOL outflow in creation+dev buy tx koRRKNVU.. (21.897650173 BC deposit + 0.103209877 PF fee + 0.050000000 Jito tip + 0.002930350 mint/BC/ATA rent + 0.000030000 tx fee)."
     },
     {
       "category": "4_network_and_trading_expenses",
-      "amount_sol": "0.000320",
-      "amount_usd": "0.02",
-      "tx_count": 19,
+      "amount_sol": "0.000005000",
+      "amount_usd": "0.00",
+      "tx_count": "1",
       "verification_level": "ONCHAIN_VERIFIED",
-      "notes": "Network base+priority fees and protocol trading fees paid on CATILITY creator transactions."
+      "notes": "Additional creator tx fee outside buy/sell (3Z7NUfXW.. SweepCreatorFee = -0.000005000 SOL). Buy/sell overhead (0.053820400 buy + 0.722457661 net sell = 0.776278061 SOL) is already net in Rows 2-3."
     },
     {
       "category": "5_liquidity_related_flows",
       "amount_sol": "0",
       "amount_usd": "0.00",
-      "tx_count": 0,
+      "tx_count": "0",
       "verification_level": "ONCHAIN_VERIFIED",
       "notes": "No direct creator LP deposits/withdrawals; migration & 17.584505298 WSOL boost vault were protocol-executed by Pump.fun/PumpSwap."
     },
     {
       "category": "6_realized_pnl",
-      "amount_sol": "45.868367709",
-      "amount_usd": "2752.47",
-      "tx_count": 15,
+      "amount_sol": "45.027235309",
+      "amount_usd": "2702.05",
+      "tx_count": "16",
       "verification_level": "ONCHAIN_VERIFIED",
-      "notes": "Realized PnL = Gross Sale Proceeds - Acquisition Costs - Expenses + Verified Creator Fee Revenue."
+      "notes": "Creator-wallet-only net PnL = 45.027240309 (independently observed net buy/sell wallet change) - 0.000005000 (sweep tx fee). Creator+Funder combined CATILITY PnL = 45.027240309 + 2.725133239 - 0.000005000 + 0.000010000 = 47.752378548 SOL ($2,865.34)."
     },
     {
       "category": "7_unrealized_holdings",
       "amount_sol": "0.000000",
       "amount_usd": "0.00",
-      "tx_count": 0,
+      "tx_count": "0",
       "verification_level": "ONCHAIN_VERIFIED",
       "notes": "Remaining CATILITY balance at cutoff: 0 tokens (RugCheck confirms creatorBalance=0)."
     },
@@ -222,7 +222,7 @@
       "category": "8_unattributed_transfers",
       "amount_sol": "0",
       "amount_usd": "0.00",
-      "tx_count": 0,
+      "tx_count": "0",
       "verification_level": "ONCHAIN_VERIFIED",
       "notes": "No unattributed CATILITY token transfers out of creator wallet."
     }
@@ -1094,5 +1094,13 @@
       "peak_mcap_usd": "75202.06",
       "end_liq_usd": "87.09"
     }
-  ]
+  ],
+  "review03_reconciliation": {
+    "net_buy_sell_wallet_change_sol": "45.027240309",
+    "net_buy_sell_wallet_change_usd": "2702.05",
+    "creator_wallet_only_net_pnl_sol": "45.027235309",
+    "creator_plus_funder_combined_pnl_sol": "47.752378548",
+    "creator_plus_funder_combined_pnl_usd": "2865.34",
+    "catility_vault_fees_claimed_by_funder_sol": "2.725133239"
+  }
 }
