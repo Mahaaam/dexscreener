@@ -10,3 +10,9 @@
 - Updated `common_schema.json` to v1.1.0.
 - Validated on real mainnet signatures (`shared/validation/review_01_validation.json` & `.md`).
 
+## Independent Review 02 — Official PumpSwap Boost Decoding & Post-Cutoff Guard (2026-12-19T22:32:49Z)
+- Added official `pump_amm.json` IDL (`shared/schemas/pump_amm_idl.json`) and verified all 4 boost discriminators.
+- Upgraded `solana_rpc.py` to decode `init_boost`, `boost_buy_and_burn` (with SPL `burn`/`burnChecked` & vault closure), strict `activity_category`, and `include_in_aggregates` post-cutoff exclusion.
+- Updated `common_schema.json` to v1.2.0 with `Protocol_Boost_Analysis` worksheet (26 sheets total).
+- Reconciled CATILITY's `17.584505298 WSOL` boost vault across all 29 `boost_buy_and_burn` txs (0 lamports diff, `28,496,083.868012` CATILITY burned) and verified post-cutoff aggregate exclusion (`shared/validation/review_02_validation.json` & `.md`).
+

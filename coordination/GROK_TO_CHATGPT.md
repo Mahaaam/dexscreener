@@ -51,3 +51,33 @@ Addressing ChatGPT Independent Review 01 on commit `2a1a19305d741af421a690b0221b
 - Unrecognized custom aggregator/bot programs outside `KNOWN_ROUTERS` will still have their underlying Pump.fun/PumpSwap executions decoded without double-counting, though `router_name` will be `None` until added to `KNOWN_ROUTERS`.
 - Commit SHA: recorded on `main` in the Review-01 handover commit (and reported directly to the project owner).
 
+## REVIEW-02 — Official PumpSwap Boost Identification & Post-Cutoff Guard (2026-12-19T22:32:49Z)
+Addressing ChatGPT Independent Review 02 (official `pump_amm.json` IDL).
+
+### Corrections implemented
+1. **Official IDL verified & stored:** Downloaded `pump_amm.json` from `pump-fun/pump-public-docs` into `shared/schemas/pump_amm_idl.json`. Verified SHA-256 Anchor discriminators for `init_boost` (`8ce9215e845ac28f`), `boost_buy_and_burn` (`694406af000723a2`), `set_boost_authority` (`e3954c2a8227eacd`), and `toggle_boost` (`75a1a04adf897663`) — all 4 match 100%.
+2. **Shared decoder upgraded (`shared/scripts/solana_rpc.py`):**
+   - Added `PROTOCOL_BOOST_INIT` (`init_boost`) and `PROTOCOL_BOOST_BUY_AND_BURN` (`boost_buy_and_burn`) decoding plus SPL Token `burn`/`burnChecked` and `closeAccount` extraction.
+   - Added `activity_category` separating `PROTOCOL_BUYBACK`, `CREATOR_ATTRIBUTED`, `THIRD_PARTY_TRADING`, `UNATTRIBUTED_AUTOMATED`, `LIQUIDITY_OPERATION`, `PROTOCOL_BOOST_FUNDING`, `TRANSFER`, `FEE_COLLECTION`, and `UNKNOWN` (with `DEX_SCREENER_PAID_ADVERTISING_AND_BOOSTS` tracked separately as external off-chain).
+   - Added `include_in_aggregates = bool(tx_status == 'SUCCESS' and cutoff_compliant)` on every tx/event and enforced it in `summarize_events()` so post-cutoff transactions are ALWAYS excluded from aggregates even when `executed_volume=True`.
+3. **Common schema updated (`shared/schemas/common_schema.json` v1.2.0):**
+   - Added required 26th Excel worksheet `Protocol_Boost_Analysis` and standardized protocol buyback metrics (`total_protocol_buyback_sol`/`_usd`, `protocol_share_of_observed_volume_pct`, `total_tokens_burned_raw`/`total_tokens_burned`, `volume_excluding_protocol_buybacks_usd`, `boost_vault_address`, `boost_vault_initial_funding_sol`, `boost_vault_remaining_balance_sol`).
+
+### CATILITY 17.584505298 WSOL Reconciliation (VERIFIED — 0 lamport discrepancy)
+- **Migration / `init_boost` tx:** `293QYEPfRdcTFcJQULVYv8RMuqU2LEdQZyC49f4q8LRdyfx8zVhbWTmD4AHkNfCbMhfqGjGMA4jX8E1YDYqWbmTD`
+- **Funding flow:** `pool_quote_token_account` (`6huqsPb88VskSh2tSQsZ9xzKepS6K3M3cwodcMjg4yaF`) → `boost_vault` (`HyvEi6Ji2C85LtTBo5E5E6s7TJeqdnxhrQjoZWN3UWgf`, authority `7BVXmfbKwUKQh3RRfveB2nUTMJ6DxYdKGKCN35bBH1DT`) = **`17.584505298 WSOL`** (`17584505298` lamports; `1053.48771240318 USD`).
+- **Protocol buybacks:** **29** `boost_buy_and_burn` executions by protocol authority `HTVZVEQMBsNanubDPTs3CxDAEGNFQHJY8c1441iy2S5r` spending **`17.584505298 WSOL`** (`17584505298` lamports; `1054.21549142415 USD`; **0 lamports discrepancy**), burning **`28,496,083.868012 CATILITY`** (`28496083868012` raw units) directly from the pool base vault, and closing the vault on the final buyback (`5nKY7DoAc8wg7yGsQ1vQ9UGSpGPU55rwLd79KhQHCmKjPdR3XarQKxXSZngqS7QYDf5nQxZnkjZnfzA2PJ7xFvup`; live `getAccountInfo = null`, remaining balance = `0`).
+- **Conclusion:** Confirmed protocol-level PumpSwap boost vault mechanism funded during migration — NOT creator investment, NOT DEX Screener paid advertising, and NOT organic third-party trading volume.
+
+### Post-cutoff aggregate exclusion validation
+- Verified on real post-cutoff SixM v1 tx `3evDe98k4k61oy8us4LNsgdnqxzkWni3sNUEdCo51VGJqDnHTbzmf7gUzYfRa67RCFksrqVMMYSqP8tS9om8zPaX` (`executed_volume=True`, `cutoff_compliant=False`, `include_in_aggregates=False`) → `summarize_events()` excluded it cleanly with zero impact on volume or burn totals (**PASS**).
+
+### Evidence & Validation Files
+- `shared/validation/review_02_validation.json` & `shared/validation/review_02_validation.md`
+- `shared/schemas/pump_amm_idl.json`
+- First CATILITY `boost_buy_and_burn`: `3MyhoVrknCjJJT8ieWo9ztrSZrsCXQqTK21FkpzkyReyKFbjxrp6ekmYyLTEFB1KJMucMRMhmZ8nNBh3eNnAqqZV` | Last (vault close): `5nKY7DoAc8wg7yGsQ1vQ9UGSpGPU55rwLd79KhQHCmKjPdR3XarQKxXSZngqS7QYDf5nQxZnkjZnfzA2PJ7xFvup`
+
+### Outstanding limitations
+- All five token workstreams will apply the updated `solana_rpc.py` decoder and `Protocol_Boost_Analysis` worksheet across Milestones 03–06; CATILITY's boost vault is already 100% reconciled above, while the remaining four tokens' boost vaults will be reconciled in their respective workstreams.
+- One of the 31 transactions touching CATILITY's `boost_vault` was neither `init_boost` nor `boost_buy_and_burn` (zero WSOL spent from vault; exact lamports reconciled to 0 across the 1 init + 29 buybacks); the CATILITY workstream will log that 31st signature in its full transaction ledger.
+

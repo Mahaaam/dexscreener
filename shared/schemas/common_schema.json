@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1.0",
+  "schema_version": "1.2.0",
   "project": "SOLANA TOKEN LAUNCH INTELLIGENCE",
   "phase": "PHASE 01",
   "research_cutoff": {
@@ -121,7 +121,11 @@
       "protocol_or_creator_fee_sol",
       "source",
       "verification_level",
-      "solscan_url"
+      "solscan_url",
+      "activity_category",
+      "include_in_aggregates",
+      "burn_amount_raw",
+      "boost_meta"
     ],
     "wallets": [
       "wallet",
@@ -228,7 +232,17 @@
       "creator_sale_proceeds_sol",
       "completion",
       "data_quality",
-      "key_findings"
+      "key_findings",
+      "protocol_buyback_count",
+      "total_protocol_buyback_sol",
+      "total_protocol_buyback_usd",
+      "protocol_share_of_observed_volume_pct",
+      "total_tokens_burned_raw",
+      "total_tokens_burned",
+      "volume_excluding_protocol_buybacks_usd",
+      "boost_vault_address",
+      "boost_vault_initial_funding_sol",
+      "boost_vault_remaining_balance_sol"
     ],
     "status_json": [
       "agent",
@@ -250,10 +264,34 @@
       "completion",
       "last_update_utc",
       "blockers"
+    ],
+    "protocol_boost_analysis": [
+      "token",
+      "mint",
+      "pool",
+      "boost_vault_address",
+      "boost_vault_authority",
+      "funding_source_account",
+      "init_boost_signature",
+      "boost_vault_initial_funding_sol",
+      "boost_vault_initial_funding_usd",
+      "boost_buy_and_burn_count",
+      "total_protocol_buyback_sol",
+      "total_protocol_buyback_usd",
+      "protocol_share_of_observed_volume_pct",
+      "volume_excluding_protocol_buybacks_usd",
+      "total_tokens_burned_raw",
+      "total_tokens_burned",
+      "boost_vault_remaining_balance_sol",
+      "vault_closed",
+      "protocol_authority",
+      "first_buyback_signature",
+      "last_buyback_signature",
+      "verification_level"
     ]
   },
-  "updated_utc": "2026-12-19T22:18:04Z",
-  "review_reference": "INDEPENDENT REVIEW 01 on commit 2a1a19305d741af421a690b0221bf70f37686735",
+  "updated_utc": "2026-12-19T22:32:49Z",
+  "review_reference": "INDEPENDENT REVIEW 02 (Official PumpSwap IDL Boost Identification)",
   "max_supported_tx_version": 1,
   "tx_version_policy": "Default maxSupportedTransactionVersion=1 (Solana mainnet live txs include legacy, v0, and v1; live probe proved v0 fails with -32015 on v1 txs). Auto-bumps on -32015 if higher version appears. Explicitly classify SUCCESS, FAILED, NULL_OR_MISSING, UNSUPPORTED_VERSION, FETCH_ERROR; never silently discard.",
   "pagination_policy": "Explicitly track pagination_complete (True only when getSignaturesForAddress terminates with < limit or 0 records), post_cutoff_excluded, missing_blocktime_count, failed_count, null_or_missing_count, unsupported_version_count.",
@@ -265,8 +303,61 @@
     "MIGRATION",
     "TRANSFER",
     "FEE_COLLECTION",
+    "PROTOCOL_BOOST_INIT",
+    "PROTOCOL_BOOST_BUY_AND_BURN",
     "UNKNOWN"
   ],
   "numeric_precision": "Exact integer token_amount_raw (base units), token_decimals, sol_lamports, fee_lamports preserved alongside Python decimal.Decimal (prec=28) human quantities, prices, and USD values. Missing prices are null/UNKNOWN; fallback/prev-minute prices flagged is_estimated=True with price_source.",
-  "wallet_attribution_policy": "Always separate fee_payer, signers, token_account_owner, sol_recipient, actual_trader, router_program, co_signers, shared_signer_flag. Never assume shared signer or fee payer equals one trader. Never attribute wallets to creators without on-chain evidence."
+  "wallet_attribution_policy": "Always separate fee_payer, signers, token_account_owner, sol_recipient, actual_trader, router_program, co_signers, shared_signer_flag. Never assume shared signer or fee payer equals one trader. Never attribute wallets to creators without on-chain evidence.",
+  "official_idl_references": {
+    "pump_amm": "https://github.com/pump-fun/pump-public-docs/blob/main/idl/pump_amm.json",
+    "local_copy": "shared/schemas/pump_amm_idl.json",
+    "confirmed_boost_discriminators": {
+      "init_boost": "8ce9215e845ac28f",
+      "boost_buy_and_burn": "694406af000723a2",
+      "set_boost_authority": "e3954c2a8227eacd",
+      "toggle_boost": "75a1a04adf897663"
+    }
+  },
+  "activity_categories": [
+    "PROTOCOL_BUYBACK",
+    "CREATOR_ATTRIBUTED",
+    "THIRD_PARTY_TRADING",
+    "UNATTRIBUTED_AUTOMATED",
+    "LIQUIDITY_OPERATION",
+    "PROTOCOL_BOOST_FUNDING",
+    "DEX_SCREENER_PAID_ADVERTISING_AND_BOOSTS",
+    "TRANSFER",
+    "FEE_COLLECTION",
+    "UNKNOWN"
+  ],
+  "post_cutoff_policy": "Every decoded transaction and event carries cutoff_compliant and include_in_aggregates = bool(tx_status == 'SUCCESS' and cutoff_compliant). Post-cutoff transactions are ALWAYS excluded from all research aggregates even when executed_volume=True.",
+  "excel_worksheets_required": [
+    "01_Dashboard",
+    "02_Token_Identity",
+    "03_Launch_Timeline",
+    "04_Bonding_Curve",
+    "05_Pool_Migration",
+    "06_All_Transactions",
+    "07_Trades_Over_100",
+    "08_Large_Trades",
+    "09_Minute_Analysis",
+    "10_Wallet_Summary",
+    "11_Creator_Activity",
+    "12_Related_Wallets",
+    "13_Early_Buyers",
+    "14_Bot_Analysis",
+    "15_Liquidity_History",
+    "16_Price_Analysis",
+    "17_Holder_Distribution",
+    "18_Fee_Analysis",
+    "19_Creator_Financials",
+    "20_Marketing",
+    "21_Market_Integrity",
+    "22_Key_Events",
+    "23_Data_Quality",
+    "24_Sources",
+    "25_Conclusions",
+    "Protocol_Boost_Analysis"
+  ]
 }
