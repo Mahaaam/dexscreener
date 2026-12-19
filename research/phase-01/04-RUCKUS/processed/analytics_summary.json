@@ -1,0 +1,258 @@
+{
+  "generated_utc": "2026-12-19T22:39:44Z",
+  "schema_version": "1.2.0",
+  "token": "RUCKUS",
+  "name": "Ruckus",
+  "mint": "9uNx3spzxySEvdqaBcVjuB46weTAruskQUKVkxyXpump",
+  "pool": "2urcbyRgXM94z44ZCmgmUqJULHFkPeQGu4jEoP22M7vW",
+  "bonding_curve": "87sgSNfLUsou7tAsY6AXtRXtZNypBvttr5Za3pNcENqv",
+  "creator": "EArQZbNCTQ8JDHNbCsoFVJK9qESqeiHguGtTSuT8kAXR",
+  "boost_vault_owner": "DzrHx9sWkiTvCoYiySXbyr3f4XocHWR5YgrYM81KwMwk",
+  "boost_vault_wsol": "F9Ao6uuPmeFHwwyXqwf2YVfnZAN5Q1MBHQxzUyhv5SVi",
+  "creation_sig": "4GovXCdHJNbfUxxpUMzv9kpU6DcbL1cvzPL9g7d4JmDYv9v1RXqaa62ZxKGydCQcesWQt5mNfocqmwdzPa8U1PRx",
+  "creation_utc": "2026-12-19T18:25:58Z",
+  "creation_tehran": "2026-12-19T21:55:58+03:30",
+  "migration_sig": "NQs5NyyeZpfzxoSeEGsuE8zwuuvZ9ffjRn66nAjaowyWz2CDmMrGDbbG8Z45BbWWeoDtXoFrGBkwK6fYacfmxQu",
+  "migration_utc": "2026-12-19T19:52:21Z",
+  "migration_tehran": "2026-12-19T23:22:21+03:30",
+  "graduation_duration_s": 5183,
+  "cutoff_utc": "2026-12-19T21:56:00Z",
+  "cutoff_tehran": "2026-12-20T01:26:00+03:30",
+  "cutoff_unix": 1797717360,
+  "census": {
+    "mint_sigs_in_cutoff": 81242,
+    "mint_sigs_post_cutoff_excluded": 16,
+    "pool_sigs_in_cutoff": 7041,
+    "pool_sigs_in_cutoff_ok": 3358,
+    "pool_sigs_in_cutoff_fail": 3683,
+    "pool_sigs_post_cutoff_excluded": 17,
+    "full_txs_fetched_in_cache": 6895,
+    "valid_succeeded_txs_parsed": 6644,
+    "failed_txs_parsed": 251,
+    "null_or_error_txs": 0,
+    "dup_raw_lines_skipped": 0,
+    "dup_events_removed": 0,
+    "total_decoded_events": 2130
+  },
+  "pumpswap_complete": {
+    "coverage_pct": 100.0,
+    "regular_swaps": 1786,
+    "buys": 990,
+    "sells": 796,
+    "regular_volume_sol": "689.8790",
+    "regular_volume_usd": "41282.47",
+    "protocol_boost_events": 29,
+    "protocol_boost_vol_sol": "17.5845",
+    "protocol_boost_vol_usd": "1051.77",
+    "protocol_boost_burned_tokens": "52371876.126833",
+    "protocol_boost_burned_raw": 52371876126833,
+    "protocol_boost_vault_remaining_onchain": "0 (CLOSED)",
+    "total_incl_boost_events": 1815,
+    "total_incl_boost_vol_sol": "707.4636",
+    "total_incl_boost_vol_usd": "42334.24",
+    "protocol_share_of_pumpswap_vol_pct": "2.49",
+    "unique_pumpswap_traders": 572,
+    "top5_trader_vol_share_pct": 13.76,
+    "top10_trader_vol_share_pct": 20.85,
+    "peak_mcap_usd": "25484.23",
+    "peak_price_usd": "0.0000259069",
+    "cutoff_price_usd": "0.0000056685",
+    "max_drawdown_pct": "-84.23",
+    "liquidity_initial_usd": "8076.51",
+    "liquidity_cutoff_sol": "23.3452",
+    "liquidity_cutoff_usd": "2817.29"
+  },
+  "six_category_pumpswap": {
+    "LIQUIDITY_OPERATION": {
+      "events": 1,
+      "sol": "85.0575",
+      "usd": "5090.69"
+    },
+    "THIRD_PARTY_TRADING": {
+      "events": 1577,
+      "sol": "597.5049",
+      "usd": "35748.53"
+    },
+    "UNATTRIBUTED_AUTOMATED": {
+      "events": 239,
+      "sol": "91.9760",
+      "usd": "5510.13"
+    },
+    "PROTOCOL_BUYBACK": {
+      "events": 29,
+      "sol": "17.5845",
+      "usd": "1051.77"
+    },
+    "OTHER": {
+      "events": 60,
+      "sol": "4.1023",
+      "usd": "245.52"
+    },
+    "CREATOR_ATTRIBUTED": {
+      "events": 16,
+      "sol": "8.9945",
+      "usd": "537.52"
+    }
+  },
+  "bonding_curve_summary": {
+    "bc_only_sigs_in_cutoff": 74215,
+    "bc_swaps_decoded_sample": 161,
+    "bc_vol_usd_decoded_sample": "5412.38"
+  },
+  "thresholds": [
+    {
+      "threshold_usd": 0,
+      "all_recovered_count": 1974,
+      "all_recovered_vol_usd": "47746.62",
+      "pumpswap_count": 1815,
+      "pumpswap_vol_usd": "42334.24"
+    },
+    {
+      "threshold_usd": 10,
+      "all_recovered_count": 1015,
+      "all_recovered_vol_usd": "44391.92",
+      "pumpswap_count": 900,
+      "pumpswap_vol_usd": "39135.02"
+    },
+    {
+      "threshold_usd": 50,
+      "all_recovered_count": 228,
+      "all_recovered_vol_usd": "24549.24",
+      "pumpswap_count": 193,
+      "pumpswap_vol_usd": "21405.01"
+    },
+    {
+      "threshold_usd": 100,
+      "all_recovered_count": 79,
+      "all_recovered_vol_usd": "14116.57",
+      "pumpswap_count": 73,
+      "pumpswap_vol_usd": "12926.61"
+    },
+    {
+      "threshold_usd": 500,
+      "all_recovered_count": 0,
+      "all_recovered_vol_usd": "0.00",
+      "pumpswap_count": 0,
+      "pumpswap_vol_usd": "0.00"
+    },
+    {
+      "threshold_usd": 1000,
+      "all_recovered_count": 0,
+      "all_recovered_vol_usd": "0.00",
+      "pumpswap_count": 0,
+      "pumpswap_vol_usd": "0.00"
+    },
+    {
+      "threshold_usd": 5000,
+      "all_recovered_count": 0,
+      "all_recovered_vol_usd": "0.00",
+      "pumpswap_count": 0,
+      "pumpswap_vol_usd": "0.00"
+    }
+  ],
+  "creator_financials": {
+    "creator_wallet": "EArQZbNCTQ8JDHNbCsoFVJK9qESqeiHguGtTSuT8kAXR",
+    "1_creator_fee_revenue": {
+      "sol": "4.298170197",
+      "usd": "256.85",
+      "claims_count": 7,
+      "note": "7 on-chain CollectCreatorFee/CollectCoinCreatorFee claims (first claim 3.3691 SOL swept Pump.fun & PumpSwap vaults; 6 subsequent claims = 0.9291 SOL). Note: creator vaults may include residual uncollected fees from prior launches.",
+      "claims": [
+        {
+          "sig": "CYsNdwa4vRWoEWRbuZh33ahj1zT1P392krMwyri7y95ndPsT3VRDj23Z9z6WDRfgBAXE1tw87BGtZ2yaWrXLRiZ",
+          "utc": "2026-12-19T20:02:32Z",
+          "sol": "3.369065456",
+          "usd": "201.34"
+        },
+        {
+          "sig": "xSwpyMYeaidoDyG8vRXGsV3q3epUcp1MfPjUS6j2sVVt2HQfQZFFy1uhwr8VE5dNjG9ejwD4mNx712LmLPWR7KG",
+          "utc": "2026-12-19T20:13:09Z",
+          "sol": "0.228388909",
+          "usd": "13.63"
+        },
+        {
+          "sig": "2NdHEdbWPX3bUiHNwi9txWuuGcFTJHf8cshXaEP3taXzP4KZDYWEyfzJ17LGvf5Bd6LPJgGkJi5ZRw9dmAamR2sj",
+          "utc": "2026-12-19T20:21:08Z",
+          "sol": "0.285131436",
+          "usd": "17.02"
+        },
+        {
+          "sig": "5FJRd6yQKCZaaUAnxeSxrwBcGoMiovbuchWYiknwrkXV6Sp1yV5H1HjMhitA2h9ntp45fJEoB8ERuPLqY33sffnq",
+          "utc": "2026-12-19T20:25:47Z",
+          "sol": "0.082977938",
+          "usd": "4.96"
+        },
+        {
+          "sig": "xufK62WcMVFVRygmWDb6uTPi5NkDX3hJz7f5cVn15bpi1AhvmACQETbhToiawBXaPf6zAQjaEBBoaxh6pqYy8vR",
+          "utc": "2026-12-19T20:34:53Z",
+          "sol": "0.175289191",
+          "usd": "10.49"
+        },
+        {
+          "sig": "3VcyzcPuX37FHYGPNMBcdkkqtyKYjDkbZAkTqwYdEuao3PFYSz9jFkn7k48wWWMYBUHM9BztX6qxdGtVSPzPTBep",
+          "utc": "2026-12-19T20:39:08Z",
+          "sol": "0.060728354",
+          "usd": "3.63"
+        },
+        {
+          "sig": "3Z3gJshiTXAswmMqKWZ5u3WTaKxF7FemneNsQ6Hvaw4esnvuCjfn8Rb8dT7u91osv76mKepvE4ZDhrNi4iBg5BCK",
+          "utc": "2026-12-19T20:47:46Z",
+          "sol": "0.096588913",
+          "usd": "5.79"
+        }
+      ]
+    },
+    "2_gross_token_sale_proceeds": {
+      "sol": "4.389094585",
+      "usd": "264.09",
+      "tokens_sold": "89667837.024586",
+      "sell_txs": 5
+    },
+    "3_token_acquisition_costs": {
+      "sol": "4.051988900",
+      "usd": "243.63",
+      "tokens_bought": "110916461.378960",
+      "buy_txs": 7
+    },
+    "4_network_and_trading_expenses": {
+      "sol": "0.001803185",
+      "usd": "0.11",
+      "streamflow_rent_sol": "0.215115225"
+    },
+    "5_liquidity_related_flows": {
+      "sol": "0",
+      "usd": "0",
+      "note": "Creator did not directly deposit/withdraw LP; migration LP (67.4730 SOL) and Boost vault (17.5845 SOL) were funded automatically by Pump.fun bonding curve reserves."
+    },
+    "6_realized_pnl": {
+      "net_cashflow_incl_fees_sol": "4.633472697",
+      "net_cashflow_incl_fees_usd": "277.20",
+      "trading_only_realized_sol": "1.113358271"
+    },
+    "7_unrealized_holdings": {
+      "liquid_tokens": "1163624.354374",
+      "liquid_usd_at_cutoff": "6.60",
+      "streamflow_locked_tokens": "17085000.000000",
+      "streamflow_locked_usd_at_cutoff": "96.85"
+    },
+    "8_unattributed_transfers": {
+      "tokens_sent": "3000000.000000",
+      "recipient": "BuKqctfDskAcmz9XTHqcjxm6rfWhroKUNAr4jHHeWeuh",
+      "tx_sig": "5f4pGfhWcBxamasTY9wHx8jdb2V3FBEKKwQ49to25tfbfuFYPhC1sddu2HxbDgi8N1WFoE1NSGLpWq3pp2STk4bj"
+    }
+  },
+  "dexscreener_reconciliation": {
+    "dexscreener_fetched_utc": "2026-12-19T21:58:14Z",
+    "dexscreener_buys": 882,
+    "dexscreener_sells": 720,
+    "dexscreener_total_swaps": 1602,
+    "dexscreener_vol_usd": 36413.28,
+    "onchain_pumpswap_buys": 990,
+    "onchain_pumpswap_sells": 796,
+    "onchain_pumpswap_regular_swaps": 1786,
+    "onchain_pumpswap_regular_vol_usd": "41282.47",
+    "onchain_pumpswap_incl_boost_vol_usd": "42334.24"
+  },
+  "completion_classification": "VERIFIED_PARTIAL",
+  "data_quality": "HIGH_PUMPSWAP_COMPLETE_BC_SAMPLED"
+}
