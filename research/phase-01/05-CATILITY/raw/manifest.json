@@ -1,0 +1,114 @@
+{
+  "agent": "SOL-Research-05",
+  "token": "CATILITY",
+  "cutoff_unix": 1797717360,
+  "files": [
+    {
+      "filename": "external_apis.json",
+      "bytes": 404050,
+      "sha256": "85f19131debe48b52d2f857d2f7e0faac0cf1b6634f91e2caae6c7d2c1bfaee4"
+    },
+    {
+      "filename": "offchain_metadata.json",
+      "bytes": 667,
+      "sha256": "c6b31224e6f61cd5cf3ffdfe3e12b63d04324e83cc39234253fec6d871412933"
+    },
+    {
+      "filename": "rpc_identity.json",
+      "bytes": 2486,
+      "sha256": "6035c828f680577078e2f28c67a4eed5de3507e10cd37d697e732a928978abb0"
+    },
+    {
+      "filename": "signature_census.json",
+      "bytes": 334,
+      "sha256": "2faa0ec7c8d56c0fec1a0969dd96d2b0301762de5b70d239e3043c7e79466531"
+    },
+    {
+      "filename": "sigs_bonding_curve.json",
+      "bytes": 657107,
+      "sha256": "25cb1e16b92e718196939f0a4106cff7dcaf8b4cf390c3a7796a1462c84c8e80"
+    },
+    {
+      "filename": "sigs_creator.json",
+      "bytes": 80923,
+      "sha256": "9843aecdb5611563bd99fc2eeee2011834466a690c31375c216b0c4a3d974e81"
+    },
+    {
+      "filename": "sigs_mint.json",
+      "bytes": 1305159,
+      "sha256": "f1252fb2262ca9209c69e0dbdbfe38b51d68f087a78801565c0f66b88347aa7e"
+    },
+    {
+      "filename": "sigs_pool.json",
+      "bytes": 637182,
+      "sha256": "a57d613073ab3a16de0b33fc9c564520464180e9a900d5e51ffc4ce369e00ba8"
+    },
+    {
+      "filename": "sol_usd_cache.json",
+      "bytes": 17111,
+      "sha256": "832adc69b1a1b6cb8d4ded5094973b5d648ebec3839182a3269d12171ecd9325"
+    },
+    {
+      "filename": "tx_cache.jsonl.gz",
+      "bytes": 6239481,
+      "sha256": "693a1bb4b8f902197496d577a6f36a5bac7e78b0f3928b4344ba6fded25215ed"
+    }
+  ],
+  "binary_storage": {
+    "reason": "GitHub MCP accepts text only and rejects requests >~5 MB; binaries stored as base64 (.b64); text >3.2 MB gzip+base64; base64 >3 MB split into ordered .chunkNNN parts. Run REASSEMBLY.sh in research/phase-01/05-CATILITY to restore and verify SHA-256.",
+    "files": [
+      {
+        "file": "evidence/04_drawdown_and_boost.png",
+        "bytes": 88339,
+        "sha256": "31967125b3cdd2c41527e59561d5d1af4ee331293e8855e2154e9ba2c9888006",
+        "encoding": "base64",
+        "stored_as": "evidence/04_drawdown_and_boost.png.b64"
+      },
+      {
+        "file": "evidence/01_mcap_and_liquidity.png",
+        "bytes": 91330,
+        "sha256": "13ae4f1f5472f89ca694f911aaf7147eaeb168c5f1a7ec220bfd99676cff64b3",
+        "encoding": "base64",
+        "stored_as": "evidence/01_mcap_and_liquidity.png.b64"
+      },
+      {
+        "file": "evidence/02_volume_and_netflow.png",
+        "bytes": 85020,
+        "sha256": "ba9c237f7d059d555a8f7c3dcd8e9448e10927737be340f9e38e0a154788a4cf",
+        "encoding": "base64",
+        "stored_as": "evidence/02_volume_and_netflow.png.b64"
+      },
+      {
+        "file": "evidence/03_concentration_and_wallets.png",
+        "bytes": 104732,
+        "sha256": "2f801fb966425e95ad7caccba9a01b11b0276e5e7d3a3252830dbacadf0a3a59",
+        "encoding": "base64",
+        "stored_as": "evidence/03_concentration_and_wallets.png.b64"
+      },
+      {
+        "file": "excel/05_CATILITY_Forensic_Research.xlsx",
+        "bytes": 887685,
+        "sha256": "b02edadbd8aa02e0fee4be9dd8ca884c6c520f5c02f75c082b025bf5c117b627",
+        "encoding": "base64",
+        "stored_as": "excel/05_CATILITY_Forensic_Research.xlsx.b64"
+      },
+      {
+        "file": "reports/05_CATILITY_Research_Report_FA.pdf",
+        "bytes": 825254,
+        "sha256": "9c798ce4ac722b4d59eb8c41a588a10a01d94ec1d2ca758917c8f54844a872f9",
+        "encoding": "base64",
+        "stored_as": "reports/05_CATILITY_Research_Report_FA.pdf.b64"
+      }
+    ]
+  },
+  "not_pushed_to_github": [
+    {
+      "file": "raw/tx_cache.jsonl.gz",
+      "bytes": 6239481,
+      "sha256": "693a1bb4b8f902197496d577a6f36a5bac7e78b0f3928b4344ba6fded25215ed",
+      "base64_bytes_estimate": 8319308,
+      "reason": "6.24 MB gzip (~8.3 MB base64) kept in local research cache to keep the text-only GitHub MCP push under the 413 limit; contains the 4,256 fetched full transactions. Derived data is in processed/*.csv, processed/analysis_bundle.json and summary.json.",
+      "local_path": "/workspace/solana-intel/research/phase-01/05-CATILITY/raw/tx_cache.jsonl.gz"
+    }
+  ]
+}

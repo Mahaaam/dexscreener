@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.2.0",
+  "agent": "SOL-Research-05",
+  "token": "CATILITY",
+  "name": "Catility",
+  "mint": "Ry9DXCANFh5kkdw2jTWg9fKngqYan1jLjQvqkAbpump",
+  "pool": "FGEePdKqn2D2b17imvubozte3LFAaLmxVwzPdbrhD664",
+  "bonding_curve": "E7YW4HGRnCdYFJEQSBfcbrijGfmZEs2EDEj7wmiDmvpj",
+  "cutoff": {
+    "utc": "2026-12-19T21:56:00Z",
+    "tehran": "2026-12-20T01:26:00+03:30",
+    "unix": 1797717360
+  },
+  "creation_utc": "2026-12-19T19:25:37Z",
+  "creator": "CznPgJz4AzXm64D3seXvHUHymkFZzK4HkDhNivfbUMRV",
+  "creator_funder": "DUcZCJLj8mbqLV58TzdfFrVAdeNoTKwAu5ykRt3RysRZ",
+  "creator_launches_same_day": 16,
+  "graduation_utc": "2026-12-19T19:30:05Z",
+  "pool_creation_utc": "2026-12-19T19:30:05Z",
+  "graduation_duration_seconds": 268,
+  "transaction_count": 5279,
+  "succeeded_transaction_count": 3932,
+  "swap_event_count": 1509,
+  "user_swap_event_count": 1480,
+  "protocol_buyback_event_count": 29,
+  "failed_tx_count": 1347,
+  "post_cutoff_excluded": 0,
+  "null_or_missing_count": 0,
+  "unsupported_version_count": 0,
+  "pagination_complete": true,
+  "unique_wallets": 707,
+  "volume_usd": 37221.95,
+  "user_volume_excl_protocol_usd": 36167.73,
+  "protocol_buyback_sol": 17.584505298,
+  "protocol_buyback_usd": 1054.22,
+  "protocol_share_of_total_volume_pct": 2.83,
+  "tokens_burned": 28496083.868012,
+  "tokens_burned_raw": 28496083868012,
+  "peak_mcap_usd": 75202.06,
+  "max_drawdown": -0.9868,
+  "liquidity_initial_usd": 8106.39,
+  "liquidity_max_usd": 17078.0,
+  "liquidity_cutoff_usd": 87.09,
+  "creator_fee_sol": 0.065169339,
+  "creator_sale_proceeds_sol": 67.80351837,
+  "creator_acquisition_cost_sol": 22.0,
+  "creator_realized_pnl_sol": 45.868367709,
+  "creator_realized_pnl_usd": 2752.47,
+  "top5_volume_share": 0.8706,
+  "top10_volume_share": 0.9163,
+  "hhi_volume": 0.1848,
+  "six_category_breakdown": {
+    "b_creator_attributed": {
+      "count": 15,
+      "sol": "89.803518370",
+      "usd": "5383.31"
+    },
+    "c_third_party_trading": {
+      "count": 1425,
+      "sol": "505.646489627",
+      "usd": "30299.47"
+    },
+    "d_unattributed_automated": {
+      "count": 40,
+      "sol": "8.091541036",
+      "usd": "484.95"
+    },
+    "e_liquidity_and_boost_init": {
+      "count": 2,
+      "sol": "84.990359103",
+      "usd": "5091.77"
+    },
+    "a_protocol_buybacks": {
+      "count": 29,
+      "sol": "17.584505298",
+      "usd": "1054.22"
+    }
+  },
+  "protocol_boost_reconciliation": {
+    "boost_vault": "HyvEi6Ji2C85LtTBo5E5E6s7TJeqdnxhrQjoZWN3UWgf",
+    "init_boost_sol": "17.584505298",
+    "buyback_count": 29,
+    "total_buyback_spent_sol": "17.584505298",
+    "total_buyback_spent_usd": "1054.21549142415",
+    "reconciliation_diff_lamports": 0,
+    "total_tokens_burned": "28496083.868012",
+    "vault_closed": true,
+    "remaining_balance_lamports": 0
+  },
+  "completion": "VERIFIED_COMPLETE",
+  "data_quality": "VERIFIED_COMPLETE",
+  "deliverables": {
+    "excel": "research/phase-01/05-CATILITY/excel/05_CATILITY_Forensic_Research.xlsx",
+    "pdf": "research/phase-01/05-CATILITY/reports/05_CATILITY_Research_Report_FA.pdf",
+    "findings_md": "research/phase-01/05-CATILITY/findings.md"
+  },
+  "key_findings": [
+    "Serial launcher pattern (VERIFIED): Creator CznPgJz4AzXm64D3seXvHUHymkFZzK4HkDhNivfbUMRV launched 16 Pump.fun tokens on 2026-12-19, each funded 1s prior with 22-25.4 SOL by DUcZCJLj8mbqLV58TzdfFrVAdeNoTKwAu5ykRt3RysRZ, including a second CATILITY mint 2h20m later.",
+    "Creator acquired 450,711,217.16 CATILITY (45.07% of supply) for 22.00 SOL ($1,317.36) in creation tx and sold 100% across 14 sales for 67.8035 SOL ($4,065.95), realizing +45.87 SOL (+$2,752.47 incl. 0.0652 SOL verified fee sweep) within 17 minutes.",
+    "Protocol boost reconciled to 0 lamports diff (VERIFIED): PumpSwap init_boost funded 17.584505298 WSOL ($1,053.49) into vault HyvEi6Ji2C85LtTBo5E5E6s7TJeqdnxhrQjoZWN3UWgf; 29 boost_buy_and_burn executions spent 17.584505298 WSOL ($1,054.22, 2.83% of total volume) and burned 28,496,083.868012 CATILITY (2.85% supply) before closing at 0.",
+    "Extreme concentration & collapse (VERIFIED): Top 5 wallets generated 87.06% of total volume across 707 unique wallets; despite 100% LP burn, pool SOL reserves collapsed -98.93% to 0.724 SOL ($87.09 symmetric depth) and price dropped -98.68% from $75,202 peak mcap.",
+    "Marketing timing mismatch (VERIFIED): Paid DEX Screener tokenProfile (19:37:55 UTC) and @GemChaserSOL paid signal (19:42:42 UTC) occurred AFTER the creator 49.92 SOL dump (19:34:20 UTC) and full exit (19:42:00 UTC); official website catility.lol returns HTTP 404."
+  ]
+}

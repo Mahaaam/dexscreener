@@ -1,0 +1,17 @@
+{
+  "uri": "https://ipfs.io/ipfs/bafkreibxg5wyvav4fnriign2cn5dwodzwhfns2bv7hshjbvxsgaxiwfxxq",
+  "gateway_used": "https://gateway.pinata.cloud/ipfs/bafkreibxg5wyvav4fnriign2cn5dwodzwhfns2bv7hshjbvxsgaxiwfxxq",
+  "result": {
+    "ok": true,
+    "data": {
+      "name": "Catility",
+      "symbol": "CATILITY",
+      "description": "Most tokens do nothing useful, and this cat does even less on purpose.",
+      "image": "https://ipfs.io/ipfs/bafybeihvitisqrbejc7tqnkd2e3rtlecnrexpevn6ddpr7vkqalbatvcn4",
+      "createdOn": "https://pump.fun",
+      "showName": true,
+      "website": "https://www.catility.lol",
+      "twitter": "https://x.com/CatilityCoin"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "cutoff_unix": 1797717360,
+  "mint_count": 5273,
+  "pool_count": 2509,
+  "bonding_curve_count": 2718,
+  "bonding_curve_pagination_complete": true,
+  "creator_count": 340,
+  "creator_pagination_complete": true,
+  "union_token_pre_cutoff": 5279,
+  "union_succeeded": 3932,
+  "union_failed": 1347,
+  "creator_extra_pre_cutoff": 324
+}
