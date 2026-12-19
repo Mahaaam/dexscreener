@@ -1,4 +1,86 @@
-[... earlier output omitted: 83 lines, 3810 characters dropped from the start ...]
+#!/usr/bin/env python3
+"""SOL-Research-04 (RUCKUS): Complete Forensic Parser & Analytics Engine (Schema v1.2.0)."""
+import csv, json, os, sys
+from collections import Counter, defaultdict
+from datetime import datetime, timezone, timedelta
+from decimal import Decimal, getcontext, ROUND_HALF_UP
+
+getcontext().prec = 28
+
+sys.path.insert(0, "/workspace/solana-intel/shared/scripts")
+import solana_rpc as srpc
+import sol_price
+
+MINT = "9uNx3spzxySEvdqaBcVjuB46weTAruskQUKVkxyXpump"
+POOL = "2urcbyRgXM94z44ZCmgmUqJULHFkPeQGu4jEoP22M7vW"
+POOL_TOKEN_VAULT = "AeWHoQAigPpiZa9U2DViSkoNLyxEkYTf6WVg3SZP2oUu"
+POOL_WSOL_VAULT = "81sjhRP2n6aBqxL1QknTTXMkeDBJ18MaPAHTYmktpkqA"
+BC = "87sgSNfLUsou7tAsY6AXtRXtZNypBvttr5Za3pNcENqv"
+CREATOR = "EArQZbNCTQ8JDHNbCsoFVJK9qESqeiHguGtTSuT8kAXR"
+BOOST_VAULT_OWNER = "DzrHx9sWkiTvCoYiySXbyr3f4XocHWR5YgrYM81KwMwk"
+BOOST_VAULT_WSOL = "F9Ao6uuPmeFHwwyXqwf2YVfnZAN5Q1MBHQxzUyhv5SVi"
+STREAMFLOW_PROG = "strmRqUCoQUgGUan5YhzUZa6KqdzwX5L6FpUxfmKg5m"
+CREATION_SIG = "4GovXCdHJNbfUxxpUMzv9kpU6DcbL1cvzPL9g7d4JmDYv9v1RXqaa62ZxKGydCQcesWQt5mNfocqmwdzPa8U1PRx"
+MIGRATION_SIG = "NQs5NyyeZpfzxoSeEGsuE8zwuuvZ9ffjRn66nAjaowyWz2CDmMrGDbbG8Z45BbWWeoDtXoFrGBkwK6fYacfmxQu"
+CREATION_TS = 1797704758
+MIGRATION_TS = 1797709941
+CUTOFF_TS = 1797717360
+ORIG_SUPPLY_RAW = 1_000_000_000_000_000
+DECIMALS = 6
+TOK_SCALE = Decimal(10 ** DECIMALS)
+SOL_SCALE = Decimal(10 ** 9)
+TEHRAN_TZ = timezone(timedelta(hours=3, minutes=30))
+
+BASE = "/workspace/solana-intel/research/phase-01/04-RUCKUS"
+RAW = os.path.join(BASE, "raw")
+PROC = os.path.join(BASE, "processed")
+os.makedirs(PROC, exist_ok=True)
+
+EXT_DISC = dict(srpc.ANCHOR_DISC)
+EXT_DISC.update({
+    bytes.fromhex("8ce9215e845ac28f"): "init_boost",
+    bytes.fromhex("694406af000723a2"): "boost_buy_and_burn",
+    bytes.fromhex("e1f7501ed5b38488"): "buy_exact_quote_in_v3",
+    bytes.fromhex("1c92de7726c469d5"): "sell_v3",
+    bytes.fromhex("20f6bf3408c949ba"): "sweep_creator_fee",
+    bytes.fromhex("0830be07b644b7e5"): "sweep_protocol_fee",
+    bytes.fromhex("07051dc4f5176550"): "buy_v3",
+})
+BUY_INSTS = set(srpc.BUY_INSTS) | {"buy_exact_quote_in_v3", "buy_v3"}
+SELL_INSTS = set(srpc.SELL_INSTS) | {"sell_v3"}
+FEE_INSTS = set(srpc.FEE_INSTS) | {"sweep_creator_fee", "sweep_protocol_fee"}
+BOOST_INIT_INSTS = {"init_boost"}
+BOOST_BNB_INSTS = {"boost_buy_and_burn"}
+
+def fmt_utc(ts):
+    return datetime.fromtimestamp(ts, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if ts is not None else None
+
+def fmt_teh(ts):
+    return datetime.fromtimestamp(ts, TEHRAN_TZ).strftime("%Y-%m-%dT%H:%M:%S+03:30") if ts is not None else None
+
+def dstr(d, q=None):
+    if d is None: return None
+    if not isinstance(d, Decimal): d = Decimal(str(d))
+    if q is not None:
+        return str(d.quantize(Decimal(q), rounding=ROUND_HALF_UP))
+    return format(d.normalize(), "f") if d != 0 else "0"
+
+print("[1] Loading SOL/USD cache and raw signature censuses...", flush=True)
+sol_cache = sol_price._load()
+mint_sigs = json.load(open(os.path.join(RAW, "sigs_mint.json")))
+pool_sigs = json.load(open(os.path.join(RAW, "sigs_pool.json")))
+creator_sigs = json.load(open(os.path.join(RAW, "sigs_creator.json")))
+dex_init = json.load(open(os.path.join(RAW, "dexscreener_init_ruckus.json")))
+rugcheck = json.load(open(os.path.join(RAW, "rugcheck_report.json")))
+accts_meta = json.load(open(os.path.join(RAW, "accounts_and_meta.json")))
+
+mint_in = [s for s in mint_sigs if s.get("blockTime") and s["blockTime"] <= CUTOFF_TS]
+mint_post = [s for s in mint_sigs if s.get("blockTime") and s["blockTime"] > CUTOFF_TS]
+pool_in = [s for s in pool_sigs if s.get("blockTime") and s["blockTime"] <= CUTOFF_TS]
+pool_post = [s for s in pool_sigs if s.get("blockTime") and s["blockTime"] > CUTOFF_TS]
+
+pool_sig_set = {s["signature"] for s in pool_in}
+mint_sig_set = {s["signature"] for s in mint_in}
 union_sig_set = pool_sig_set | mint_sig_set
 
 print(f"    Census <= cutoff: mint={len(mint_in)}, pool={len(pool_in)}, union={len(union_sig_set)} | post_cutoff excluded: mint={len(mint_post)}, pool={len(pool_post)}", flush=True)
