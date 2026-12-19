@@ -1,0 +1,232 @@
+{
+  "probed_utc": "2026-12-19T22:01:30Z",
+  "note": "Read-only probes from the research box. DexScreener snapshot fetched ~2026-12-19T21:58:14Z (minutes AFTER cutoff; indicative only, not cutoff-exact).",
+  "endpoints": {
+    "dsTok": {
+      "url": "https://api.dexscreener.com/latest/dex/tokens/HHZ7Mq8rGp8jSeFHqAB7KeC2RY3hzWfjsueGsJ6rpump",
+      "status": 200,
+      "ok": true,
+      "bytes": 8841,
+      "rl": {}
+    },
+    "pump3": {
+      "url": "https://frontend-api-v3.pump.fun/coins/HHZ7Mq8rGp8jSeFHqAB7KeC2RY3hzWfjsueGsJ6rpump",
+      "status": 404,
+      "ok": false,
+      "bytes": 213,
+      "rl": {}
+    },
+    "gtOhlcv": {
+      "url": "https://api.geckoterminal.com/api/v2/networks/solana/pools/5jUWCq5Z7RZGXuP6xt5cpPvwYB1zXPJPoii5fiNL7Kts/ohlcv/minute?limit=5",
+      "status": 429,
+      "ok": false,
+      "bytes": 272,
+      "rl": {
+        "retry-after": "0"
+      }
+    },
+    "gtTrades": {
+      "url": "https://api.geckoterminal.com/api/v2/networks/solana/pools/5jUWCq5Z7RZGXuP6xt5cpPvwYB1zXPJPoii5fiNL7Kts/trades",
+      "status": 429,
+      "ok": false,
+      "bytes": 272,
+      "rl": {
+        "retry-after": "0"
+      }
+    },
+    "gtPool": {
+      "url": "https://api.geckoterminal.com/api/v2/networks/solana/pools/5jUWCq5Z7RZGXuP6xt5cpPvwYB1zXPJPoii5fiNL7Kts",
+      "status": 429,
+      "ok": false,
+      "bytes": 272,
+      "rl": {
+        "retry-after": "0"
+      }
+    },
+    "pump1": {
+      "url": "https://frontend-api.pump.fun/coins/HHZ7Mq8rGp8jSeFHqAB7KeC2RY3hzWfjsueGsJ6rpump",
+      "status": 530,
+      "ok": false,
+      "bytes": 8200,
+      "rl": {}
+    },
+    "binance": {
+      "url": "https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1m&limit=5",
+      "status": 451,
+      "ok": false,
+      "bytes": 224,
+      "rl": {}
+    },
+    "dsPair": {
+      "url": "https://api.dexscreener.com/latest/dex/pairs/solana/5juwcq5z7rzgxup6xt5cppvwyb1zxpjpoii5finl7kts",
+      "status": 200,
+      "ok": true,
+      "bytes": 2474,
+      "rl": {}
+    },
+    "coingecko": {
+      "url": "https://api.coingecko.com/api/v3/simple/price?ids=solana&vs_currencies=usd",
+      "status": 429,
+      "ok": false,
+      "bytes": 187,
+      "rl": {
+        "retry-after": "16"
+      }
+    },
+    "coinbase": {
+      "url": "https://api.exchange.coinbase.com/products/SOL-USD/candles?granularity=60",
+      "status": 200,
+      "ok": true,
+      "bytes": 17211,
+      "rl": {}
+    },
+    "kraken": {
+      "url": "https://api.kraken.com/0/public/OHLC?pair=SOLUSD&interval=1",
+      "status": 200,
+      "ok": true,
+      "bytes": 50743,
+      "rl": {}
+    },
+    "rug": {
+      "url": "https://api.rugcheck.xyz/v1/tokens/HHZ7Mq8rGp8jSeFHqAB7KeC2RY3hzWfjsueGsJ6rpump/report",
+      "status": 200,
+      "ok": true,
+      "bytes": 15404,
+      "rl": {
+        "x-rate-limit-limit": "15",
+        "x-rate-limit-remaining": "14"
+      }
+    }
+  },
+  "results": {
+    "dexscreener": {
+      "status": "WORKS",
+      "detail": "pairs/solana/<pool> and tokens/<mint> HTTP 200; ~300 req/min documented; parallel bursts got 429 - serialize with 1-2s spacing; multi-pair comma URL returned HTML/429.",
+      "no_trade_history": true
+    },
+    "solana_rpc_mainnet_beta": {
+      "status": "WORKS",
+      "url": "https://api.mainnet-beta.solana.com",
+      "detail": "getAccountInfo + getSignaturesForAddress HTTP 200; public limits ~100 req/10s per IP, 40/10s per method."
+    },
+    "solana_rpc_publicnode": {
+      "status": "WORKS",
+      "url": "https://solana-rpc.publicnode.com",
+      "detail": "HTTP 200 both methods; full getTransaction verified; primary in client."
+    },
+    "solana_rpc_drpc": {
+      "status": "BLOCKED",
+      "detail": "HTTP 400 'chain is not available on free plan'."
+    },
+    "pumpfun_frontend_api": {
+      "status": "NOT_AVAILABLE",
+      "detail": "frontend-api-v3 /coins/<mint> HTTP 404; swap-api.pump.fun/v1/coins 404; frontend-api.pump.fun HTTP 530 (Cloudflare). Pre-graduation data from on-chain bonding-curve txs."
+    },
+    "geckoterminal": {
+      "status": "WORKS_RATE_LIMITED",
+      "detail": "Pool endpoint HTTP 200 via sequential curl; parallel calls got 429 (free ~30 req/min). ohlcv/minute and trades endpoints exist (trades = last 300 only)."
+    },
+    "rugcheck": {
+      "status": "WORKS",
+      "detail": "HTTP 200, x-rate-limit-limit 15."
+    },
+    "binance": {
+      "status": "BLOCKED",
+      "detail": "HTTP 451 geo-restricted."
+    },
+    "coingecko": {
+      "status": "RATE_LIMITED",
+      "detail": "HTTP 429 on free API."
+    },
+    "coinbase_exchange_candles": {
+      "status": "WORKS",
+      "detail": "SOL-USD 60s candles, 300/request, historical ranges. PRIMARY SOL/USD source. Cutoff-minute close = 60.39 USD (cached).",
+      "url": "https://api.exchange.coinbase.com/products/SOL-USD/candles?granularity=60"
+    },
+    "kraken_ohlc": {
+      "status": "WORKS",
+      "detail": "SOLUSD 1m, last ~720 rows only. FALLBACK."
+    }
+  },
+  "rpc_samples": {
+    "https://api.mainnet-beta.solana.com": {
+      "acct": "5547590\"},\"type\":\"mint\"},\"program\":\"spl-token-2022\",\"space\":406},\"executable\":false,\"lamports\":1375050,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":18446744073709551615,\"space\":406}},\"id\":1}  HTTP200",
+      "sigs": "ized\",\"err\":null,\"memo\":\"[27] pfc1:eNLSbJRfRmK6zEtMHRVFcw\",\"signature\":\"2TgKY9qA5bVLrwRYkeNdVF3YuNfoc8RGjGQvxwe3g7qVPPfgcQsKk2GTLkgMbQd2abCQn1u2gEeCRSXF3JLhTyo9\",\"slot\":483559932,\"transactionIndex\":159}],\"id\":1}  HTTP200"
+    },
+    "https://solana-rpc.publicnode.com": {
+      "acct": "5547590\"},\"type\":\"mint\"},\"program\":\"spl-token-2022\",\"space\":406},\"executable\":false,\"lamports\":1375050,\"owner\":\"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb\",\"rentEpoch\":18446744073709551615,\"space\":406}},\"id\":1}  HTTP200",
+      "sigs": "ized\",\"err\":null,\"memo\":\"[27] pfc1:eNLSbJRfRmK6zEtMHRVFcw\",\"signature\":\"2TgKY9qA5bVLrwRYkeNdVF3YuNfoc8RGjGQvxwe3g7qVPPfgcQsKk2GTLkgMbQd2abCQn1u2gEeCRSXF3JLhTyo9\",\"slot\":483559932,\"transactionIndex\":159}],\"id\":1}  HTTP200"
+    },
+    "https://solana.drpc.org": {
+      "acct": "{\"id\":1,\"jsonrpc\":\"2.0\",\"error\":{\"message\":\"chain is not available on free plan, please upgrade to paid plan\",\"code\":35}} HTTP400",
+      "sigs": "{\"id\":1,\"jsonrpc\":\"2.0\",\"error\":{\"message\":\"chain is not available on free plan, please upgrade to paid plan\",\"code\":35}} HTTP400"
+    }
+  },
+  "dexscreener_snapshot": {
+    "SixM": {
+      "pair_created_utc": "2026-12-19T18:41:06Z",
+      "dex": "pumpswap",
+      "price_usd": "0.0002007",
+      "liquidity_usd": 31204.8,
+      "volume_h24_usd": 957387.64,
+      "txns_h24": {
+        "buys": 12617,
+        "sells": 10844
+      },
+      "market_cap_usd": 200338,
+      "base_mint_matches": true
+    },
+    "CHIPS": {
+      "pair_created_utc": "2026-12-19T19:16:41Z",
+      "dex": "pumpswap",
+      "price_usd": "0.000002501",
+      "liquidity_usd": 2214.31,
+      "volume_h24_usd": 64159.9,
+      "txns_h24": {
+        "buys": 1624,
+        "sells": 1552
+      },
+      "market_cap_usd": 2501,
+      "base_mint_matches": true
+    },
+    "SANTARALLY": {
+      "pair_created_utc": "2026-12-19T19:10:07Z",
+      "dex": "pumpswap",
+      "price_usd": "0.000001201",
+      "liquidity_usd": 1208.72,
+      "volume_h24_usd": 45141.96,
+      "txns_h24": {
+        "buys": 3012,
+        "sells": 3271
+      },
+      "market_cap_usd": 1200,
+      "base_mint_matches": true
+    },
+    "RUCKUS": {
+      "pair_created_utc": "2026-12-19T19:52:21Z",
+      "dex": "pumpswap",
+      "price_usd": "0.000005996",
+      "liquidity_usd": 3990.23,
+      "volume_h24_usd": 36413.28,
+      "txns_h24": {
+        "buys": 882,
+        "sells": 720
+      },
+      "market_cap_usd": 5986,
+      "base_mint_matches": true
+    },
+    "CATILITY": {
+      "pair_created_utc": "2026-12-19T19:30:05Z",
+      "dex": "pumpswap",
+      "price_usd": "0.000001151",
+      "liquidity_usd": 1157.63,
+      "volume_h24_usd": 29182.38,
+      "txns_h24": {
+        "buys": 705,
+        "sells": 734
+      },
+      "market_cap_usd": 1150,
+      "base_mint_matches": true
+    }
+  }
+}

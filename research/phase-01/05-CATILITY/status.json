@@ -1,0 +1,20 @@
+{
+  "agent": "SOL-Research-05",
+  "token": "CATILITY",
+  "mint": "Ry9DXCANFh5kkdw2jTWg9fKngqYan1jLjQvqkAbpump",
+  "pool": "FGEePdKqn2D2b17imvubozte3LFAaLmxVwzPdbrhD664",
+  "folder": "research/phase-01/05-CATILITY",
+  "stage": "INITIALIZED",
+  "identity_verified": false,
+  "historical_data": "NOT_STARTED",
+  "transaction_count": null,
+  "wallet_analysis": "NOT_STARTED",
+  "creator_investigation": "NOT_STARTED",
+  "excel_status": "NOT_STARTED",
+  "pdf_status": "NOT_STARTED",
+  "data_quality": "UNKNOWN",
+  "overall_status": "INCOMPLETE",
+  "completion": "INCOMPLETE",
+  "last_update_utc": "2026-12-19T22:01:30Z",
+  "blockers": []
+}

@@ -1,0 +1,20 @@
+{
+  "agent": "SOL-Research-04",
+  "token": "RUCKUS",
+  "mint": "9uNx3spzxySEvdqaBcVjuB46weTAruskQUKVkxyXpump",
+  "pool": "2urcbyRgXM94z44ZCmgmUqJULHFkPeQGu4jEoP22M7vW",
+  "folder": "research/phase-01/04-RUCKUS",
+  "stage": "INITIALIZED",
+  "identity_verified": false,
+  "historical_data": "NOT_STARTED",
+  "transaction_count": null,
+  "wallet_analysis": "NOT_STARTED",
+  "creator_investigation": "NOT_STARTED",
+  "excel_status": "NOT_STARTED",
+  "pdf_status": "NOT_STARTED",
+  "data_quality": "UNKNOWN",
+  "overall_status": "INCOMPLETE",
+  "completion": "INCOMPLETE",
+  "last_update_utc": "2026-12-19T22:01:30Z",
+  "blockers": []
+}

@@ -1,0 +1,20 @@
+{
+  "agent": "SOL-Research-02",
+  "token": "CHIPS",
+  "mint": "EyrxoJbqA8CB9mpMFJCG7jPPo3zwTTiXBSueZa8bpump",
+  "pool": "q733wPfBJonY3HXtbY2mwtdkxhbxZicCSHLYUVD4Y6a",
+  "folder": "research/phase-01/02-CHIPS",
+  "stage": "INITIALIZED",
+  "identity_verified": false,
+  "historical_data": "NOT_STARTED",
+  "transaction_count": null,
+  "wallet_analysis": "NOT_STARTED",
+  "creator_investigation": "NOT_STARTED",
+  "excel_status": "NOT_STARTED",
+  "pdf_status": "NOT_STARTED",
+  "data_quality": "UNKNOWN",
+  "overall_status": "INCOMPLETE",
+  "completion": "INCOMPLETE",
+  "last_update_utc": "2026-12-19T22:01:30Z",
+  "blockers": []
+}
