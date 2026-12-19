@@ -1,0 +1,9 @@
+category,amount_sol,amount_usd,tx_count,verification_level,notes
+1_creator_fee_revenue,0,0.00,0,ONCHAIN_VERIFIED,CATILITY-linked creator fee sweeps on-chain (total across all creator tokens: 0.000100 SOL across 7 sweeps).
+2_gross_token_sale_proceeds,67.803518370,4065.95,14,ONCHAIN_VERIFIED,Gross SOL/USD received from 14 verified on-chain CATILITY sales by creator.
+3_token_acquisition_costs,22,1317.36,1,ONCHAIN_VERIFIED,"SOL/USD spent on 1 verified CATILITY purchases (22.00 SOL dev buy in creation tx for 450,711,217.16 tokens)."
+4_network_and_trading_expenses,0.000320,0.02,19,ONCHAIN_VERIFIED,Network base+priority fees and protocol trading fees paid on CATILITY creator transactions.
+5_liquidity_related_flows,0,0.00,0,ONCHAIN_VERIFIED,No direct creator LP deposits/withdrawals; migration & 17.584505298 WSOL boost vault were protocol-executed by Pump.fun/PumpSwap.
+6_realized_pnl,45.803198370,2748.59,15,ONCHAIN_VERIFIED,Realized PnL = Gross Sale Proceeds - Acquisition Costs - Expenses + Verified Creator Fee Revenue.
+7_unrealized_holdings,0.000000,0.00,0,ONCHAIN_VERIFIED,Remaining CATILITY balance at cutoff: 0 tokens (RugCheck confirms creatorBalance=0).
+8_unattributed_transfers,0,0.00,0,ONCHAIN_VERIFIED,No unattributed CATILITY token transfers out of creator wallet.
