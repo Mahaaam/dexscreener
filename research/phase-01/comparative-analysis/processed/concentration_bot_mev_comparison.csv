@@ -1,0 +1,6 @@
+token,scope,total_sigs,failed_tx_rate_pct,same_slot_multi_tx_pct,no_op_probe_pct_of_ok,top5_vol_share_pct,top10_vol_share_pct,hhi_or_gini,note
+SixM,CENSUS_100PCT_AND_STRATIFIED_SAMPLE,419948,56.17,98.24,,,,UNKNOWN (stratified sample only),"PumpSwap census: 388,726 sigs (56.17% failed, max 350 txs/slot); BC census: 31,222 sigs (39.76% failed)"
+CHIPS,COMPLETE_ONCHAIN,54313,52.22,,77.72,,17.66,Gini 0.7417,"20,167 of 25,949 succeeded txs (77.7%) were zero-event MEV/arb probes (led by GcKJeQNP...)"
+SANTARALLY,COMPLETE_ONCHAIN,8482,20.61,85.31,,48.22,49.35,"Top5=48.22%, Top10=49.35%","5,378/6,304 swaps in same-slot multi-swap clusters; 38.3 min zero-trade tail before cutoff"
+RUCKUS,COMPLETE_PUMPSWAP_BC_SAMPLED,81242,,,87.6,13.76,20.85,"Top5=13.76%, Top10=20.85% (PumpSwap)","87.6% of BC sample (2,996 ok txs) were zero-change MEV probes (same GcKJeQNP... program seen in CHIPS!); 0 trades >$500"
+CATILITY,COMPLETE_ONCHAIN,5279,25.52,,,87.06,91.63,"HHI 0.1848 (Top1=31.36%, Top5=87.06%)","Extreme concentration: Top 5 wallets drove 87.06% of volume; 3 post-migration buyers lost -$4,912.49 combined"

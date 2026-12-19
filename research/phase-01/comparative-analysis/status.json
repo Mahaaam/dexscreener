@@ -1,0 +1,19 @@
+{
+  "agent": "SOL-Comparative-Phase01",
+  "phase": "phase-01",
+  "folder": "research/phase-01/comparative-analysis",
+  "stage": "COMPLETED",
+  "tokens_reconciled": [
+    "01-SixM",
+    "02-CHIPS",
+    "03-SANTARALLY",
+    "04-RUCKUS",
+    "05-CATILITY"
+  ],
+  "cutoff_utc": "2026-12-19T21:56:00Z",
+  "cutoff_tehran": "2026-12-20T01:26:00+03:30",
+  "cutoff_unix": 1797717360,
+  "excel_status": "COMPLETED_0_FORMULA_ERRORS",
+  "pdf_status": "COMPLETED_VISUALLY_VERIFIED",
+  "updated_utc": "2026-12-19T23:32:16Z"
+}

@@ -1,0 +1,6 @@
+token,scope,a_protocol_buybacks_usd,b_creator_attributed_usd,c_third_party_trading_usd,d_unattributed_automated_usd,e_liquidity_operations_usd,f_dexscreener_paid_ads_boosts,creator_fee_sweeps_usd
+SixM,"PARTIAL (100% Protocol/Creator/Liquidity; Stratified Sample for Swaps; Full GeckoTerminal OHLCV=$1,048,112.72)",1048.47,17.02,,,8277.59,UNKNOWN / Not Observed (DEX Screener Boosts = 0),6202.7
+CHIPS,COMPLETE_ONCHAIN (100% Bonding Curve + PumpSwap),1052.55,313.29,51157.64,78570.17,5782.94,X claim 'd3x paid.' at 19:18:15Z (cost UNKNOWN; DEX Screener Boosts = 0),416.16
+SANTARALLY,COMPLETE_ONCHAIN (100% Bonding Curve + PumpSwap),1051.49,7133.31,43099.94,12848.29,8227.63,Paid DEX Screener Enhanced Token Profile detected at 19:24:20Z (cost UNKNOWN; Boosts = 0),60.44
+RUCKUS,COMPLETE_PUMPSWAP_ONLY (BC sampled),1051.77,537.52,35748.53,5510.13,5090.69,No paid DEX Screener boosts observed (0 boosts); uXento launch 44s after X post,132.46
+CATILITY,COMPLETE_ONCHAIN (100% Bonding Curve + PumpSwap),1054.22,5383.31,30299.47,484.95,5091.77,Paid DEX Screener tokenProfile (19:37:55Z) & @GemChaserSOL paid signal (19:42:42Z) AFTER creator dump (cost UNKNOWN; Boosts = 0),0.0
