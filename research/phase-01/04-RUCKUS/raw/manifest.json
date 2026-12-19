@@ -60,7 +60,7 @@
         "bytes": 19847944,
         "sha256": "513e0f8764d253a756d4f53d1930cd52ec6626094eb7aaa972177a0b340d7e7d",
         "encoding": "gzip+base64",
-        "stored_as": "raw/sigs_mint.json.gz.b64.chunk000..002"
+        "stored_as": "raw/sigs_mint.json.gz.b64.chunk000..004"
       },
       {
         "file": "evidence/02_volume_buy_sell_netflow.png",
