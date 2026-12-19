@@ -32,16 +32,22 @@
   "max_drawdown": -0.8423,
   "liquidity_initial_usd": 8076.51,
   "liquidity_cutoff_usd": 2817.29,
-  "creator_fee_sol": 4.298170197,
+  "creator_fee_sol": 2.213674207,
   "creator_sale_proceeds_sol": 4.389094585,
-  "creator_net_realized_cashflow_sol": 4.633472697,
+  "creator_net_realized_cashflow_sol": 2.334081379,
   "completion": "VERIFIED_PARTIAL",
   "data_quality": "HIGH_PUMPSWAP_COMPLETE_BC_SAMPLED",
   "key_findings": [
     "100% of 3,358 succeeded PumpSwap pool transactions <= cutoff recovered: 1,786 regular swaps (USD 41,282.47) + 29 protocol boost_buy_and_burn events (USD 1,051.77, 2.49% share) burning 52,371,876.13 RUCKUS.",
     "Protocol boost vault (DzrHx9sWkiTvCoYiySXbyr3f4XocHWR5YgrYM81KwMwk) was funded with 17.584505690 SOL from bonding curve reserves during MigrateV2/InitBoost and is now CLOSED (0 balance).",
-    "Verified creator (EArQZbNCTQ8JDHNbCsoFVJK9qESqeiHguGtTSuT8kAXR) bought 96.45M RUCKUS at creation and dumped 89.67M (93%) within 29 seconds for 4.3891 SOL, then claimed 4.2982 SOL (USD 256.85) in official creator fees across 7 txs (net realized cashflow +4.6335 SOL / +USD 277.20).",
+    "Verified creator (EArQZbNCTQ8JDHNbCsoFVJK9qESqeiHguGtTSuT8kAXR) bought 96.45M RUCKUS at creation and dumped 89.67M (93%) within 29 seconds for 4.3891 SOL, then claimed 2.2137 SOL RUCKUS-only (4.2982 SOL multi-token claims) (USD 132.46) in official creator fees across 7 txs (net realized cashflow +2.3341 SOL (RUCKUS-only) / +4.4186 SOL (all 7 claims) / +USD 139.67).",
     "87.6% of the 74,215 bonding-curve mint signatures were 99.89% zero-balance-change no-op probes by two custom MEV/arb bot programs (GcKJeQNP... and 8Tww5R7Z...).",
     "Zero trades exceeded USD 500; liquidity fell -65.1% (USD 8,076.51 -> USD 2,817.29) solely from net selling (LP 100% locked/burned) and price dropped -84.23% from peak."
-  ]
+  ],
+  "creator_fee_usd": 132.46,
+  "creator_fee_all_7_multi_token_claims_sol": 4.298170197,
+  "creator_streamflow_lock_expense_sol": 0.215115225,
+  "creator_net_realized_cashflow_usd": 139.67,
+  "creator_net_realized_cashflow_all_7_claims_sol": 4.418577369,
+  "review03_reconciled": true
 }

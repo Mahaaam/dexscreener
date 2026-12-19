@@ -153,10 +153,10 @@
   "creator_financials": {
     "creator_wallet": "EArQZbNCTQ8JDHNbCsoFVJK9qESqeiHguGtTSuT8kAXR",
     "1_creator_fee_revenue": {
-      "sol": "4.298170197",
-      "usd": "256.85",
+      "sol": "2.213674207",
+      "usd": "132.46",
       "claims_count": 7,
-      "note": "7 on-chain CollectCreatorFee/CollectCoinCreatorFee claims (first claim 3.3691 SOL swept Pump.fun & PumpSwap vaults; 6 subsequent claims = 0.9291 SOL). Note: creator vaults may include residual uncollected fees from prior launches.",
+      "note": "Review 03 verified RUCKUS-only creator fees claimed net = 2.213674207 SOL ($132.46; 0.485343147 BC + 1.728366060 PS claimed - 0.000035 tx fees; plus 0.005918739 SOL unclaimed <= cutoff = 2.219627946 SOL accrued). All 7 multi-token vault claims totaled 4.298170197 SOL net, which included 2.084495990 SOL of pre-existing/prior-launch PF vault balance.",
       "claims": [
         {
           "sig": "CYsNdwa4vRWoEWRbuZh33ahj1zT1P392krMwyri7y95ndPsT3VRDj23Z9z6WDRfgBAXE1tw87BGtZ2yaWrXLRiZ",
@@ -200,7 +200,10 @@
           "sol": "0.096588913",
           "usd": "5.79"
         }
-      ]
+      ],
+      "ruckus_only_accrued_le_cutoff_sol": "2.219627946",
+      "all_7_multi_token_claims_net_sol": "4.298170197",
+      "non_ruckus_prior_launch_pf_vault_sol": "2.084495990"
     },
     "2_gross_token_sale_proceeds": {
       "sol": "4.389094585",
@@ -209,15 +212,18 @@
       "sell_txs": 5
     },
     "3_token_acquisition_costs": {
-      "sol": "4.051988900",
+      "sol": "4.052724840",
       "usd": "243.63",
       "tokens_bought": "110916461.378960",
       "buy_txs": 7
     },
     "4_network_and_trading_expenses": {
-      "sol": "0.001803185",
-      "usd": "0.11",
-      "streamflow_rent_sol": "0.215115225"
+      "sol": "0.215962573",
+      "usd": "12.92",
+      "streamflow_rent_sol": "0.215115225",
+      "direct_transfer_expense_sol": "0.000847348",
+      "total_non_trading_expenses_sol": "0.215962573",
+      "network_tx_fees_already_net_in_swaps_sol": "0.001803185"
     },
     "5_liquidity_related_flows": {
       "sol": "0",
@@ -225,9 +231,12 @@
       "note": "Creator did not directly deposit/withdraw LP; migration LP (67.4730 SOL) and Boost vault (17.5845 SOL) were funded automatically by Pump.fun bonding curve reserves."
     },
     "6_realized_pnl": {
-      "net_cashflow_incl_fees_sol": "4.633472697",
-      "net_cashflow_incl_fees_usd": "277.20",
-      "trading_only_realized_sol": "1.113358271"
+      "net_cashflow_incl_fees_sol": "2.334081379",
+      "net_cashflow_incl_fees_usd": "139.67",
+      "trading_only_realized_sol": "1.113358271",
+      "net_cashflow_all_7_claims_sol": "4.418577369",
+      "net_cashflow_all_7_claims_usd": "264.38",
+      "net_trading_plus_lock_plus_transfer_sol": "0.120407172"
     },
     "7_unrealized_holdings": {
       "liquid_tokens": "1163624.354374",
