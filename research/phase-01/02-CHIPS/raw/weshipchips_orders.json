@@ -1,0 +1,175 @@
+{
+  "current": null,
+  "items": [],
+  "total": 0,
+  "page": 1,
+  "pages": 1,
+  "limit": 20,
+  "status": "all",
+  "office": null,
+  "sort": "new",
+  "counts": {
+    "all": 0,
+    "bags": 0,
+    "delivered": 0,
+    "shipped": 0,
+    "ordered": 0,
+    "paid": 0,
+    "ordering": 0,
+    "carried": 0,
+    "failed": 0
+  },
+  "sum": {
+    "bags": 0,
+    "shipped": 0,
+    "delivered": 0,
+    "spentUsd": 0,
+    "feesUsd": 0
+  },
+  "offices": [
+    {
+      "id": "nvidia",
+      "count": 0
+    },
+    {
+      "id": "openai",
+      "count": 0
+    },
+    {
+      "id": "anthropic",
+      "count": 0
+    },
+    {
+      "id": "google",
+      "count": 0
+    },
+    {
+      "id": "amd",
+      "count": 0
+    },
+    {
+      "id": "microsoft",
+      "count": 0
+    },
+    {
+      "id": "meta",
+      "count": 0
+    },
+    {
+      "id": "apple",
+      "count": 0
+    },
+    {
+      "id": "xai",
+      "count": 0
+    },
+    {
+      "id": "starbase",
+      "count": 0
+    },
+    {
+      "id": "hawthorne",
+      "count": 0
+    },
+    {
+      "id": "giga",
+      "count": 0
+    },
+    {
+      "id": "x",
+      "count": 0
+    },
+    {
+      "id": "boring",
+      "count": 0
+    },
+    {
+      "id": "neuralink",
+      "count": 0
+    },
+    {
+      "id": "linkedin",
+      "count": 0
+    },
+    {
+      "id": "amc",
+      "count": 0
+    },
+    {
+      "id": "strategy",
+      "count": 0
+    },
+    {
+      "id": "a16z",
+      "count": 0
+    },
+    {
+      "id": "ycombinator",
+      "count": 0
+    },
+    {
+      "id": "box",
+      "count": 0
+    },
+    {
+      "id": "cloudflare",
+      "count": 0
+    },
+    {
+      "id": "anduril",
+      "count": 0
+    },
+    {
+      "id": "replit",
+      "count": 0
+    },
+    {
+      "id": "figure",
+      "count": 0
+    },
+    {
+      "id": "perplexity",
+      "count": 0
+    },
+    {
+      "id": "duckduckgo",
+      "count": 0
+    },
+    {
+      "id": "reddit",
+      "count": 0
+    },
+    {
+      "id": "robinhood",
+      "count": 0
+    },
+    {
+      "id": "duolingo",
+      "count": 0
+    },
+    {
+      "id": "palantir",
+      "count": 0
+    },
+    {
+      "id": "github",
+      "count": 0
+    },
+    {
+      "id": "stripe",
+      "count": 0
+    },
+    {
+      "id": "discord",
+      "count": 0
+    },
+    {
+      "id": "roblox",
+      "count": 0
+    },
+    {
+      "id": "twitch",
+      "count": 0
+    }
+  ]
+}
