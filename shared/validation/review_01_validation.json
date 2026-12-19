@@ -1,0 +1,544 @@
+{
+  "validation_id": "REVIEW-01-VALIDATION",
+  "validated_utc": "2026-12-19T22:16:22Z",
+  "cutoff_unix": 1797717360,
+  "rpc_version_probe": {
+    "test_signature": "2kaNkSuu7jDm6odv4BoLFwqRpzsFtFzYYQnejntgRQ8ngoKGhiii5ze1XJBHer8aKUUhSXAfGQMriz57XjibHYbt",
+    "max_version_0_status": "UNSUPPORTED_VERSION",
+    "max_version_0_error": {
+      "code": -32015,
+      "message": "Transaction version (1) is not supported by the requesting client. Please try the request again with the following configuration parameter: \"maxSupportedTransactionVersion\": 1"
+    },
+    "max_version_1_status": "SUCCESS",
+    "max_version_1_tx_version": 1,
+    "null_missing_test_signature": "2kaNkSuu7jDm6odv4BoLFwqRpzsFtFzYYQnejntgRQ8ngoKGhiii5ze1XJBHer8aKUUhSXAfGQMriz57XjibHYb2",
+    "null_missing_status": "NULL_OR_MISSING"
+  },
+  "cutoff_filter_test_catility_pool": {
+    "cutoff_unix": 1797717360,
+    "total_input": 2509,
+    "pre_or_at_cutoff_count": 2509,
+    "post_cutoff_excluded": 0,
+    "missing_blocktime_count": 0,
+    "failed_count": 1031
+  },
+  "representative_cases": [
+    {
+      "case_id": "a_standard_buy",
+      "description": "Standard PumpSwap BUY (BuyV2)",
+      "rpc_status": "SUCCESS",
+      "decoded": {
+        "signature": "4yAwBatEkuw2AqgHxeyXtC5K7ewRwNQJGhBEnAEk5QfVFvkhmuCVPE433HCiRf8pjsLeaYrr68aNgr7w4Smim1V1",
+        "slot": 483518971,
+        "block_time": 1797708605,
+        "tx_version": 0,
+        "tx_status": "SUCCESS",
+        "err": null,
+        "cutoff_compliant": true,
+        "fee_payer": "6uzuomTKym9oJi6MJMTuGpjcUq9eBNNoYLFvHdHuYvrJ",
+        "signers": [
+          "6uzuomTKym9oJi6MJMTuGpjcUq9eBNNoYLFvHdHuYvrJ"
+        ],
+        "network_fee_lamports": 59250,
+        "network_fee_sol": "0.00005925",
+        "base_fee_sol": "0.000005",
+        "priority_fee_sol": "0.00005425",
+        "routers": [],
+        "solscan_url": "https://solscan.io/tx/4yAwBatEkuw2AqgHxeyXtC5K7ewRwNQJGhBEnAEk5QfVFvkhmuCVPE433HCiRf8pjsLeaYrr68aNgr7w4Smim1V1",
+        "executed_volume": true,
+        "swap_event_count": 1,
+        "total_event_count": 1,
+        "events": [
+          {
+            "event_id": "4yAwBatEkuw2AqgHxeyXtC5K7ewRwNQJGhBEnAEk5QfVFvkhmuCVPE433HCiRf8pjsLeaYrr68aNgr7w4Smim1V1:7:-1:0",
+            "outer_ix_index": 7,
+            "inner_ix_index": -1,
+            "event_ordinal": 0,
+            "platform": "PumpSwap",
+            "market_address": "FGEePdKqn2D2b17imvubozte3LFAaLmxVwzPdbrhD664",
+            "program_id": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+            "instruction_name": "buy_v2",
+            "discriminator_hex": "b817ee6167c5d33d",
+            "event_type": "BUY",
+            "opposing_flow_verified": true,
+            "executed_volume": true,
+            "token_amount_raw": 62340160698,
+            "token_decimals": 6,
+            "token_qty": "62340.160698",
+            "sol_lamports": 26165414,
+            "sol_qty": "0.026165414",
+            "protocol_or_creator_fee_lamports": 120722,
+            "protocol_or_creator_fee_sol": "0.000120722",
+            "token_price_sol": "4.197200281012339459080423559E-7",
+            "sol_usd_rate": "59.91",
+            "usd_value": "1.56756995274",
+            "token_price_usd": "0.00002514542688354492569935081754",
+            "price_source": "coinbase",
+            "is_estimated": false,
+            "fee_payer": "6uzuomTKym9oJi6MJMTuGpjcUq9eBNNoYLFvHdHuYvrJ",
+            "signers": [
+              "6uzuomTKym9oJi6MJMTuGpjcUq9eBNNoYLFvHdHuYvrJ"
+            ],
+            "token_account_owner": "6uzuomTKym9oJi6MJMTuGpjcUq9eBNNoYLFvHdHuYvrJ",
+            "sol_recipient": null,
+            "actual_trader": "6uzuomTKym9oJi6MJMTuGpjcUq9eBNNoYLFvHdHuYvrJ",
+            "router_program": null,
+            "router_name": null,
+            "routed_leg": false,
+            "co_signers": [],
+            "shared_signer_flag": false
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "a_standard_sell",
+      "description": "Standard PumpSwap SELL (Sell)",
+      "rpc_status": "SUCCESS",
+      "decoded": {
+        "signature": "5eHVpcrDXGcZoDSnfPmCYasCZbr57AzR7noz4atPu9aVFE817sxW6W1VHN4mLMH5BBLSV8T7A3DCyb47KmzLN2Hr",
+        "slot": 483552191,
+        "block_time": 1797715798,
+        "tx_version": "legacy",
+        "tx_status": "SUCCESS",
+        "err": null,
+        "cutoff_compliant": true,
+        "fee_payer": "6jwvM5g6WvTAeBiTYBQwDJMSrSmTRGBkLVbCXwJNsKE2",
+        "signers": [
+          "6jwvM5g6WvTAeBiTYBQwDJMSrSmTRGBkLVbCXwJNsKE2"
+        ],
+        "network_fee_lamports": 89754,
+        "network_fee_sol": "0.000089754",
+        "base_fee_sol": "0.000005",
+        "priority_fee_sol": "0.000084754",
+        "routers": [],
+        "solscan_url": "https://solscan.io/tx/5eHVpcrDXGcZoDSnfPmCYasCZbr57AzR7noz4atPu9aVFE817sxW6W1VHN4mLMH5BBLSV8T7A3DCyb47KmzLN2Hr",
+        "executed_volume": true,
+        "swap_event_count": 1,
+        "total_event_count": 1,
+        "events": [
+          {
+            "event_id": "5eHVpcrDXGcZoDSnfPmCYasCZbr57AzR7noz4atPu9aVFE817sxW6W1VHN4mLMH5BBLSV8T7A3DCyb47KmzLN2Hr:3:-1:0",
+            "outer_ix_index": 3,
+            "inner_ix_index": -1,
+            "event_ordinal": 0,
+            "platform": "PumpSwap",
+            "market_address": "FGEePdKqn2D2b17imvubozte3LFAaLmxVwzPdbrhD664",
+            "program_id": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+            "instruction_name": "sell",
+            "discriminator_hex": "33e685a4017f83ad",
+            "event_type": "SELL",
+            "opposing_flow_verified": true,
+            "executed_volume": true,
+            "token_amount_raw": 22816456335947,
+            "token_decimals": 6,
+            "token_qty": "22816456.335947",
+            "sol_lamports": 436474236,
+            "sol_qty": "0.436474236",
+            "protocol_or_creator_fee_lamports": 5436591,
+            "protocol_or_creator_fee_sol": "0.005436591",
+            "token_price_sol": "1.912979954351373555801966267E-8",
+            "sol_usd_rate": "60.14",
+            "usd_value": "26.24956055304",
+            "token_price_usd": "0.000001150466144546916056459302513",
+            "price_source": "coinbase",
+            "is_estimated": false,
+            "fee_payer": "6jwvM5g6WvTAeBiTYBQwDJMSrSmTRGBkLVbCXwJNsKE2",
+            "signers": [
+              "6jwvM5g6WvTAeBiTYBQwDJMSrSmTRGBkLVbCXwJNsKE2"
+            ],
+            "token_account_owner": "6jwvM5g6WvTAeBiTYBQwDJMSrSmTRGBkLVbCXwJNsKE2",
+            "sol_recipient": null,
+            "actual_trader": "6jwvM5g6WvTAeBiTYBQwDJMSrSmTRGBkLVbCXwJNsKE2",
+            "router_program": null,
+            "router_name": null,
+            "routed_leg": false,
+            "co_signers": [],
+            "shared_signer_flag": false
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "bcd_migration_createpool_multievent",
+      "description": "Migration + Liquidity Init (CreatePool) + Bundled BuyExactQuoteInV2 (Multi-event tx)",
+      "rpc_status": "SUCCESS",
+      "decoded": {
+        "signature": "293QYEPfRdcTFcJQULVYv8RMuqU2LEdQZyC49f4q8LRdyfx8zVhbWTmD4AHkNfCbMhfqGjGMA4jX8E1YDYqWbmTD",
+        "slot": 483518970,
+        "block_time": 1797708605,
+        "tx_version": 0,
+        "tx_status": "SUCCESS",
+        "err": null,
+        "cutoff_compliant": true,
+        "fee_payer": "9cY4LiUC1hZgrjNFSdEUZqvDavk1F42EhyAozftyKvxu",
+        "signers": [
+          "9cY4LiUC1hZgrjNFSdEUZqvDavk1F42EhyAozftyKvxu"
+        ],
+        "network_fee_lamports": 65000,
+        "network_fee_sol": "0.000065",
+        "base_fee_sol": "0.000005",
+        "priority_fee_sol": "0.00006",
+        "routers": [],
+        "solscan_url": "https://solscan.io/tx/293QYEPfRdcTFcJQULVYv8RMuqU2LEdQZyC49f4q8LRdyfx8zVhbWTmD4AHkNfCbMhfqGjGMA4jX8E1YDYqWbmTD",
+        "executed_volume": true,
+        "swap_event_count": 1,
+        "total_event_count": 4,
+        "events": [
+          {
+            "event_id": "293QYEPfRdcTFcJQULVYv8RMuqU2LEdQZyC49f4q8LRdyfx8zVhbWTmD4AHkNfCbMhfqGjGMA4jX8E1YDYqWbmTD:3:-1:0",
+            "outer_ix_index": 3,
+            "inner_ix_index": -1,
+            "event_ordinal": 0,
+            "platform": "Pump.fun",
+            "market_address": null,
+            "program_id": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+            "instruction_name": "migrate_v2",
+            "discriminator_hex": "bbcb121fceedfe29",
+            "event_type": "MIGRATION",
+            "opposing_flow_verified": false,
+            "executed_volume": false,
+            "token_amount_raw": 206900000000000,
+            "token_decimals": 6,
+            "token_qty": "206900000",
+            "sol_lamports": 10334101,
+            "sol_qty": "0.010334101",
+            "protocol_or_creator_fee_lamports": 0,
+            "protocol_or_creator_fee_sol": "0",
+            "token_price_sol": "4.994732237796036732721121315E-11",
+            "sol_usd_rate": "59.91",
+            "usd_value": "0.61911599091",
+            "token_price_usd": "2.992344083663605606573223780E-9",
+            "price_source": "coinbase",
+            "is_estimated": false,
+            "fee_payer": "9cY4LiUC1hZgrjNFSdEUZqvDavk1F42EhyAozftyKvxu",
+            "signers": [
+              "9cY4LiUC1hZgrjNFSdEUZqvDavk1F42EhyAozftyKvxu"
+            ],
+            "token_account_owner": "E7YW4HGRnCdYFJEQSBfcbrijGfmZEs2EDEj7wmiDmvpj",
+            "sol_recipient": "7Rbvw6qECRchZHm8b7syp6rLBbaP7wHTqaZW2zMtPgQ4",
+            "actual_trader": "E7YW4HGRnCdYFJEQSBfcbrijGfmZEs2EDEj7wmiDmvpj",
+            "router_program": null,
+            "router_name": null,
+            "routed_leg": false,
+            "co_signers": [
+              "9cY4LiUC1hZgrjNFSdEUZqvDavk1F42EhyAozftyKvxu"
+            ],
+            "shared_signer_flag": true
+          },
+          {
+            "event_id": "293QYEPfRdcTFcJQULVYv8RMuqU2LEdQZyC49f4q8LRdyfx8zVhbWTmD4AHkNfCbMhfqGjGMA4jX8E1YDYqWbmTD:3:22:1",
+            "outer_ix_index": 3,
+            "inner_ix_index": 22,
+            "event_ordinal": 1,
+            "platform": "PumpSwap",
+            "market_address": "FGEePdKqn2D2b17imvubozte3LFAaLmxVwzPdbrhD664",
+            "program_id": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+            "instruction_name": "create_pool",
+            "discriminator_hex": "e992d18ecf6840bc",
+            "event_type": "ADD_LIQUIDITY",
+            "opposing_flow_verified": false,
+            "executed_volume": false,
+            "token_amount_raw": 206900000000000,
+            "token_decimals": 6,
+            "token_qty": "206900000",
+            "sol_lamports": 84990359103,
+            "sol_qty": "84.990359103",
+            "protocol_or_creator_fee_lamports": 0,
+            "protocol_or_creator_fee_sol": "0",
+            "token_price_sol": "4.107798893330111164813919768E-7",
+            "sol_usd_rate": "59.91",
+            "usd_value": "5091.77241386073",
+            "token_price_usd": "0.00002460982316994069598840019333",
+            "price_source": "coinbase",
+            "is_estimated": false,
+            "fee_payer": "9cY4LiUC1hZgrjNFSdEUZqvDavk1F42EhyAozftyKvxu",
+            "signers": [
+              "9cY4LiUC1hZgrjNFSdEUZqvDavk1F42EhyAozftyKvxu"
+            ],
+            "token_account_owner": "7Rbvw6qECRchZHm8b7syp6rLBbaP7wHTqaZW2zMtPgQ4",
+            "sol_recipient": "FGEePdKqn2D2b17imvubozte3LFAaLmxVwzPdbrhD664",
+            "actual_trader": "7Rbvw6qECRchZHm8b7syp6rLBbaP7wHTqaZW2zMtPgQ4",
+            "router_program": null,
+            "router_name": null,
+            "routed_leg": false,
+            "co_signers": [
+              "9cY4LiUC1hZgrjNFSdEUZqvDavk1F42EhyAozftyKvxu"
+            ],
+            "shared_signer_flag": true
+          },
+          {
+            "event_id": "293QYEPfRdcTFcJQULVYv8RMuqU2LEdQZyC49f4q8LRdyfx8zVhbWTmD4AHkNfCbMhfqGjGMA4jX8E1YDYqWbmTD:3:36:2",
+            "outer_ix_index": 3,
+            "inner_ix_index": 36,
+            "event_ordinal": 2,
+            "platform": "PumpSwap",
+            "market_address": "FGEePdKqn2D2b17imvubozte3LFAaLmxVwzPdbrhD664",
+            "program_id": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+            "instruction_name": "unknown_disc:8ce9215e845ac28f",
+            "discriminator_hex": "8ce9215e845ac28f",
+            "event_type": "UNKNOWN",
+            "opposing_flow_verified": false,
+            "executed_volume": false,
+            "token_amount_raw": 0,
+            "token_decimals": null,
+            "token_qty": null,
+            "sol_lamports": 17584505298,
+            "sol_qty": "17.584505298",
+            "protocol_or_creator_fee_lamports": 0,
+            "protocol_or_creator_fee_sol": "0",
+            "token_price_sol": null,
+            "sol_usd_rate": "59.91",
+            "usd_value": "1053.48771240318",
+            "token_price_usd": null,
+            "price_source": "coinbase",
+            "is_estimated": false,
+            "fee_payer": "9cY4LiUC1hZgrjNFSdEUZqvDavk1F42EhyAozftyKvxu",
+            "signers": [
+              "9cY4LiUC1hZgrjNFSdEUZqvDavk1F42EhyAozftyKvxu"
+            ],
+            "token_account_owner": null,
+            "sol_recipient": "7BVXmfbKwUKQh3RRfveB2nUTMJ6DxYdKGKCN35bBH1DT",
+            "actual_trader": "9cY4LiUC1hZgrjNFSdEUZqvDavk1F42EhyAozftyKvxu",
+            "router_program": null,
+            "router_name": null,
+            "routed_leg": false,
+            "co_signers": [],
+            "shared_signer_flag": false
+          },
+          {
+            "event_id": "293QYEPfRdcTFcJQULVYv8RMuqU2LEdQZyC49f4q8LRdyfx8zVhbWTmD4AHkNfCbMhfqGjGMA4jX8E1YDYqWbmTD:4:-1:3",
+            "outer_ix_index": 4,
+            "inner_ix_index": -1,
+            "event_ordinal": 3,
+            "platform": "PumpSwap",
+            "market_address": "FGEePdKqn2D2b17imvubozte3LFAaLmxVwzPdbrhD664",
+            "program_id": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+            "instruction_name": "buy_exact_quote_in_v2",
+            "discriminator_hex": "c2ab1c46684d5b2f",
+            "event_type": "BUY",
+            "opposing_flow_verified": true,
+            "executed_volume": true,
+            "token_amount_raw": 599343663650,
+            "token_decimals": 6,
+            "token_qty": "599343.66365",
+            "sol_lamports": 248851852,
+            "sol_qty": "0.248851852",
+            "protocol_or_creator_fee_lamports": 1148148,
+            "protocol_or_creator_fee_sol": "0.001148148",
+            "token_price_sol": "4.152072793837402572162823265E-7",
+            "sol_usd_rate": "59.91",
+            "usd_value": "14.90871445332",
+            "token_price_usd": "0.00002487506810787987880982747418",
+            "price_source": "coinbase",
+            "is_estimated": false,
+            "fee_payer": "9cY4LiUC1hZgrjNFSdEUZqvDavk1F42EhyAozftyKvxu",
+            "signers": [
+              "9cY4LiUC1hZgrjNFSdEUZqvDavk1F42EhyAozftyKvxu"
+            ],
+            "token_account_owner": "9cY4LiUC1hZgrjNFSdEUZqvDavk1F42EhyAozftyKvxu",
+            "sol_recipient": null,
+            "actual_trader": "9cY4LiUC1hZgrjNFSdEUZqvDavk1F42EhyAozftyKvxu",
+            "router_program": null,
+            "router_name": null,
+            "routed_leg": false,
+            "co_signers": [],
+            "shared_signer_flag": false
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "e_routed_okx_titan",
+      "description": "Routed Swap (OKX/Titan Router -> PumpSwap SellV2, no double-count)",
+      "rpc_status": "SUCCESS",
+      "decoded": {
+        "signature": "66Qn5ZezbcwdSXq7aopSFY5Rv8pc4p77amKaVCPmowEvVdBg6AHeWJbEYTpaScoL7JVfqdTbpK8ZJXGJ2wba1TPP",
+        "slot": 483544885,
+        "block_time": 1797714222,
+        "tx_version": 0,
+        "tx_status": "SUCCESS",
+        "err": null,
+        "cutoff_compliant": true,
+        "fee_payer": "DKbPktNKCTs4Up2dJwXmJctK1Qzfb1yd4SYGo3yvx1n9",
+        "signers": [
+          "DKbPktNKCTs4Up2dJwXmJctK1Qzfb1yd4SYGo3yvx1n9"
+        ],
+        "network_fee_lamports": 774214,
+        "network_fee_sol": "0.000774214",
+        "base_fee_sol": "0.000005",
+        "priority_fee_sol": "0.000769214",
+        "routers": [
+          {
+            "program_id": "proVF4pMXVaYqmy4NjniPh4pqKNfMmsihgd4wdkCX3u",
+            "name": "OKX_Titan_Router"
+          }
+        ],
+        "solscan_url": "https://solscan.io/tx/66Qn5ZezbcwdSXq7aopSFY5Rv8pc4p77amKaVCPmowEvVdBg6AHeWJbEYTpaScoL7JVfqdTbpK8ZJXGJ2wba1TPP",
+        "executed_volume": true,
+        "swap_event_count": 1,
+        "total_event_count": 1,
+        "events": [
+          {
+            "event_id": "66Qn5ZezbcwdSXq7aopSFY5Rv8pc4p77amKaVCPmowEvVdBg6AHeWJbEYTpaScoL7JVfqdTbpK8ZJXGJ2wba1TPP:4:1:0",
+            "outer_ix_index": 4,
+            "inner_ix_index": 1,
+            "event_ordinal": 0,
+            "platform": "PumpSwap",
+            "market_address": "FGEePdKqn2D2b17imvubozte3LFAaLmxVwzPdbrhD664",
+            "program_id": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+            "instruction_name": "sell_v2",
+            "discriminator_hex": "5df6823ce7e940b2",
+            "event_type": "SELL",
+            "opposing_flow_verified": true,
+            "executed_volume": true,
+            "token_amount_raw": 71755766713,
+            "token_decimals": 6,
+            "token_qty": "71755.766713",
+            "sol_lamports": 1405316,
+            "sol_qty": "0.001405316",
+            "protocol_or_creator_fee_lamports": 6617,
+            "protocol_or_creator_fee_sol": "0.000006617",
+            "token_price_sol": "1.958471164583624675567892430E-8",
+            "sol_usd_rate": "59.97",
+            "usd_value": "0.08427680052",
+            "token_price_usd": "0.000001174495157400799717938065090",
+            "price_source": "coinbase",
+            "is_estimated": false,
+            "fee_payer": "DKbPktNKCTs4Up2dJwXmJctK1Qzfb1yd4SYGo3yvx1n9",
+            "signers": [
+              "DKbPktNKCTs4Up2dJwXmJctK1Qzfb1yd4SYGo3yvx1n9"
+            ],
+            "token_account_owner": "ARu4n5mFdZogZAravu7CcizaojWnS6oqka37gdLT5SZn",
+            "sol_recipient": "ARu4n5mFdZogZAravu7CcizaojWnS6oqka37gdLT5SZn",
+            "actual_trader": "ARu4n5mFdZogZAravu7CcizaojWnS6oqka37gdLT5SZn",
+            "router_program": "proVF4pMXVaYqmy4NjniPh4pqKNfMmsihgd4wdkCX3u",
+            "router_name": "OKX_Titan_Router",
+            "routed_leg": true,
+            "co_signers": [
+              "DKbPktNKCTs4Up2dJwXmJctK1Qzfb1yd4SYGo3yvx1n9"
+            ],
+            "shared_signer_flag": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "e_shared_signer_dflow_v1",
+      "description": "Shared Signer / Co-Signer + DFlow Router + Solana v1 tx (post-cutoff flagged)",
+      "rpc_status": "SUCCESS",
+      "decoded": {
+        "signature": "3evDe98k4k61oy8us4LNsgdnqxzkWni3sNUEdCo51VGJqDnHTbzmf7gUzYfRa67RCFksrqVMMYSqP8tS9om8zPaX",
+        "slot": 483563468,
+        "block_time": 1797718235,
+        "tx_version": 1,
+        "tx_status": "SUCCESS",
+        "err": null,
+        "cutoff_compliant": false,
+        "fee_payer": "AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51",
+        "signers": [
+          "AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51",
+          "6NhwSB3KrNZth4H2EBmufA9rNBqtLq9MFjYbHSriFr9G"
+        ],
+        "network_fee_lamports": 410000,
+        "network_fee_sol": "0.00041",
+        "base_fee_sol": "0.00001",
+        "priority_fee_sol": "0.0004",
+        "routers": [
+          {
+            "program_id": "DF1ow4tspfHX9JwWJsAb9epbkA8hmpSEAtxXy1V27QBH",
+            "name": "DFlow_Router"
+          }
+        ],
+        "solscan_url": "https://solscan.io/tx/3evDe98k4k61oy8us4LNsgdnqxzkWni3sNUEdCo51VGJqDnHTbzmf7gUzYfRa67RCFksrqVMMYSqP8tS9om8zPaX",
+        "executed_volume": true,
+        "swap_event_count": 1,
+        "total_event_count": 1,
+        "events": [
+          {
+            "event_id": "3evDe98k4k61oy8us4LNsgdnqxzkWni3sNUEdCo51VGJqDnHTbzmf7gUzYfRa67RCFksrqVMMYSqP8tS9om8zPaX:0:12:0",
+            "outer_ix_index": 0,
+            "inner_ix_index": 12,
+            "event_ordinal": 0,
+            "platform": "PumpSwap",
+            "market_address": "5jUWCq5Z7RZGXuP6xt5cpPvwYB1zXPJPoii5fiNL7Kts",
+            "program_id": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+            "instruction_name": "buy_v2",
+            "discriminator_hex": "b817ee6167c5d33d",
+            "event_type": "BUY",
+            "opposing_flow_verified": true,
+            "executed_volume": true,
+            "token_amount_raw": 25508227979,
+            "token_decimals": 6,
+            "token_qty": "25508.227979",
+            "sol_lamports": 97766396,
+            "sol_qty": "0.097766396",
+            "protocol_or_creator_fee_lamports": 24194,
+            "protocol_or_creator_fee_sol": "0.000024194",
+            "token_price_sol": "0.000003832739619564617817076786916",
+            "sol_usd_rate": "60.15",
+            "usd_value": "5.88064871940",
+            "token_price_usd": "0.0002305392881168117616971687330",
+            "price_source": "coinbase_prev4m",
+            "is_estimated": true,
+            "fee_payer": "AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51",
+            "signers": [
+              "AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51",
+              "6NhwSB3KrNZth4H2EBmufA9rNBqtLq9MFjYbHSriFr9G"
+            ],
+            "token_account_owner": "6NhwSB3KrNZth4H2EBmufA9rNBqtLq9MFjYbHSriFr9G",
+            "sol_recipient": null,
+            "actual_trader": "6NhwSB3KrNZth4H2EBmufA9rNBqtLq9MFjYbHSriFr9G",
+            "router_program": "DF1ow4tspfHX9JwWJsAb9epbkA8hmpSEAtxXy1V27QBH",
+            "router_name": "DFlow_Router",
+            "routed_leg": true,
+            "co_signers": [
+              "AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51"
+            ],
+            "shared_signer_flag": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "f_failed_routed_sell",
+      "description": "Failed Routed Sell (JupiterV6 -> PumpSwap SellV2, meta.err != None, excluded from volume)",
+      "rpc_status": "FAILED",
+      "decoded": {
+        "signature": "41Ksxk8aA57utV6XJLKuzPRG4hSL5AZV8t2DZc6RWcKE3Gynym9NNRzLpJzTa5RWpEu7q8YyrnGrgdyXJ3MY8MpF",
+        "slot": 483540690,
+        "block_time": 1797713316,
+        "tx_version": 1,
+        "tx_status": "FAILED",
+        "err": {
+          "InstructionError": [
+            2,
+            {
+              "Custom": 6001
+            }
+          ]
+        },
+        "cutoff_compliant": true,
+        "fee_payer": "4ykN2ByhHJtnmqtszTke2tCenaBQToLN7Rw9sgAr9VpJ",
+        "signers": [
+          "4ykN2ByhHJtnmqtszTke2tCenaBQToLN7Rw9sgAr9VpJ"
+        ],
+        "network_fee_lamports": 145000,
+        "network_fee_sol": "0.000145",
+        "base_fee_sol": "0.000005",
+        "priority_fee_sol": "0.00014",
+        "routers": [
+          {
+            "program_id": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+            "name": "JupiterV6"
+          }
+        ],
+        "solscan_url": "https://solscan.io/tx/41Ksxk8aA57utV6XJLKuzPRG4hSL5AZV8t2DZc6RWcKE3Gynym9NNRzLpJzTa5RWpEu7q8YyrnGrgdyXJ3MY8MpF",
+        "executed_volume": false,
+        "swap_event_count": 0,
+        "total_event_count": 0,
+        "events": []
+      }
+    }
+  ]
+}
