@@ -20,7 +20,7 @@
   "liquidity_cutoff_usd": 31204.8,
   "creator_fee_sol": 103.841441,
   "creator_fee_usd": 6202.7,
-  "creator_unclaimed_vault_sol": 57.099482445,
+  "creator_unclaimed_vault_sol": 54.075076475,
   "creator_sale_proceeds_sol": 0.0,
   "protocol_boost_sol": 17.585259958,
   "protocol_boost_usd": 1048.47,
@@ -29,9 +29,13 @@
   "data_quality": "VERIFIED_PARTIAL",
   "key_findings": [
     "Verified creator FiRXNvGST9SFQKq1KzmXxyYD2BFDj8QyGhazhfvAX7uz launched SixM (Token-2022) at 18:26:50Z, bought 10M tokens (1%) for 0.283 SOL, and transferred 9,999,999.999999 tokens to self-owned escrow 8torN9.. with zero creator token sales before cutoff.",
-    "Same-slot fee-sharing config routed creator fees to Social Fee PDA FL8qnA..; 103.841441 SOL (~USD 6,202.70) strictly from SixM was swept & claimed by De5f1A.., plus 57.099482 SOL observed unclaimed in PumpSwap creator fee vault HxAWP6..",
+    "Same-slot fee-sharing config routed creator fees to Social Fee PDA FL8qnA..; 103.841441 SOL (~USD 6,202.70) strictly from SixM was swept & claimed by De5f1A.., plus 54.075076 SOL (~USD 3,262.89) verified unclaimed in PumpSwap creator fee vault HxAWP6.. at exact cutoff (slot 483559351, tx XYPM22Z4..; post-cutoff snapshot 57.099482 SOL replaced per Review 03)",
     "Official PumpSwap InitBoost funded vault J8wnTW.. with 17.585260 SOL from bonding curve at migration (18:41:06Z, 14m16s post-creation); 28/33 BoostBuyAndBurn txs spent 100% of vault (~USD 1,048.47) and burned 15,686,676.45 SixM (99.999% of all burned supply).",
     "Complete signature census recovered 31,222 bonding curve sigs (39.76% failed) and 388,726 PumpSwap sigs <= cutoff (56.17% failed, 98.24% in multi-tx slots), proving extreme automated MEV/arbitrage bot competition.",
     "GeckoTerminal 196/196 1m OHLCV shows peak mcap ~USD 291,026, max drawdown 80.5%, and USD 31,205 retained liquidity at cutoff (~USD 200k mcap)."
-  ]
+  ],
+  "creator_unclaimed_vault_usd": 3262.89,
+  "creator_unclaimed_vault_cutoff_slot": 483559351,
+  "creator_unclaimed_vault_cutoff_tx": "XYPM22Z42Brr9nXc4ssJUeRG4dGr636NdFuUC2gwyTnVk9J5v5Qrr9ws4Q6wmFWnarJirm6tuH2V8JDZZ61bz85",
+  "review03_reconciled": true
 }

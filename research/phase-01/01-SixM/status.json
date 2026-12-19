@@ -18,7 +18,7 @@
   "data_quality": "VERIFIED_PARTIAL",
   "overall_status": "COMPLETED",
   "completion": "VERIFIED_PARTIAL",
-  "last_update_utc": "2026-12-19T22:41:55Z",
+  "last_update_utc": "2026-12-19T23:26:09Z",
   "blockers": [
     "Public free Solana RPC rate limits prevent full getTransaction decode of all 189,198 succeeded signatures; complete signature census (419,948) + 100% creator/fee/boost/launch + 196m OHLCV + stratified decode completed (VERIFIED_PARTIAL)."
   ]

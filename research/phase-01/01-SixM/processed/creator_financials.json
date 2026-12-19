@@ -10,8 +10,8 @@
       "category": "creator_fee_revenue",
       "amount_sol": "103.841440889",
       "amount_usd": "6202.70",
-      "unclaimed_vault_sol_post_cutoff_snapshot": "57.099482445",
-      "unclaimed_vault_usd_est": "3445.38",
+      "unclaimed_vault_sol_post_cutoff_snapshot": "54.075076475",
+      "unclaimed_vault_usd_est": "3262.89",
       "tx_count": 7,
       "evidence_signatures": [
         "dhCuqRw4aQTGk5qD46Z9XtadUi27PjAt2U8idU1KfTztKoEoSogkcN6nDwKZhFsXCzm9S6FW4MwCcdsUykmu8DU",
@@ -23,7 +23,12 @@
         "5kKG1UUuqQcCRkzyRssCWi5cPUqpe3hFS4MG9Yxt6duBst8RjgiZeAahiR4JyZ4jKgKpqiokQNBJ716sSUTYBLdv"
       ],
       "verification_level": "ONCHAIN_VERIFIED",
-      "notes": "Strictly SixM-only sweeps (7 txs) into Social Fee PDA FL8qnA.. claimed by De5f1A..; excludes 8.915611 SOL from other tokens on the same PDA. Additional 57.099482 SOL observed unclaimed in PumpSwap fee vault HxAWP6.. at slot 483565421."
+      "notes": "Strictly SixM-only sweeps (7 txs) into Social Fee PDA FL8qnA.. claimed by De5f1A..; excludes 8.915611 SOL from other tokens on the same PDA. Additional 54.075076475 WSOL ($3,262.89) verified unclaimed in PumpSwap fee vault HxAWP6.. at exact historical cutoff (slot 483559351, tx XYPM22Z4..; post-cutoff snapshot 57.099482445 WSOL at slot 483565421 excluded per Review 03).",
+      "unclaimed_vault_sol_at_cutoff": "54.075076475",
+      "unclaimed_vault_usd_at_cutoff": "3262.89",
+      "unclaimed_vault_cutoff_slot": 483559351,
+      "unclaimed_vault_cutoff_tx": "XYPM22Z42Brr9nXc4ssJUeRG4dGr636NdFuUC2gwyTnVk9J5v5Qrr9ws4Q6wmFWnarJirm6tuH2V8JDZZ61bz85",
+      "unclaimed_vault_boundary_proof_next_tx": "3ToExpx8PGSVmedfoqPmvKEMLSrvVV5ES1rdhgg7o6Cu1GHmmwKGBMLaCWWZcCQMnXDy2DTRLV8QMTmaSFTZHGKN"
     },
     {
       "category": "gross_token_sale_proceeds",
@@ -82,7 +87,7 @@
         "5kKG1UUuqQcCRkzyRssCWi5cPUqpe3hFS4MG9Yxt6duBst8RjgiZeAahiR4JyZ4jKgKpqiokQNBJ716sSUTYBLdv"
       ],
       "verification_level": "ONCHAIN_VERIFIED",
-      "notes": "Net realized cash flow across verified SixM creator fee revenue claimed via Social Fee PDA minus creation/acquisition/setup costs (excludes unclaimed 57.10 SOL vault and unrealized 10M token escrow)."
+      "notes": "Net realized cash flow across verified SixM creator fee revenue claimed via Social Fee PDA minus creation/acquisition/setup costs (excludes unclaimed 54.08 SOL (at exact cutoff) vault and unrealized 10M token escrow)."
     },
     {
       "category": "unrealized_holdings",
