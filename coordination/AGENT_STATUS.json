@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-19T22:01:30Z",
+  "updated_utc": "2026-12-19T22:50:00Z",
   "execution_model": "5 isolated research workstreams executed under the Central Controller",
   "agents": [
     {
@@ -8,19 +8,26 @@
       "mint": "HHZ7Mq8rGp8jSeFHqAB7KeC2RY3hzWfjsueGsJ6rpump",
       "pool": "5jUWCq5Z7RZGXuP6xt5cpPvwYB1zXPJPoii5fiNL7Kts",
       "folder": "research/phase-01/01-SixM",
-      "stage": "INITIALIZED",
-      "identity_verified": false,
-      "historical_data": "NOT_STARTED",
-      "transaction_count": null,
-      "wallet_analysis": "NOT_STARTED",
-      "creator_investigation": "NOT_STARTED",
-      "excel_status": "NOT_STARTED",
-      "pdf_status": "NOT_STARTED",
-      "data_quality": "UNKNOWN",
-      "overall_status": "INCOMPLETE",
-      "completion": "INCOMPLETE",
-      "last_update_utc": "2026-12-19T22:01:30Z",
-      "blockers": []
+      "stage": "COMPLETED",
+      "identity_verified": true,
+      "historical_data": "VERIFIED_PARTIAL",
+      "transaction_count": 1347,
+      "wallet_analysis": "COMPLETED",
+      "creator_investigation": "COMPLETED",
+      "excel_status": "COMPLETED",
+      "pdf_status": "COMPLETED",
+      "data_quality": "VERIFIED_PARTIAL",
+      "overall_status": "COMPLETED",
+      "completion": "VERIFIED_PARTIAL",
+      "last_update_utc": "2026-12-19T22:50:00Z",
+      "blockers": [
+        "Public free Solana RPC rate limits prevent full getTransaction decode of all 189,198 succeeded signatures; complete signature census (419,948) + 100% creator/fee/boost/launch + 196m OHLCV + stratified decode completed (VERIFIED_PARTIAL)."
+      ],
+      "census_signature_count": 419948,
+      "swap_event_count": 520,
+      "protocol_boost_analysis": "COMPLETED",
+      "status": "VERIFIED_PARTIAL",
+      "milestone": "02"
     },
     {
       "agent": "SOL-Research-02",

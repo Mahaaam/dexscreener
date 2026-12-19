@@ -19,3 +19,7 @@
 
 ## Milestone 04 — SANTARALLY VERIFIED_COMPLETE (2026-12-19T22:45:00Z)
 - Pushed SOL-Research-03 deliverables (26-sheet Excel, 8-page Persian PDF, processed data, evidence, scripts, raw manifest/cache) and updated coordination files.
+
+## Milestone 02 — SixM VERIFIED_PARTIAL (2026-12-19T22:50:00Z)
+- Pushed SOL-Research-01 deliverables (26-sheet Excel incl. Protocol_Boost_Analysis, 6-page Persian PDF, processed data, evidence, scripts, raw manifest/cache) and updated coordination files.
+- Binaries stored as base64 (.b64) / ordered chunks; REASSEMBLY.sh restores and checks SHA-256. raw/sigs_pumpswap_pool.json.gz (29.4 MB) kept local only, documented in raw/MANIFEST.json.
