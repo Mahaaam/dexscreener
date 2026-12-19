@@ -162,6 +162,17 @@
         "sha256": "0f66d9dbab4229eec8f13b7ef448f3c5bdd894f7e046a83df3fe36e74955c7ff"
       }
     ],
-    "skipped_for_size": []
+    "skipped_for_size": [],
+    "chunked_files": {
+      "note": "Files over the GitHub MCP request limit (~5 MB) were split into ordered text chunks <path>.chunkNNN; restore with: cat <path>.chunk* > <path>",
+      "files": [
+        "raw/sigs_creator.json",
+        "raw/tx_cache.jsonl.gz.part00.b64",
+        "raw/tx_cache.jsonl.gz.part01.b64",
+        "raw/tx_cache.jsonl.gz.part02.b64",
+        "processed/events_all.csv"
+      ]
+    },
+    "restore_all": "bash REASSEMBLY.sh"
   }
 }
