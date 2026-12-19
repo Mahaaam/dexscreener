@@ -1,0 +1,246 @@
+{
+  "verification_id": "INDEPENDENT_REVIEW_03_FINAL_REMOTE_VERIFICATION",
+  "verified_utc": "2026-12-19T23:39:46Z",
+  "repository": "Mahaaam/dexscreener",
+  "branch": "main",
+  "verified_commit_sha": "60d12d8cd0a3f07ba59e4d04d437c487fb8fd3ef",
+  "handover_status": "READY_FOR_CHATGPT_INDEPENDENT_REVIEW",
+  "summary": {
+    "total_deliverables_verified": 12,
+    "sha256_exact_matches": 12,
+    "excel_open_checks_passed": 6,
+    "pdf_open_checks_passed": 6,
+    "zero_byte_or_defective_files": 0,
+    "chatgpt_to_grok_untouched": true,
+    "chatgpt_to_grok_remote_blob_sha": "9ada0d76b9db264f582b9b73db114511c25fe75f",
+    "review_03_financial_reconciliation": "ALL_4_TOKENS_0_LAMPORTS_DIFF"
+  },
+  "local_zip_package": {
+    "path": "/workspace/solana-intel/deliverables/phase-01/SOLANA_LAUNCH_INTELLIGENCE_PHASE_01.zip",
+    "bytes": 12291947,
+    "sha256": "d9bc980edf9e23d8825f3bef35ece1102922b89bc7366695ec6ad0190e2f55b1",
+    "unzip_t_status": "OK_0_ERRORS"
+  },
+  "deliverables_verification": [
+    {
+      "token_or_package": "01-SixM",
+      "filename": "01_SixM_Forensic_Research.xlsx",
+      "remote_source_files": [
+        "01_SixM_Forensic_Research.xlsx.b64"
+      ],
+      "remote_reconstructed_bytes": 482879,
+      "local_original_bytes": 482879,
+      "remote_reconstructed_sha256": "a5471c56cc966e0f0d29b98dd8d595efa8c9b481c2587b340f6fb26a55976afd",
+      "local_original_sha256": "a5471c56cc966e0f0d29b98dd8d595efa8c9b481c2587b340f6fb26a55976afd",
+      "sha256_exact_match": true,
+      "open_check": {
+        "tool": "openpyxl",
+        "status": "OK",
+        "sheets": 26
+      }
+    },
+    {
+      "token_or_package": "01-SixM",
+      "filename": "01_SixM_Research_Report_FA.pdf",
+      "remote_source_files": [
+        "01_SixM_Research_Report_FA.pdf.b64"
+      ],
+      "remote_reconstructed_bytes": 859297,
+      "local_original_bytes": 859297,
+      "remote_reconstructed_sha256": "e782b263d0834303ce677365e8dae2c85ee8edf31abab86a755a51ea03a3bf10",
+      "local_original_sha256": "e782b263d0834303ce677365e8dae2c85ee8edf31abab86a755a51ea03a3bf10",
+      "sha256_exact_match": true,
+      "open_check": {
+        "tool": "pdfinfo+pdftotext",
+        "status": "OK",
+        "pages": 6,
+        "text_chars": 9953
+      }
+    },
+    {
+      "token_or_package": "02-CHIPS",
+      "filename": "02_CHIPS_Forensic_Research.xlsx",
+      "remote_source_files": [
+        "02_CHIPS_Forensic_Research.xlsx.b64.chunk000",
+        "02_CHIPS_Forensic_Research.xlsx.b64.chunk001"
+      ],
+      "remote_reconstructed_bytes": 2522774,
+      "local_original_bytes": 2522774,
+      "remote_reconstructed_sha256": "185c53875efeeb61c6e370aa6564041fef6c5cd1b894c8d386bb2e89b49d751f",
+      "local_original_sha256": "185c53875efeeb61c6e370aa6564041fef6c5cd1b894c8d386bb2e89b49d751f",
+      "sha256_exact_match": true,
+      "open_check": {
+        "tool": "openpyxl",
+        "status": "OK",
+        "sheets": 26
+      }
+    },
+    {
+      "token_or_package": "02-CHIPS",
+      "filename": "02_CHIPS_Research_Report_FA.pdf",
+      "remote_source_files": [
+        "02_CHIPS_Research_Report_FA.pdf.b64"
+      ],
+      "remote_reconstructed_bytes": 1130366,
+      "local_original_bytes": 1130366,
+      "remote_reconstructed_sha256": "107df11374f69601ea1f7cced5b35f3c68d40172e7a6682260bd769f7c17e796",
+      "local_original_sha256": "107df11374f69601ea1f7cced5b35f3c68d40172e7a6682260bd769f7c17e796",
+      "sha256_exact_match": true,
+      "open_check": {
+        "tool": "pdfinfo+pdftotext",
+        "status": "OK",
+        "pages": 11,
+        "text_chars": 16879
+      }
+    },
+    {
+      "token_or_package": "03-SANTARALLY",
+      "filename": "03_SANTARALLY_Forensic_Research.xlsx",
+      "remote_source_files": [
+        "03_SANTARALLY_Forensic_Research.xlsx.b64.chunk00",
+        "03_SANTARALLY_Forensic_Research.xlsx.b64.chunk01",
+        "03_SANTARALLY_Forensic_Research.xlsx.b64.chunk02",
+        "03_SANTARALLY_Forensic_Research.xlsx.b64.chunk03",
+        "03_SANTARALLY_Forensic_Research.xlsx.b64.chunk04",
+        "03_SANTARALLY_Forensic_Research.xlsx.b64.chunk05"
+      ],
+      "remote_reconstructed_bytes": 2949126,
+      "local_original_bytes": 2949126,
+      "remote_reconstructed_sha256": "5f32de46af00e446773f27beafde5d732cc1f14405d41158a502a0822fb79118",
+      "local_original_sha256": "5f32de46af00e446773f27beafde5d732cc1f14405d41158a502a0822fb79118",
+      "sha256_exact_match": true,
+      "open_check": {
+        "tool": "openpyxl",
+        "status": "OK",
+        "sheets": 26
+      }
+    },
+    {
+      "token_or_package": "03-SANTARALLY",
+      "filename": "03_SANTARALLY_Research_Report_FA.pdf",
+      "remote_source_files": [
+        "03_SANTARALLY_Research_Report_FA.pdf.b64"
+      ],
+      "remote_reconstructed_bytes": 994645,
+      "local_original_bytes": 994645,
+      "remote_reconstructed_sha256": "e40c985b930b5e246883482f76eec7a2e7d2ef0397241e703f3f592848e66fbd",
+      "local_original_sha256": "e40c985b930b5e246883482f76eec7a2e7d2ef0397241e703f3f592848e66fbd",
+      "sha256_exact_match": true,
+      "open_check": {
+        "tool": "pdfinfo+pdftotext",
+        "status": "OK",
+        "pages": 9,
+        "text_chars": 13119
+      }
+    },
+    {
+      "token_or_package": "04-RUCKUS",
+      "filename": "04_RUCKUS_Forensic_Research.xlsx",
+      "remote_source_files": [
+        "04_RUCKUS_Forensic_Research.xlsx.b64.chunk00",
+        "04_RUCKUS_Forensic_Research.xlsx.b64.chunk01",
+        "04_RUCKUS_Forensic_Research.xlsx.b64.chunk02"
+      ],
+      "remote_reconstructed_bytes": 1128887,
+      "local_original_bytes": 1128887,
+      "remote_reconstructed_sha256": "6a6be8861b1c0abb8cccc7d0d12c98ea6cf8239046e74b8c7ea5619bc10c8cf2",
+      "local_original_sha256": "6a6be8861b1c0abb8cccc7d0d12c98ea6cf8239046e74b8c7ea5619bc10c8cf2",
+      "sha256_exact_match": true,
+      "open_check": {
+        "tool": "openpyxl",
+        "status": "OK",
+        "sheets": 26
+      }
+    },
+    {
+      "token_or_package": "04-RUCKUS",
+      "filename": "04_RUCKUS_Research_Report_FA.pdf",
+      "remote_source_files": [
+        "04_RUCKUS_Research_Report_FA.pdf.b64"
+      ],
+      "remote_reconstructed_bytes": 992760,
+      "local_original_bytes": 992760,
+      "remote_reconstructed_sha256": "f3616a046ed4e3ae0a36591f8aff2a60d4cf202dd5ce0e880bb415bf555f4e38",
+      "local_original_sha256": "f3616a046ed4e3ae0a36591f8aff2a60d4cf202dd5ce0e880bb415bf555f4e38",
+      "sha256_exact_match": true,
+      "open_check": {
+        "tool": "pdfinfo+pdftotext",
+        "status": "OK",
+        "pages": 8,
+        "text_chars": 14845
+      }
+    },
+    {
+      "token_or_package": "05-CATILITY",
+      "filename": "05_CATILITY_Forensic_Research.xlsx",
+      "remote_source_files": [
+        "05_CATILITY_Forensic_Research.xlsx.b64"
+      ],
+      "remote_reconstructed_bytes": 888104,
+      "local_original_bytes": 888104,
+      "remote_reconstructed_sha256": "e59fdebd34e729b4501dd858644b89b32514f7d080abf23ef58683f09d6da2b7",
+      "local_original_sha256": "e59fdebd34e729b4501dd858644b89b32514f7d080abf23ef58683f09d6da2b7",
+      "sha256_exact_match": true,
+      "open_check": {
+        "tool": "openpyxl",
+        "status": "OK",
+        "sheets": 26
+      }
+    },
+    {
+      "token_or_package": "05-CATILITY",
+      "filename": "05_CATILITY_Research_Report_FA.pdf",
+      "remote_source_files": [
+        "05_CATILITY_Research_Report_FA.pdf.b64"
+      ],
+      "remote_reconstructed_bytes": 826080,
+      "local_original_bytes": 826080,
+      "remote_reconstructed_sha256": "2d5ea1c465abf65ace6a2cc2d1e73cd64397d8f8a1e6460b18cad34f6d10c7dd",
+      "local_original_sha256": "2d5ea1c465abf65ace6a2cc2d1e73cd64397d8f8a1e6460b18cad34f6d10c7dd",
+      "sha256_exact_match": true,
+      "open_check": {
+        "tool": "pdfinfo+pdftotext",
+        "status": "OK",
+        "pages": 10,
+        "text_chars": 19094
+      }
+    },
+    {
+      "token_or_package": "comparative-analysis",
+      "filename": "06_Solana_Comparative_Analysis.xlsx",
+      "remote_source_files": [
+        "06_Solana_Comparative_Analysis.xlsx.b64"
+      ],
+      "remote_reconstructed_bytes": 32240,
+      "local_original_bytes": 32240,
+      "remote_reconstructed_sha256": "4c76590f0c2890be9e6e7c19113764aabbe094508e22686cb287baf55ae6fe6a",
+      "local_original_sha256": "4c76590f0c2890be9e6e7c19113764aabbe094508e22686cb287baf55ae6fe6a",
+      "sha256_exact_match": true,
+      "open_check": {
+        "tool": "openpyxl",
+        "status": "OK",
+        "sheets": 12
+      }
+    },
+    {
+      "token_or_package": "comparative-analysis",
+      "filename": "06_Solana_Comparative_Report_FA.pdf",
+      "remote_source_files": [
+        "06_Solana_Comparative_Report_FA.pdf.b64.chunk00",
+        "06_Solana_Comparative_Report_FA.pdf.b64.chunk01",
+        "06_Solana_Comparative_Report_FA.pdf.b64.chunk02"
+      ],
+      "remote_reconstructed_bytes": 1374860,
+      "local_original_bytes": 1374860,
+      "remote_reconstructed_sha256": "4d5ff9ae5014c68053c1188406525a797e19e985dc0d7a2fae4d19e6d5735539",
+      "local_original_sha256": "4d5ff9ae5014c68053c1188406525a797e19e985dc0d7a2fae4d19e6d5735539",
+      "sha256_exact_match": true,
+      "open_check": {
+        "tool": "pdfinfo+pdftotext",
+        "status": "OK",
+        "pages": 7,
+        "text_chars": 16230
+      }
+    }
+  ]
+}
