@@ -1,0 +1,12 @@
+{
+  "cutoff_unix": 1797717360,
+  "pagination_complete": true,
+  "mint_count": 8473,
+  "pool_count": 8168,
+  "bonding_curve_count": 277,
+  "creator_total_count": 19709,
+  "creator_24h_count": 290,
+  "unique_total": 8721,
+  "unique_successful": 6973,
+  "unique_failed": 1748
+}

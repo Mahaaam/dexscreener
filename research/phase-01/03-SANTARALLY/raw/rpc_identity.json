@@ -1,0 +1,79 @@
+{
+  "mint_info": {
+    "context": {
+      "apiVersion": "4.5.1",
+      "slot": 483563159
+    },
+    "value": {
+      "data": {
+        "parsed": {
+          "info": {
+            "decimals": 6,
+            "extensions": [
+              {
+                "extension": "metadataPointer",
+                "state": {
+                  "authority": null,
+                  "metadataAddress": "HJBYhpWYxmSQHQjySRvZFDwpN98F9RQPn9tdBQmmpump"
+                }
+              },
+              {
+                "extension": "tokenMetadata",
+                "state": {
+                  "additionalMetadata": [],
+                  "mint": "HJBYhpWYxmSQHQjySRvZFDwpN98F9RQPn9tdBQmmpump",
+                  "name": "Santa Claus Rally",
+                  "symbol": "SANTARALLY",
+                  "updateAuthority": null,
+                  "uri": "https://ipfs.io/ipfs/bafkreigtootqjsir3gzqh5lmty3qay3onuazc6tsxljtzbjdtrrm22pssa"
+                }
+              }
+            ],
+            "freezeAuthority": null,
+            "isInitialized": true,
+            "mintAuthority": null,
+            "supply": "962331487145168"
+          },
+          "type": "mint"
+        },
+        "program": "spl-token-2022",
+        "space": 425
+      },
+      "executable": false,
+      "lamports": 1423975,
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "rentEpoch": 18446744073709551615,
+      "space": 425
+    }
+  },
+  "pool_info": {
+    "context": {
+      "apiVersion": "4.5.1",
+      "slot": 483563162
+    },
+    "value": {
+      "data": [
+        "8ZptBBGxbbz/AAA59baBz8rM6B63wAwz1nye3ff6+i9u05/2OsaMoy/YBvIhyigM4U9h+T5nwq4sHCJpzGiZip612S+nWyRDSovPBpuIV/6rgYT7aH9jRhjANdrEOdwa6ztVmKDwAAAAAAHG5Flv5lSsAWvBCgbgc85XPPy/zA6tT4IWEk6DrSRet+w+448u94gkBUjU42Ul2zZJShQ2Wxyl43XN/IVgBiM6HmR1aP0880JEOz3vJk6W+Q7ATLSNI2U1+YrwvfNgdEbpRWtZ0AMAAAhVP2QrY7GEY0Yhy9tbgGw6Jd+eB4RXMj68C/fi9MwbAADuhRQYBAAAAAAAAAAAAAAAAAAAAAAAAAAAAPPEAAAAAAAA7vYIAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+        "base64"
+      ],
+      "executable": false,
+      "lamports": 1104675,
+      "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "rentEpoch": 18446744073709551615,
+      "space": 301
+    }
+  },
+  "largest": null,
+  "supply": {
+    "context": {
+      "apiVersion": "4.5.1",
+      "slot": 483563174
+    },
+    "value": {
+      "amount": "962331487145168",
+      "decimals": 6,
+      "uiAmount": 962331487.145168,
+      "uiAmountString": "962331487.145168"
+    }
+  }
+}

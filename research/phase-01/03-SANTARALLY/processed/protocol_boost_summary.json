@@ -1,0 +1,58 @@
+{
+  "init_boost": {
+    "signature": "43xjRBAHx8HU6xzH4R5Jz2DG8oVYiNn2gTtasVmhtczzDQyMT9o2pwxiwRkFnKTDwiSqBJW4PjVMfmRAssM3SEvj",
+    "utc_timestamp": "2026-12-19T19:10:07Z",
+    "tehran_timestamp": "2026-12-19T22:40:07+03:30",
+    "unix_timestamp": 1797707407,
+    "slot": 483513455,
+    "initiator": "9cY4LiUC1hZgrjNFSdEUZqvDavk1F42EhyAozftyKvxu",
+    "boost_vault_address": "AVdhAAx48iaZ9SE2rZUXP3WdNYimNnMnEcsjGTMVNjQ4",
+    "funding_source": "33e5UDpEpcegwJoJofEUAWKR2trXeqPCnmvHcu8hHFid",
+    "initial_funding_lamports": 17584505295,
+    "initial_funding_sol": "17.584505295",
+    "initial_funding_usd": "1051.37757158805",
+    "init_boost_accounts": [
+      "2h5bB7R3L6ErrN6CXCaEoW5YEhCkr9c9GG678GKyvnDk",
+      "ADyA8hdefvWN2dbGGWFotbzWxrAvLW83WG6QCVXvJKqw",
+      "4uFYpEQSHp5MniaRae7YFdcxWg7Qz7u5MnknswFuDPjB",
+      "HJBYhpWYxmSQHQjySRvZFDwpN98F9RQPn9tdBQmmpump",
+      "So11111111111111111111111111111111111111112",
+      "GuCqV6J5yF29eahWLWKRaRzyuK6gMUQqPgqu8b8Qbgad",
+      "33e5UDpEpcegwJoJofEUAWKR2trXeqPCnmvHcu8hHFid",
+      "2QSMH89tiNJAiKiZgfNApYXbPeA2ktT65M3YAMuY8vYf",
+      "AVdhAAx48iaZ9SE2rZUXP3WdNYimNnMnEcsjGTMVNjQ4",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "11111111111111111111111111111111",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "GS4CU59F31iL7aR2Q8zVS8DRrcRnXX1yjQ66TqNVQnaR",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ]
+  },
+  "boost_buy_and_burn_count": 30,
+  "total_protocol_buyback_sol": "17.584505295",
+  "total_protocol_buyback_usd": "1051.48501679374",
+  "total_protocol_tokens_burned_raw": 37668512854831,
+  "total_protocol_tokens_burned": "37668512.854831",
+  "manual_burn_count": 1,
+  "manual_burn_tokens": "0.000001",
+  "total_all_tokens_burned": "37668512.854832",
+  "remaining_boost_vault_lamports_at_last_boost": 630187640,
+  "remaining_boost_vault_sol_at_last_boost": "0.63018764",
+  "protocol_share_of_total_activity_pct": "2.050288622129153932661352298",
+  "trading_volume_excluding_protocol_buybacks_usd": "50233.24657879055",
+  "trading_volume_excluding_protocol_buybacks_sol": "839.272564101",
+  "six_category_separation": {
+    "a_protocol_controlled_buybacks_usd": "1051.48501679374",
+    "b_creator_attributed_trading_usd": "7133.30740647976",
+    "c_third_party_trading_usd": "43099.93917231079",
+    "d_unattributed_automated_activity_usd": "12848.29200047111",
+    "e_liquidity_operations_count": 2,
+    "f_dexscreener_paid_advertising_boosts": "Paid DEX Screener Enhanced Token Profile detected on X at 2026-12-19T19:24:20Z (cost UNKNOWN; DEX Screener Boost count = 0)"
+  },
+  "onchain_boost_vault_live_check": {
+    "address": "AVdhAAx48iaZ9SE2rZUXP3WdNYimNnMnEcsjGTMVNjQ4",
+    "account_exists": false,
+    "lamports_balance": 0,
+    "wsol_ui_balance": null
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "research_start_utc": "2026-12-19T22:01:30Z",
+  "research_cutoff_utc": "2026-12-19T21:56:00Z",
+  "research_cutoff_unix": 1797717360,
+  "earliest_tx_utc": "2026-12-19T19:10:00Z",
+  "latest_tx_utc": "2026-12-19T21:17:41Z",
+  "pagination_complete": true,
+  "total_token_txs_recovered": 8482,
+  "successful_txs": 6734,
+  "failed_txs": 1748,
+  "null_or_missing_txs": 0,
+  "unsupported_version_txs": 0,
+  "post_cutoff_excluded": 0,
+  "duplicate_events_removed": 0,
+  "tx_versions": {
+    "1": 3062,
+    "0": 306,
+    "legacy": 5114
+  },
+  "total_executed_swap_events": 6304,
+  "pumpfun_swaps": 21,
+  "pumpswap_swaps": 6283,
+  "dexscreener_reconciliation": {
+    "dex_buys_h24": 3012,
+    "onchain_pumpswap_buys": 3012,
+    "buy_diff": 0,
+    "dex_sells_h24": 3271,
+    "onchain_pumpswap_sells": 3271,
+    "sell_diff": 0,
+    "dex_volume_usd": 45141.96,
+    "onchain_pumpswap_volume_usd": 45110.1859053635,
+    "volume_diff_usd": -31.77,
+    "volume_diff_pct": -0.0704,
+    "dex_liquidity_usd": 1208.72,
+    "onchain_cutoff_liquidity_usd": 163.97
+  },
+  "geckoterminal_ohlcv_candles": 29,
+  "completion_classification": "VERIFIED_COMPLETE",
+  "blockchain_verification_coverage_pct": 100.0
+}

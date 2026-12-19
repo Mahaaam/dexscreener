@@ -1,0 +1,20 @@
+{
+  "initial_pumpswap_liquidity_usd": "8227.6332036816",
+  "max_pumpswap_liquidity_usd": "17273.52922543802",
+  "cutoff_pumpswap_liquidity_usd": "163.96774595072",
+  "liquidity_retention_pct": "1.992890809441404509374643143",
+  "initial_pumpswap_sol_reserve": "67.654705644",
+  "cutoff_pumpswap_sol_reserve": "1.362763846",
+  "initial_pumpswap_tok_reserve": "206300656.336238",
+  "cutoff_pumpswap_tok_reserve": "937787060.381808",
+  "peak_price_usd": "0.00008890115815533441814096879987",
+  "low_price_usd": "0.000001155951649733732759816831580",
+  "cutoff_price_usd": "0.000001200636729248682220104112701",
+  "peak_mcap_usd": "85552.38373655075091897186761",
+  "cutoff_mcap_usd": "1155.410529178994786374824771",
+  "max_drawdown_pct": "-98.64947009222214580597744255",
+  "active_minutes": 29,
+  "inactive_minutes": 138,
+  "inactive_tail_minutes_before_cutoff": 38.32,
+  "lp_locked_pct_rugcheck": 100
+}

@@ -1,0 +1,28 @@
+{
+  "total_executed_swaps": 6304,
+  "unique_traders": 2818,
+  "verified_automated_swaps": 10,
+  "suspected_automated_swaps": 329,
+  "creator_swaps": 47,
+  "independently_attributable_swaps": 5918,
+  "verified_automated_pct": "0.1586294416243654822335025381",
+  "suspected_automated_pct": "5.218908629441624365482233503",
+  "creator_swaps_pct": "0.7455583756345177664974619289",
+  "independent_swaps_pct": "93.87690355329949238578680203",
+  "same_slot_multi_swap_events": 5378,
+  "failed_txs_total": 1748,
+  "failed_tx_rate_pct": "20.60834708795095496345201603",
+  "shared_fee_payers_count": 0,
+  "shared_cosigners_count": 1,
+  "top5_wallet_volume_share_pct": "48.21979045578788520275554640",
+  "top10_wallet_volume_share_pct": "49.35081569685073188125512786",
+  "first_20_pumpswap_sellers_from_bonding_curve": 7,
+  "wallet_class_counts": {
+    "SUSPECTED_AUTOMATED": 43,
+    "CREATOR": 1,
+    "EARLY_BONDING_CURVE_BUYER": 9,
+    "INDEPENDENT_TRADER": 2733,
+    "ROUTED_RETAIL_TRADER": 21,
+    "SNIPER_BOT": 11
+  }
+}

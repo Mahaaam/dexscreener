@@ -1,0 +1,27 @@
+{
+  "user": {
+    "data": {
+      "created_at": "2026-12-18T10:07:05.000Z",
+      "description": "Santa traded his sleigh for a Wall Street trading desk to deliver the biggest year-end stock rally of all time",
+      "id": "2133866478101266433",
+      "location": "Solana",
+      "name": "Santa Claus Rally",
+      "public_metrics": {
+        "followers_count": 625,
+        "following_count": 0,
+        "like_count": 0,
+        "listed_count": 0,
+        "media_count": 0,
+        "tweet_count": 0
+      },
+      "url": "https://t.co/CbcFGfxb8H",
+      "username": "SantaRallyX",
+      "verified": false
+    }
+  },
+  "posts": {
+    "meta": {
+      "result_count": 0
+    }
+  }
+}

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Santa Claus Rally | $SANTARALLY</title>
+  <meta name="description" content="Santa Claus Rally ($SANTARALLY) — Stonks Santa delivers the year-end rally on Solana pump.fun." />
+  <link rel="icon" type="image/webp" href="assets/img/logo.webp" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head> 
+<body class="sr-loading">
+  <!-- Cinematic boot scene -->
+  <div id="sr-loader" class="sr-loader" role="status" aria-live="polite" aria-label="Loading Santa Claus Rally">
+    <div class="sr-loader-world" aria-hidden="true">
+      <img src="assets/img/scene-sleigh.webp" alt="" class="sr-loader-scene" width="1280" height="720" />
+      <div class="sr-loader-veil"></div>
+      <div class="sr-loader-grid"></div>
+      <div class="sr-loader-scan"></div>
+      <div class="sr-loader-aurora"></div>
+      <div class="sr-loader-snow" id="sr-loader-snow"></div>
+      <div class="sr-loader-sparks" id="sr-loader-sparks"></div>
+    </div>
+
+    <div class="sr-loader-hud sr-loader-hud-tl">
+      <span class="sr-loader-live"></span>
+      <span>NORTH POLE EXCHANGE</span>
+    </div>
+    <div class="sr-loader-hud sr-loader-hud-tr">
+      <span>SRI</span>
+      <strong id="sr-loader-sri">+00.00%</strong>
+    </div>
+    <div class="sr-loader-hud sr-loader-hud-bl">SESSION · YEAR-END RALLY</div>
+    <div class="sr-loader-hud sr-loader-hud-br">ONE WAY · UP</div>
+
+    <div class="sr-loader-stage">
+      <div class="sr-loader-copy">
+        <p class="sr-loader-kicker">YEAR-END STONKS PROTOCOL</p>
+        <h1 class="sr-loader-title">
+          <span>SANTA</span>
+          <span>CLAUS</span>
+          <span class="sr-loader-title-accent">RALLY</span>
+        </h1>
+        <p class="sr-loader-sub">Opening bell sequence · hold the nice list</p>
+      </div>
+
+      <div class="sr-loader-desk">
+        <div class="sr-loader-desk-hd">
+          <img src="assets/img/logo.webp" alt="" width="36" height="36" />
+          <div>
+            <strong>$SANTARALLY</strong>
+            <span>NORTH POLE DESK · LIVE BOOT</span>
+          </div>
+          <em id="sr-loader-pct-lg">0%</em>
+        </div>
+        <div class="sr-loader-candles" id="sr-loader-candles" aria-hidden="true"></div>
+        <div class="sr-loader-meter">
+          <div class="sr-loader-bar">
+            <i id="sr-loader-fill"></i>
+            <b class="sr-loader-sleigh" id="sr-loader-sleigh" aria-hidden="true"></b>
+          </div>
+          <div class="sr-loader-meta">
+            <span id="sr-loader-status">BOOTING NORTH POLE DESK</span>
+            <strong id="sr-loader-pct" hidden>0%</strong>
+          </div>
+        </div>
+        <p class="sr-loader-tag">SOLANA · PUMP.FUN · ONE WAY: UP</p>
+      </div>
+    </div>
+
+    <div class="sr-loader-tape" aria-hidden="true">
+      <div class="sr-loader-tape-track">
+        <span>$SANTARALLY +69.42%</span><span>HO-HO-HOLD</span><span>STONKS CLAUS ONLINE</span><span>BEARS GET COAL</span><span>OPENING BELL GO BRRR</span><span>NICE LIST = GREEN CANDLES</span><span>SLEIGH &gt; SHORTS</span><span>PUMP.FUN YEAR-END</span>
+        <span>$SANTARALLY +69.42%</span><span>HO-HO-HOLD</span><span>STONKS CLAUS ONLINE</span><span>BEARS GET COAL</span><span>OPENING BELL GO BRRR</span><span>NICE LIST = GREEN CANDLES</span><span>SLEIGH &gt; SHORTS</span><span>PUMP.FUN YEAR-END</span>
+      </div>
+    </div>
+
+    <div class="sr-loader-flash" aria-hidden="true"></div>
+  </div>
+
+  <!-- Fixed Three.js 3D Rally World -->
+  <canvas id="sr-world" class="sr-world" aria-hidden="true"></canvas>
+  <div class="sr-snow-fg" id="sr-snow-fg" aria-hidden="true"></div>
+
+  <!-- Top brand strip -->
+  <header class="sr-topbar">
+    <button type="button" class="sr-brand" id="btn-logo-quip" aria-label="Santa Claus Rally">
+      <img src="assets/img/logo.webp" alt="" class="sr-brand-img" width="44" height="44" />
+      <span class="sr-brand-meta">
+        <span class="sr-brand-name">Santa Claus Rally</span>
+        <span class="sr-brand-ticker">$SANTARALLY</span>
+      </span>
+    </button>
+    <div class="sr-index-chip" id="sr-index-chip" title="Santa Rally Index">
+      <span class="sr-index-dot"></span>
+      <span class="sr-index-label">SRI</span>
+      <span class="sr-index-val" id="sr-index-val">+69.42%</span>
+    </div>
+  </header>
+
+  <div id="sr-toast" class="sr-toast" role="status" aria-live="polite"></div>
+
+  <main class="sr-main">
+    <!-- HERO -->
+    <section class="sr-hero" id="hero">
+      <div class="sr-hero-type" aria-hidden="true">
+        <span class="sr-kicker">YEAR-END STONKS PROTOCOL</span>
+        <h1 class="sr-title">
+          <span class="sr-title-line">SANTA</span>
+          <span class="sr-title-line sr-title-mid">CLAUS</span>
+          <span class="sr-title-line sr-title-accent">RALLY</span>
+        </h1>
+        <div class="sr-hero-arrow" id="sr-hero-arrow"></div>
+        <svg class="sr-hero-curve" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+          <polyline points="0,110 40,100 80,95 120,88 160,70 200,62 240,40 280,28 320,18 360,8 400,2" fill="none" stroke="url(#rallyGrad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="rallyGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#00f59b"/>
+              <stop offset="55%" stop-color="#ff8c1a"/>
+              <stop offset="100%" stop-color="#ffd23f"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="sr-hero-santa-wrap">
+        <img src="assets/img/santa-cutout.webp" alt="Stonks Santa" class="sr-hero-santa" id="sr-hero-santa" width="520" height="693" />
+        <div class="sr-santa-glow"></div>
+      </div>
+
+      <p class="sr-hero-tag">Traded the sleigh for a trading desk. Only one direction: <em>UP</em>.</p>
+
+      <!-- Live Market Action Dock -->
+      <div class="sr-dock" id="sr-dock">
+        <div class="sr-dock-glass">
+          <div class="sr-dock-row sr-dock-ca">
+            <span class="sr-dock-label">CA</span>
+            <code class="sr-ca-text" data-ca-text>TBA</code>
+            <button type="button" class="sr-btn sr-btn-ghost" id="btn-copy">COPY</button>
+          </div>
+          <div class="sr-dock-row sr-dock-actions">
+            <button type="button" class="sr-btn sr-btn-buy" id="btn-buy">BUY ON PUMP.FUN</button>
+            <button type="button" class="sr-btn sr-btn-chart" id="btn-chart">CHART</button>
+            <a class="sr-btn sr-btn-x" id="btn-x" href="https://x.com/SantaRallyX" target="_blank" rel="noopener noreferrer">X</a>
+          </div>
+          <div class="sr-dock-pulse">
+            <span class="sr-pulse-dot"></span>
+            <span>SANTA RALLY INDEX</span>
+            <strong id="sr-dock-index">+69.42%</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENTO TRADING FLOOR -->
+    <section class="sr-bento" id="floor" aria-label="North Pole Trading Floor">
+      <div class="sr-bento-head">
+        <h2>NORTH POLE TRADING FLOOR</h2>
+        <p>Asymmetric bento desk floating over the live 3D rally ascent. Scroll to climb.</p>
+      </div>
+
+      <div class="sr-bento-grid">
+        <!-- 1. Live Chart Module -->
+        <article class="sr-card sr-card-chart" data-tilt>
+          <header class="sr-card-hd">
+            <span class="sr-card-tag">LIVE DESK</span>
+            <h3>RALLY CHART &amp; OPENING BELL</h3>
+          </header>
+          <div class="sr-chart-wrap">
+            <canvas id="sr-chart" width="900" height="360" aria-label="Animated Santa Rally candlestick chart"></canvas>
+            <div class="sr-sleigh-tip" id="sr-sleigh-tip" aria-hidden="true">🛷</div>
+          </div>
+          <div class="sr-quote" id="sr-quote">"shorting christmas? enjoy the coal."</div>
+          <div class="sr-controls">
+            <button type="button" class="sr-btn sr-btn-gold" id="btn-bell">RING OPENING BELL</button>
+            <button type="button" class="sr-btn sr-btn-cyan" id="btn-blizzard">BLIZZARD MODE</button>
+            <button type="button" class="sr-btn sr-btn-ghost" id="btn-pump">PUMP SPEED: <span id="pump-label">HO-HO</span></button>
+          </div>
+        </article>
+
+        <!-- 2. Comic Art Collector -->
+        <article class="sr-card sr-card-comics" data-tilt>
+          <header class="sr-card-hd">
+            <span class="sr-card-tag">COMIC SPREAD</span>
+            <h3>WALL STREET STONKS PANELS</h3>
+          </header>
+          <div class="sr-comics">
+            <button type="button" class="sr-panel sr-panel-a" data-lightbox="assets/img/scene-bell.webp" data-caption="OPENING BELL GO BRRR">
+              <img src="assets/img/scene-bell.webp" alt="Stonks Santa rings the opening bell" loading="lazy" />
+              <span class="sr-bubble">BONG!</span>
+              <span class="sr-cap">OPENING BELL</span>
+            </button>
+            <button type="button" class="sr-panel sr-panel-b" data-lightbox="assets/img/scene-sleigh.webp" data-caption="SLEIGH TO THE MOON">
+              <img src="assets/img/scene-sleigh.webp" alt="Stonks Santa sleigh on the chart" loading="lazy" />
+              <span class="sr-bubble">STONKS!</span>
+              <span class="sr-cap">BULL SLEIGH</span>
+            </button>
+            <button type="button" class="sr-panel sr-panel-c" data-lightbox="assets/img/scene-bears.webp" data-caption="COAL FOR BEARS">
+              <img src="assets/img/scene-bears.webp" alt="Stonks Santa drops coal on bears" loading="lazy" />
+              <span class="sr-bubble">COAL!</span>
+              <span class="sr-cap">BEAR NAUGHTY LIST</span>
+            </button>
+            <button type="button" class="sr-panel sr-panel-d" data-lightbox="assets/img/scene-moon.webp" data-caption="CANDLE THRONE">
+              <img src="assets/img/scene-moon.webp" alt="Stonks Santa on moon candle throne" loading="lazy" />
+              <span class="sr-bubble">HO HO</span>
+              <span class="sr-cap">MOON THRONE</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- 3. Sentiment Gauge -->
+        <article class="sr-card sr-card-sentiment" data-tilt>
+          <header class="sr-card-hd">
+            <span class="sr-card-tag">SENTIMENT</span>
+            <h3>NAUGHTY BEARS vs NICE BULLS</h3>
+          </header>
+          <div class="sr-gauge">
+            <div class="sr-gauge-track">
+              <div class="sr-gauge-fill" id="sr-gauge-fill"></div>
+              <div class="sr-gauge-needle" id="sr-gauge-needle"></div>
+            </div>
+            <div class="sr-gauge-labels">
+              <span>BEARS</span>
+              <span id="sr-gauge-status">NICE LIST · BULLISH</span>
+              <span>BULLS</span>
+            </div>
+          </div>
+          <button type="button" class="sr-btn sr-btn-buy" id="btn-coal">DROP COAL ON BEARS</button>
+          <p class="sr-speech" id="sr-speech">shorting christmas? enjoy the coal.</p>
+        </article>
+
+        <!-- 4. How to Buy Ticket -->
+        <article class="sr-card sr-card-ticket" data-tilt>
+          <header class="sr-card-hd">
+            <span class="sr-card-tag">ORDER SLIP</span>
+            <h3>NYSE × NORTH POLE EXPRESS</h3>
+          </header>
+          <div class="sr-ticket">
+            <div class="sr-ticket-stamp">
+              <img src="assets/img/logo.webp" alt="" width="56" height="56" />
+              <span>$SANTARALLY</span>
+            </div>
+            <ol class="sr-steps">
+              <li><strong>01</strong> Grab a Solana wallet. Keep your bags warm.</li>
+              <li><strong>02</strong> Fund with SOL. Opening bell waits for no one.</li>
+              <li><strong>03</strong> Hit BUY ON PUMP.FUN — paste CA when live.</li>
+              <li><strong>04</strong> Hold the Nice List. Bears get coal.</li>
+            </ol>
+            <div class="sr-ticket-actions">
+              <button type="button" class="sr-btn sr-btn-buy" id="btn-buy-2">BUY ON PUMP.FUN</button>
+              <button type="button" class="sr-btn sr-btn-ghost" id="btn-copy-2">COPY CA</button>
+            </div>
+            <div class="sr-ticket-perf">BOARDING PASS · YEAR-END RALLY · ONE WAY: UP</div>
+          </div>
+        </article>
+
+        <!-- 5. Santanomics -->
+        <article class="sr-card sr-card-omics" data-tilt>
+          <header class="sr-card-hd">
+            <span class="sr-card-tag">LEDGER</span>
+            <h3>SANTANOMICS</h3>
+          </header>
+          <div class="sr-tickerboard">
+            <div class="sr-tb-row"><span>SUPPLY</span><strong>1,000,000,000</strong></div>
+            <div class="sr-tb-row"><span>TAX</span><strong>0%</strong></div>
+            <div class="sr-tb-row"><span>LP</span><strong>BURNED</strong></div>
+            <div class="sr-tb-row"><span>LIST</span><strong>100% NICE</strong></div>
+          </div>
+          <p class="sr-omics-note">pump.fun defaults, not on-chain verified</p>
+          <div class="sr-disclaimer">
+            <strong>Not Affiliated Disclaimer</strong>
+            Fan-made meme parody. Not financial advice. Not affiliated with any stock exchange, brokerage, or third party. $SANTARALLY is a community meme token on Solana / pump.fun.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="sr-foot">
+      <img src="assets/img/logo.webp" alt="" width="36" height="36" />
+      <span>$SANTARALLY · Santa Claus Rally · Solana</span>
+      <a href="https://x.com/SantaRallyX" target="_blank" rel="noopener noreferrer">@SantaRallyX</a>
+    </footer>
+  </main>
+
+  <!-- Comic Lightbox -->
+  <div class="sr-lightbox" id="sr-lightbox" hidden>
+    <button type="button" class="sr-lb-close" id="sr-lb-close" aria-label="Close">CLOSE</button>
+    <figure>
+      <img id="sr-lb-img" src="" alt="" />
+      <figcaption id="sr-lb-cap"></figcaption>
+    </figure>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="assets/vendor/three-bloom.bundle.js"></script>
+  <script src="assets/bundle.js"></script>
+</body>
+</html>

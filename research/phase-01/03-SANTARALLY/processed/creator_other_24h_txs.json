@@ -1,0 +1,4339 @@
+[
+  {
+    "signature": "wqBtwTuyorcbSBxvqEq8hWJaHuk7m9aaRTRcFaPjwNXYDDZ9kNkKY8yxpHQHiHP7xLhTxDdMtKU64bbEfMdbUvr",
+    "block_time": 1797705997,
+    "utc": "2026-12-19T18:46:37Z",
+    "slot": 483506948,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0",
+    "sol_usd": "59.67",
+    "programs": [
+      "11111111111111111111111111111111",
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
+    ],
+    "instructions": [
+      "InitUserVolumeAccumulator"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "3ntssXHEpeKaaYBaL2oJbgfXCx4nPaWsCCoCttHVCyi8tGoP1oJU287T12Xrwwbzns8hLKpmBUZQxfv2QWgYk6MB",
+    "block_time": 1797705998,
+    "utc": "2026-12-19T18:46:38Z",
+    "slot": 483506952,
+    "status": "SUCCESS",
+    "creator_sol_delta": "23.38203928",
+    "sol_usd": "59.67",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3wFTyaCioUqARsohuaQPLXLA8L8JBmJq9q5PaX8TCVthCWxNB8oSkZnd88kUQsiQbx8KtPR6hb4HpXbnmu2RrF2E",
+    "block_time": 1797705999,
+    "utc": "2026-12-19T18:46:39Z",
+    "slot": 483506955,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-23.053848725",
+    "sol_usd": "59.67",
+    "programs": [
+      "11111111111111111111111111111111",
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    ],
+    "instructions": [
+      "CreateV2",
+      "InitializeMint2",
+      "GetAccountDataSize",
+      "InitializeImmutableOwner",
+      "InitializeAccount3",
+      "Initialize",
+      "UpdateAuthority",
+      "MintTo"
+    ],
+    "other_mints": [
+      "5ujqanyc69VknayBhrFhxgXHdrre2Vrrbyd18uZCpump"
+    ]
+  },
+  {
+    "signature": "4ymD3yfjthwKNLDi1nf5rT1Avg7sUEQ5yxy9KoU2GaFPJbbvrRgXnboLDz7qRqpsNBEqrQHHmfT9GAWawHW9jCFd",
+    "block_time": 1797706042,
+    "utc": "2026-12-19T18:47:22Z",
+    "slot": 483507159,
+    "status": "SUCCESS",
+    "creator_sol_delta": "1.962346218",
+    "sol_usd": "59.65",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "4wEEbHzMt8x7yZo2pkVWeyDzKrdTt5XzbgHp9Wc68hAFfj3CaBzd8JWS9fKQqLKTd7xccA4ysgAGAdxhKKNDN3r5",
+    "block_time": 1797706043,
+    "utc": "2026-12-19T18:47:23Z",
+    "slot": 483507163,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-2.280536773",
+    "sol_usd": "59.65",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3sg9zsUj1K7T33hJD9dd3XA649btTyPdnMLuZrjJ1CuPqcxPjrZaHZvFqB1CABqfTNtYhbqupSSy61gpCuAg7Jzt",
+    "block_time": 1797706051,
+    "utc": "2026-12-19T18:47:31Z",
+    "slot": 483507198,
+    "status": "SUCCESS",
+    "creator_sol_delta": "21.218253708",
+    "sol_usd": "59.65",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked",
+      "CloseAccount"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "4qS4RSnuHbprkHqBKes2X5D8QkDQHJ2p2wUEEjMaaThJ89rAHcLcLDiQeVYjyGwHGNjofwP28yEi3G1jH9bsvXKG",
+    "block_time": 1797706052,
+    "utc": "2026-12-19T18:47:32Z",
+    "slot": 483507203,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-21.228253708",
+    "sol_usd": "59.65",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "yCsbsy5pmAsN7jY4F5sjHcAARdLiyGfLewT9AaoddHSXsRx7DvHEbLtFYSvnfoZRUQEoJtsHaXRhSGmqARUZ2zD",
+    "block_time": 1797706062,
+    "utc": "2026-12-19T18:47:42Z",
+    "slot": 483507247,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.01",
+    "sol_usd": "59.65",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3YbMoJUx8SAWcRuUrY6tGU96nQETZ4wihAJn59fUUBMZ5xThGfjBxcZV1Vk5AkQFMeYFS6MJVBHeuT6wRgC4RF3H",
+    "block_time": 1797706062,
+    "utc": "2026-12-19T18:47:42Z",
+    "slot": 483507251,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "33Sz49PNGFHSzJb99auYeSbJoM19vzZeaE5tNcaoYEDvWjiWCioZU6uLya1rJ2ejvJNFyTxk4c1HNQWaCs5iTNun",
+    "block_time": 1797706063,
+    "utc": "2026-12-19T18:47:43Z",
+    "slot": 483507253,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "3C8G4GtqwAv1fDu9h4aGZobHLgFctbmC1Twj7mp182S5Q8aL4rWq9eEYG7SHsrYU46hjJrtPS1j1dqo7GNzQQfhy",
+    "block_time": 1797706064,
+    "utc": "2026-12-19T18:47:44Z",
+    "slot": 483507256,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "mvXwbTGc4UqbiajaYD9ihPr8fJe2Wgak6WGpxz8JLJZVAS6depZTfSMdKNnb59qunPo7hkksM5EivDS47D1oxf6",
+    "block_time": 1797706064,
+    "utc": "2026-12-19T18:47:44Z",
+    "slot": 483507259,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "3X7zoZqvonwWaRQptQgVCASPP7vTWqrDkvfJVq6yim2r9b7A5gjQxi8YSURD2ctfJgWdiUGny1ETQnXTJgjPuK3A",
+    "block_time": 1797706065,
+    "utc": "2026-12-19T18:47:45Z",
+    "slot": 483507261,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "2x6oZXiDSZf4itAWkk6TfFC2DUFPJ9ER6Hgiqr7kwqMsP6yq3ehWRHxBLxZ4TKD2yRo7ZZpKvHL6nZmcW8ekRK4A",
+    "block_time": 1797706065,
+    "utc": "2026-12-19T18:47:45Z",
+    "slot": 483507263,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "5TbBC5SRoxFoXJGUHzr7E1KZnvMRyeMhvQgiYSSCKpCVWcf4iUcTaFSfh2DccciWJFyvyJ53oB4zbwxeUsxa1FRn",
+    "block_time": 1797706065,
+    "utc": "2026-12-19T18:47:45Z",
+    "slot": 483507265,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "65neD8joKNnhRtyxD45cn7ihFWpKtBUSXXbYMJ2VTbPL5xrGyut1T45GDeeVt5Z9QcVzqkgjqMhfGwJYfrPkHrkx",
+    "block_time": 1797706066,
+    "utc": "2026-12-19T18:47:46Z",
+    "slot": 483507268,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "4UBJwdTZsNbuhzDarwHzbiGeuikER2LHcTxZGdMLkcoRdVDG8BucaULciwZZ99dzQCgQaWG9J6JfCtdPAyCsapyH",
+    "block_time": 1797706066,
+    "utc": "2026-12-19T18:47:46Z",
+    "slot": 483507270,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "3JTuHuyH9ANhwFWCd62Fe9UNNc1xzJRCQWvenqefhCjxmKJ12MJt1AH2N72RNNri78JkADtawjiJ8mbvfpaW4Buu",
+    "block_time": 1797706067,
+    "utc": "2026-12-19T18:47:47Z",
+    "slot": 483507272,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "2P3vymAxurgVKqxknTG1zNqLCUtGh6SAyxFVnUReubSz1E8Fdayx76Q2uH2Az7Tteqdg5TKAUG6Uk1usqm4kv1e",
+    "block_time": 1797706068,
+    "utc": "2026-12-19T18:47:48Z",
+    "slot": 483507275,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "3NWuaNdDHycdYYfm1h8PH29gDWTemhrgdAt8HrTsjQMLoPhL3jpZGW6316yav4JpF9YuWJPNa5bVTt3dBdkYnWcg",
+    "block_time": 1797706068,
+    "utc": "2026-12-19T18:47:48Z",
+    "slot": 483507279,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "d6QoiDq8i8p1oRrSi8gVHx8A6Yp5cg8ysNtqezmQ76FMnAypViZLM11LZby84MSrLt8mhBj4pStaXdvCkbsZmn9",
+    "block_time": 1797706069,
+    "utc": "2026-12-19T18:47:49Z",
+    "slot": 483507283,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "QsKnK9QTmEFxJVK7rZtJeyHjAWpjY4KxhyRTQMJN8ScnAAzLbHNJjFW1VA9ic1aGkN4C6TTNMKD4Vof1xThnn6G",
+    "block_time": 1797706070,
+    "utc": "2026-12-19T18:47:50Z",
+    "slot": 483507286,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "3h9NZhHFkfvphnzEdbP1jxNcQZkhXK8Cu9kzTme9qhrLR1iy5YJ9MLA85tw7rFNohUGHx9pn97zzABUqv6FCVvcN",
+    "block_time": 1797706070,
+    "utc": "2026-12-19T18:47:50Z",
+    "slot": 483507288,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "2heGHoGJhyhB6ETjLbdmEbNHG1uebSpRx5hG5r5Tezd381HyUTQ65DcSFKZpBDMDNcLALWx5i3gWXzJqQY7XNPN4",
+    "block_time": 1797706071,
+    "utc": "2026-12-19T18:47:51Z",
+    "slot": 483507292,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "2SdxUQYjf9weZG6CBCsjU7y1rCW3AGnoJjL5g3vBCM1wvDwhfnSgbSbtiN2fXvShZ8g8cWB6vDYgFwEfKaQbbHtr",
+    "block_time": 1797706072,
+    "utc": "2026-12-19T18:47:52Z",
+    "slot": 483507295,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "5AiUj56d5qmZEi17vzVHwg3RmYPSLFMaRNX1AicfPyApVaRWXrwMKpMf2m1afrxA6W9KwYicSg8uEHap2KVY9Fnf",
+    "block_time": 1797706073,
+    "utc": "2026-12-19T18:47:53Z",
+    "slot": 483507298,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "4dsVd8FA9NgswoKmvfpUweRL6nibD2NDf7oV5bG1Z8J1ciEZCv8vzWRmQ7Tdfa3hp1Cs9dFntWWDCjz6LZeJa2PG",
+    "block_time": 1797706073,
+    "utc": "2026-12-19T18:47:53Z",
+    "slot": 483507301,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "21AjNsBTqeBzNTYEcaVedyk6JeYnRy1sXzXRRYWkFvV7vxMvZx9zCobJ8oRpuvogL2m2XhjH8FtA7Lrm9g4PRkvu",
+    "block_time": 1797706074,
+    "utc": "2026-12-19T18:47:54Z",
+    "slot": 483507304,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "21Tb7VHoisrioEAixhRYPa7wmX3LSESdMgSRXCYjQJqpgh5C5m3EN5iZvJRndkzs71RkVEMCBvY44g48epPPG2UL",
+    "block_time": 1797706075,
+    "utc": "2026-12-19T18:47:55Z",
+    "slot": 483507308,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "41e8AZBggbuy1TC5UMpcc8Fxrr5gKNT62Ejy2JamaFjtbzNCBYrJrwKBRTgjVzh82s6i32p9kNJKhK9A6xy8QbzM",
+    "block_time": 1797706076,
+    "utc": "2026-12-19T18:47:56Z",
+    "slot": 483507312,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "57fx4qCtVRRS2FXz14ATumr9Zq3b9K8nfnmA8TYvXKKKH1tR76E49v1mRAebwnNTfSeFbvVCgtpuQrkGWnRqTAqQ",
+    "block_time": 1797706076,
+    "utc": "2026-12-19T18:47:56Z",
+    "slot": 483507315,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "3doGg7ow9xgrQvpwzF32TdKeFBoDVpU4KfgnL396wHMxvYGhPnBF791swMvZ5qPutwk8xSW5VhHFpAkXqMLS7VD5",
+    "block_time": 1797706077,
+    "utc": "2026-12-19T18:47:57Z",
+    "slot": 483507319,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "Qq4zvqxjppmEpSXpY4U3NUhd63G2qF6KhBcfauCgBtJCBnMYHYejXC7eLWeiY5wFhT2qqeTNWem8awVkLXe1RwS",
+    "block_time": 1797706078,
+    "utc": "2026-12-19T18:47:58Z",
+    "slot": 483507322,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "4xj2AbNVmzz9ZVLKmR5PNfq4yvvyK3TJ2NgKTKys2BvJvfZVyuy3cmgRuoipUepZP9YggzFH9qFiTjd4zUb4dBi9",
+    "block_time": 1797706078,
+    "utc": "2026-12-19T18:47:58Z",
+    "slot": 483507325,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "34tKHiP3scnsXPN85afoUeFXHCxje6fpAV734qorTxS11hVXF4HfRofykXRT5MLZct3DHBbwvj8t9KrxoDk5nGSX",
+    "block_time": 1797706079,
+    "utc": "2026-12-19T18:47:59Z",
+    "slot": 483507327,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "35Xgrnbc1QVaHF9YfdY9as6B1is1AUhDnRiQZDAwS2et1pVExcZLnqY51hNL9Xr44JGMJiWwENwmQxuokFTPJCn8",
+    "block_time": 1797706080,
+    "utc": "2026-12-19T18:48:00Z",
+    "slot": 483507330,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.69",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "4Jvp66HDcWyLCjzgS97YgpWzcZseDR8Cdst8bhyf7BHcBwULde9LWW31ou73AtQi8SKP3ofsard6vP5y4BXS9Ycr",
+    "block_time": 1797706080,
+    "utc": "2026-12-19T18:48:00Z",
+    "slot": 483507334,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.69",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "YYFKUmFawmN2gRNbQjjk8f39vtKMqq6nHuN3hQuP7iKmP4PUSgTAGUGY8ks65S8TDDkDdoRVDtfimRL5xpvfQ7B",
+    "block_time": 1797706081,
+    "utc": "2026-12-19T18:48:01Z",
+    "slot": 483507337,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.69",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "63hi3sSsa9Wk6ACxBMtqmqT7X2pCo87HcjwWesMxKrMo39MMzwpk5edbGnP52Ut6hdAA6KQrULQFipAuJY1H12ja",
+    "block_time": 1797706082,
+    "utc": "2026-12-19T18:48:02Z",
+    "slot": 483507340,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.69",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "3ZsdK9zPobkw8mjFJFtUsai56SoMub2uTzJihNsvUVPqHLJMTMqG2SHM32HShKDygXKVoFE5i65xpBvmracgd9Ap",
+    "block_time": 1797706100,
+    "utc": "2026-12-19T18:48:20Z",
+    "slot": 483507425,
+    "status": "SUCCESS",
+    "creator_sol_delta": "23.37219428",
+    "sol_usd": "59.69",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "R5iL8PRNfFjUqLJGhJyg8yyjXC3p38D8atcSkk9Q5yKGrbdkZmteWC4tW7hmCFAMD8pRU5GLuBF9aF3L7Gk55Hb",
+    "block_time": 1797706101,
+    "utc": "2026-12-19T18:48:21Z",
+    "slot": 483507429,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-23.053848725",
+    "sol_usd": "59.69",
+    "programs": [
+      "11111111111111111111111111111111",
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    ],
+    "instructions": [
+      "CreateV2",
+      "InitializeMint2",
+      "GetAccountDataSize",
+      "InitializeImmutableOwner",
+      "InitializeAccount3",
+      "Initialize",
+      "UpdateAuthority",
+      "MintTo"
+    ],
+    "other_mints": [
+      "CRPcuZVumuZatR6DJTF35NFMi2gG4LC7T4ZuPw6Spump"
+    ]
+  },
+  {
+    "signature": "3SMZsMxgnFzXucgyB4bqMBsgrmH4MP72smhSjXLz9vC5DSk2mFLQqXXpcAoXJifsQdM3VmrPDYQbXGUyz5V3tBLy",
+    "block_time": 1797706110,
+    "utc": "2026-12-19T18:48:30Z",
+    "slot": 483507472,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.948198911",
+    "sol_usd": "59.69",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "5rPPZb7E1wemoU3PjeKA7VPqre88cvvfDbbrZP84FiVinaqUz5dW5aWFjW56g1ayidRVpbmj6fHwgqh4jNAda6Tj",
+    "block_time": 1797706111,
+    "utc": "2026-12-19T18:48:31Z",
+    "slot": 483507475,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.266389466",
+    "sol_usd": "59.69",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "5gRQa3V84KDyeGUYLzSCM8GGrUnKZnuiyi5dgewiwAXV8jf33gCEwE2Vj2iV4x3dunAM3rrCu6CydaR522KVgvHZ",
+    "block_time": 1797706113,
+    "utc": "2026-12-19T18:48:33Z",
+    "slot": 483507482,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.935035648",
+    "sol_usd": "59.69",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "5tDdhavaaZt98ZJSjUPZGRx8KRzBXBtEY4fehc3yng1MbcvVP193jiN2ggPZTeL4cQE4y12xqEqDCAxNWJjbYeyj",
+    "block_time": 1797706114,
+    "utc": "2026-12-19T18:48:34Z",
+    "slot": 483507488,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.935035648",
+    "sol_usd": "59.69",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "VhCnVQQgcCngJiUx4yv1YYrTcY4SxEqSR685RmGno1oP1udvq2cgtmVPjUBcVxkhRsur9CmEdFMAx9T1bqPHChL",
+    "block_time": 1797706121,
+    "utc": "2026-12-19T18:48:41Z",
+    "slot": 483507521,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.972634278",
+    "sol_usd": "59.69",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "21yKSpMGuvdTDo4Y7dMh1FunCoUD5oiH1zWFJ168UWuxRKcN2PFE2pVBF7AUzfCNVr2tgcwouibKSePhfTG2A8Mk",
+    "block_time": 1797706122,
+    "utc": "2026-12-19T18:48:42Z",
+    "slot": 483507525,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.972634278",
+    "sol_usd": "59.69",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "66uhSLj4Fk9kue1YbvrAScrPz3iHRZR8qw1FkdPdYR4xrk3Dqhdm2sLnLbtURZcaKtjefmBbFcuhVRsiGZWWqy6S",
+    "block_time": 1797706175,
+    "utc": "2026-12-19T18:49:35Z",
+    "slot": 483507764,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.944461881",
+    "sol_usd": "59.65",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "3Z9Nx54GtHTGttLEi1ZXykMaKR9BMXbgRR14z2ry7VTrhAaVr5DcneWDaHKNaYcbPHisjzyP7eR9AZTwsEcdYX83",
+    "block_time": 1797706176,
+    "utc": "2026-12-19T18:49:36Z",
+    "slot": 483507769,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.944461881",
+    "sol_usd": "59.65",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "2Gf5oT46WzcNjzHpeEzAdc1dW8GfaXdSvq3gn2yakFiQTnd1pATTrUWf7W2EDZrjW5Ezwas9NzVCiNTdaN99Aboi",
+    "block_time": 1797706178,
+    "utc": "2026-12-19T18:49:38Z",
+    "slot": 483507780,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.951963165",
+    "sol_usd": "59.65",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "4tLtomXcdB3fWzxfMQqb35DcP9dUant38saMgpxeJ1ndDFvdkYryuq3KWnuri7VEfAosyTo4icTjSvaE7mH8MC9W",
+    "block_time": 1797706179,
+    "utc": "2026-12-19T18:49:39Z",
+    "slot": 483507785,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.951963165",
+    "sol_usd": "59.65",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "2hfCgfbCjEqrjMVtebcxhw5oN7urXkg4Y4CVnbhLSyYkUHord8Rqwy7hWjGDLraCFDkitHCLSpiqbAAHvrGGQJzC",
+    "block_time": 1797706181,
+    "utc": "2026-12-19T18:49:41Z",
+    "slot": 483507792,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.919706039",
+    "sol_usd": "59.65",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "2UNVEGRjaDv4Gz16jYBXvykGZz4TfrCEkr7a4iXdcm7bNt65vKgAhd4BE6y1Bvoq9EUPJgwwjcugsMsRwCsnPrJA",
+    "block_time": 1797706182,
+    "utc": "2026-12-19T18:49:42Z",
+    "slot": 483507796,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.919706039",
+    "sol_usd": "59.65",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "2XVaAFW3Ch6MHbJtAKHoqYDBaGzjGhRBZkFxH5Z6E2PGJV9eafyv8xuJg3uhGNr86bQ2AyRHJ4iVkPHhZxZL33a1",
+    "block_time": 1797706191,
+    "utc": "2026-12-19T18:49:51Z",
+    "slot": 483507834,
+    "status": "SUCCESS",
+    "creator_sol_delta": "17.853380168",
+    "sol_usd": "59.65",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked",
+      "CloseAccount"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "2TH78YX7jG6fRYQRVVRw1pCo1P7ZZ9y3ZJCmuF9fHHTbK8hr9s6fdFiFThekGtdtzPDBuP783tAUk5dvpAWiBTwZ",
+    "block_time": 1797706192,
+    "utc": "2026-12-19T18:49:52Z",
+    "slot": 483507838,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-17.863380168",
+    "sol_usd": "59.65",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "p4cZcM5ztvsbjqgX6fEzxFoGucGF7zksDv1ytpkTzMV4oDYTuSUnZjMH2n5p11TyCBPaQe1WvPBwH25qstk3mif",
+    "block_time": 1797706199,
+    "utc": "2026-12-19T18:49:59Z",
+    "slot": 483507869,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.01",
+    "sol_usd": "59.65",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "oPQStPwenDbDbmVpfecFvjQDi5sk5SPreut7pKohbCDKK7bhavnYDgbx83TZ4KN1HuXxigHmfcP2spWdeFRms3d",
+    "block_time": 1797706200,
+    "utc": "2026-12-19T18:50:00Z",
+    "slot": 483507873,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.66",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
+    ],
+    "instructions": [
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "2rE3KLKUXEe8zGrHSQFpFyBGUJJJ2UPF6KZs7gLRjg54cJApzbbDwpR7knyesBniv4boUrY1JPECrjrZkEHFufq9",
+    "block_time": 1797706200,
+    "utc": "2026-12-19T18:50:00Z",
+    "slot": 483507876,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.00001",
+    "sol_usd": "59.66",
+    "programs": [
+      "11111111111111111111111111111111",
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "CollectCreatorFee",
+      "CollectCoinCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "2buVNSZu4gBqKWDAn6LGN4q4pJRmqStKKDRWUMS52M3fZtZnifbBZ68yXGuw3dRMTE4wg7bDN2h5tPwGDYgprRug",
+    "block_time": 1797706275,
+    "utc": "2026-12-19T18:51:15Z",
+    "slot": 483508220,
+    "status": "SUCCESS",
+    "creator_sol_delta": "26.40203428",
+    "sol_usd": "59.63",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "4Ufb9MqwTPu18LzcuEtySDiQW16we7an7Z2eXsu1gkxJVj8ji7XgoMmZSDjRzKTq6oLfJrsDcvovn3uWW9bYymG9",
+    "block_time": 1797706275,
+    "utc": "2026-12-19T18:51:15Z",
+    "slot": 483508223,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-26.053848725",
+    "sol_usd": "59.63",
+    "programs": [
+      "11111111111111111111111111111111",
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    ],
+    "instructions": [
+      "CreateV2",
+      "InitializeMint2",
+      "GetAccountDataSize",
+      "InitializeImmutableOwner",
+      "InitializeAccount3",
+      "Initialize",
+      "UpdateAuthority",
+      "MintTo"
+    ],
+    "other_mints": [
+      "rSwgruRPa7T5G2CmUNS5ndgEraCKiDWfWxrXoaKpump"
+    ]
+  },
+  {
+    "signature": "4GWdr7uCWYapA2a7WndXP2gzcs7RXKEyrHhzL8Y9HiTMy6obRoB4wReUvc8hKeuvEX8bGqCm5PVT48HsnVRS5tKR",
+    "block_time": 1797706295,
+    "utc": "2026-12-19T18:51:35Z",
+    "slot": 483508316,
+    "status": "SUCCESS",
+    "creator_sol_delta": "27.582508562",
+    "sol_usd": "59.63",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked",
+      "CloseAccount"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "4QmdycSeWUcdLcVVDqCb6gQx8gWAHcTvZwyiUYvsH3w6X5KeAzpDzMrVMYbxtne8tfxVnNQdwo59xmjTVT4EmBCR",
+    "block_time": 1797706316,
+    "utc": "2026-12-19T18:51:56Z",
+    "slot": 483508414,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.63",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "2k488pgpTP64yKAfBRSbmukjGWLg6a1BZ9Lj1dm2dq9piSYvQ9yTiCyyrt8BhCKhYumTHXiFu7favMc36YJ7HyVA",
+    "block_time": 1797706316,
+    "utc": "2026-12-19T18:51:56Z",
+    "slot": 483508416,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.00001",
+    "sol_usd": "59.63",
+    "programs": [
+      "11111111111111111111111111111111",
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "CollectCreatorFee",
+      "CollectCoinCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "fs2XAJQ7t5jwPqh4DgKdDcWYdMBcg2wmnsVQNLXaFiRT7ws9Y1Nq8SWifngKHVs7M8zuKEdbDS6wvqbSDpeG4Tk",
+    "block_time": 1797706330,
+    "utc": "2026-12-19T18:52:10Z",
+    "slot": 483508479,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-26.053848725",
+    "sol_usd": "59.65",
+    "programs": [
+      "11111111111111111111111111111111",
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    ],
+    "instructions": [
+      "CreateV2",
+      "InitializeMint2",
+      "GetAccountDataSize",
+      "InitializeImmutableOwner",
+      "InitializeAccount3",
+      "Initialize",
+      "UpdateAuthority",
+      "MintTo"
+    ],
+    "other_mints": [
+      "4e5VLcdKJtSNLzdBHhYyNUowMwzkQEknXMcJieqcpump"
+    ]
+  },
+  {
+    "signature": "5YtA8qKQ4zUnZCbne1qEshV67C2ifsVtZynDR2NoAeqt6GFCEwxch85HCTfB4NBZWitiedRfid6rPLGN8iSWG7WS",
+    "block_time": 1797706352,
+    "utc": "2026-12-19T18:52:32Z",
+    "slot": 483508583,
+    "status": "SUCCESS",
+    "creator_sol_delta": "2.875084943",
+    "sol_usd": "59.65",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "3cpTQq5CLfrZcWwHCUvyju1wcq3JwztrGABz7JV1tvUdCZhGRbEY3y5gyweGhSTKP6hWYdPBsNjGTekXTCVmYPEh",
+    "block_time": 1797706354,
+    "utc": "2026-12-19T18:52:34Z",
+    "slot": 483508588,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-4.751940335",
+    "sol_usd": "59.65",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "5E4fe3xrrWiJ1dkzLUb73dFCDwa6esGQ1LZF54hdQKpzp8mppXeqLHCZ2kVwLEnupBKeVu7NoXAhHDMDwTUCtLUx",
+    "block_time": 1797706356,
+    "utc": "2026-12-19T18:52:36Z",
+    "slot": 483508600,
+    "status": "SUCCESS",
+    "creator_sol_delta": "2.845243818",
+    "sol_usd": "59.65",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "49yPjxH1WacVVjmCGwakWBXtjp2yHfTvxco1SCiLiJiSkBJazeUH7DHsaj7rCa7oeDuDJDMdtRPbTzujPV1nayF1",
+    "block_time": 1797706357,
+    "utc": "2026-12-19T18:52:37Z",
+    "slot": 483508605,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-2.845243818",
+    "sol_usd": "59.65",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3P9V9uAZPATVhbW8Qd17iaAPwDqsb4apQSVnSEkd6taBFQ2YrHv4y1EVvBc5AwD9BjonjtAyvR1VVv3vJJwzfk5Q",
+    "block_time": 1797706368,
+    "utc": "2026-12-19T18:52:48Z",
+    "slot": 483508659,
+    "status": "SUCCESS",
+    "creator_sol_delta": "2.845737963",
+    "sol_usd": "59.65",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "2Nf8bp8P8tszDMYDEpa3xGUWHrp6KcFKrD3ZY5xhE6JXyCT1UYkjvaC7Fezoag7QWipmaDUENVhocLGfPKGi3Xqv",
+    "block_time": 1797706369,
+    "utc": "2026-12-19T18:52:49Z",
+    "slot": 483508663,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-2.845737963",
+    "sol_usd": "59.65",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3CpF5YJC8zbHgjHryj2A9QUfBYpgwtSVWwzufDN7ifi5utXyyk79eXHE2LoHhrMhcKufbhyMZxWgPjvqXhgsSXVC",
+    "block_time": 1797706393,
+    "utc": "2026-12-19T18:53:13Z",
+    "slot": 483508775,
+    "status": "SUCCESS",
+    "creator_sol_delta": "2.904580752",
+    "sol_usd": "59.65",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "4CJFDgPLcWaoAZnD597NaAGVAR2WqGRGiMghhZbzicydbFVsKuaJLGWqK4T8V1zCxibeKW28AoSWY6wjVwkPwS6m",
+    "block_time": 1797706395,
+    "utc": "2026-12-19T18:53:15Z",
+    "slot": 483508781,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-2.904580752",
+    "sol_usd": "59.65",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "4k3wcWYUk8zNDmLkkmCfPoNnES7X92pG2xopVEjR4nfDeCXmXngwApqyroakeQH6z4kzsHmzLkF2drkqJMideJ7f",
+    "block_time": 1797706395,
+    "utc": "2026-12-19T18:53:15Z",
+    "slot": 483508785,
+    "status": "SUCCESS",
+    "creator_sol_delta": "2.789344556",
+    "sol_usd": "59.65",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "54BJU8VgQohMj2goEuyEgp5fbqRmxfQwywMTZYyCBoZWW3nbjXEegHvJ1LRdsaHxSVpMCvgAiWEdboEQxTiWmw1a",
+    "block_time": 1797706396,
+    "utc": "2026-12-19T18:53:16Z",
+    "slot": 483508789,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-2.789344556",
+    "sol_usd": "59.65",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "21DCAot8sZ3EyE3MMrR1wLAqyTEwkqY3pjotNfsyTyCBE9HJj9cHhPaUbANfGcGWnWMEbpkn6gwiU3WHQEMCkRmG",
+    "block_time": 1797706398,
+    "utc": "2026-12-19T18:53:18Z",
+    "slot": 483508796,
+    "status": "SUCCESS",
+    "creator_sol_delta": "18.905901964",
+    "sol_usd": "59.65",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked",
+      "CloseAccount"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "67pZ5pt5go3UHNs7HNrzo2gNcXECtYgzyj3odkgZt2qSM6hiNLRDJX78brWEEYbKm59iVvPC6v3sPYGDqSBSEHS4",
+    "block_time": 1797706398,
+    "utc": "2026-12-19T18:53:18Z",
+    "slot": 483508799,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-18.915901964",
+    "sol_usd": "59.65",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "pcwhksq4zmNyAZGeWChCtJFg6mH7SxGeQYpuKbUUrF5KxDNGTcEvnBJLsBBxaDgZDxLHqE1TxPqL8HLy1r34oQe",
+    "block_time": 1797706412,
+    "utc": "2026-12-19T18:53:32Z",
+    "slot": 483508863,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.01",
+    "sol_usd": "59.65",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "5DWcbcX97Y1sYk6MsRGHSv1yYqHcErvMgZDWi3nquP7oHWwfqEkzkvALgM9W5yLbkkv3DNQS6akn697F6PobTzgx",
+    "block_time": 1797706413,
+    "utc": "2026-12-19T18:53:33Z",
+    "slot": 483508866,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "2KfVK8B3ZLrDMwSvk9A9B4SEXSVUC9GiRWs8948sV2MqEg6qQVTtR8CpKt9pMrSutLQCoZxecEbHLPWtB6auBajx",
+    "block_time": 1797706415,
+    "utc": "2026-12-19T18:53:35Z",
+    "slot": 483508879,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.65",
+    "programs": [
+      "11111111111111111111111111111111",
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "CollectCreatorFee",
+      "CollectCoinCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "5MQ4T36mByyEpFN8fyRAP4zUg52jipooySrzm4mtaeoqP7YUq6ZoQNa5WKEhpy9j46pHKEX6v9RubLBRpC2m2c6k",
+    "block_time": 1797706425,
+    "utc": "2026-12-19T18:53:45Z",
+    "slot": 483508925,
+    "status": "SUCCESS",
+    "creator_sol_delta": "26.40204928",
+    "sol_usd": "59.65",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3DzPEMDht6bHtBsj6PGCQ9sGkhK6HjSWxVo9FzpuzArmCJcjNUaKQzvqyFFb25YtCQ2sS6sFt5U5178pdYrLiv8D",
+    "block_time": 1797706427,
+    "utc": "2026-12-19T18:53:47Z",
+    "slot": 483508932,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-26.053848725",
+    "sol_usd": "59.65",
+    "programs": [
+      "11111111111111111111111111111111",
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    ],
+    "instructions": [
+      "CreateV2",
+      "InitializeMint2",
+      "GetAccountDataSize",
+      "InitializeImmutableOwner",
+      "InitializeAccount3",
+      "Initialize",
+      "UpdateAuthority",
+      "MintTo"
+    ],
+    "other_mints": [
+      "68AgGMBupDMdd6tY2UJ2rCxvuRyNjoqAfzanhVfKpump"
+    ]
+  },
+  {
+    "signature": "3HxVc5DYktyrmj9fvjfsdFEe8WrBtU46a4JgA12s21gyGW94xX3XkCuzsnMZ8ubmJqHohGwTR1gWQpJcrSfmdDsa",
+    "block_time": 1797706441,
+    "utc": "2026-12-19T18:54:01Z",
+    "slot": 483508998,
+    "status": "SUCCESS",
+    "creator_sol_delta": "2.709162295",
+    "sol_usd": "59.63",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "4SD5Tj3djfuyxGEQzJ6FCmWWxk1EHuBZRkkjQBTX3tasBywX4FUH7SfuAqEay18skX1244p7794R6j59V87mKbo",
+    "block_time": 1797706442,
+    "utc": "2026-12-19T18:54:02Z",
+    "slot": 483509002,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-3.05735285",
+    "sol_usd": "59.63",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "4pxwbNzWdcthEp5YnrBRFZf9PhckxmPgdpv81XzVvMEhTQk4YsXwZCK84eSxZD13BjR9sKiKa791cJMCFG4rCibc",
+    "block_time": 1797706454,
+    "utc": "2026-12-19T18:54:14Z",
+    "slot": 483509059,
+    "status": "SUCCESS",
+    "creator_sol_delta": "2.702993237",
+    "sol_usd": "59.63",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "46hBEJ6HrgkuvPNH51yd2QE4L4xqj3Bnp9hYozhKq2yUNkLpxL5sWt6S1MtbbV3HvxPGvDkT7tHcKD9HWTSj8QLj",
+    "block_time": 1797706455,
+    "utc": "2026-12-19T18:54:15Z",
+    "slot": 483509064,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-2.702993237",
+    "sol_usd": "59.63",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "5tiQJPiWr48kur4Mouz9hTT3S1qU9vsXKYEgjc3zjVpfxzL3unSbSwP6s9AN24UgPSruWDHRWxuArazpGyosDFyT",
+    "block_time": 1797706458,
+    "utc": "2026-12-19T18:54:18Z",
+    "slot": 483509075,
+    "status": "SUCCESS",
+    "creator_sol_delta": "2.779500038",
+    "sol_usd": "59.63",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "SmH3RFyxo6c1xmPXiBdL66rhPfcYztiPpbdsSPk87zYVuEF8SunfxE6GhgWVPPcNDnK5iW2GTwbBQE3VEKh25nd",
+    "block_time": 1797706459,
+    "utc": "2026-12-19T18:54:19Z",
+    "slot": 483509079,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-2.779500038",
+    "sol_usd": "59.63",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "NTbNpu5JZE9MTGaKVYRi1BNkmcRwjrxEw7GX1bZ64689U2dybKz52UEybBLhfvDHheNGW3XZAvVhDHE2LQmmQec",
+    "block_time": 1797706460,
+    "utc": "2026-12-19T18:54:20Z",
+    "slot": 483509085,
+    "status": "SUCCESS",
+    "creator_sol_delta": "21.884069951",
+    "sol_usd": "59.63",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked",
+      "CloseAccount"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "4WZH6Yzat31Uai9isWgvaNUDmwv86d773K3z8aWmBnrNLVLZq3rrhA8AKSQNVcVtj8bJmhouY5CxjS1ZM9YPsYme",
+    "block_time": 1797706474,
+    "utc": "2026-12-19T18:54:34Z",
+    "slot": 483509153,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.63",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "2qHayyBpcLawqgEgd9obRpsU5TAeVXr3YNRMvYZbk5LGg5WxyP92qg6TuBBCMurgbAQdfpUPiGRyfrUY5mY6NLG3",
+    "block_time": 1797706475,
+    "utc": "2026-12-19T18:54:35Z",
+    "slot": 483509156,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.00001",
+    "sol_usd": "59.63",
+    "programs": [
+      "11111111111111111111111111111111",
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "CollectCreatorFee",
+      "CollectCoinCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "4zbLRwKNje6iHBQYGByiqrCujrPKqwow51mQLKgfd4MyqfPAB3givRME6KAcs1ay8GFwcNrQzUMVAFUee9zngNmD",
+    "block_time": 1797706496,
+    "utc": "2026-12-19T18:54:56Z",
+    "slot": 483509255,
+    "status": "SUCCESS",
+    "creator_sol_delta": "4.517964329",
+    "sol_usd": "59.63",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "21NErcDKRk3mh8p7SYYYSzAUUwX5RZ8iJvuALes6TWfacD3fRa4ziagsLCFuS4urhyviVZNbdvALhYhiuA2Wt1BR",
+    "block_time": 1797706496,
+    "utc": "2026-12-19T18:54:56Z",
+    "slot": 483509258,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-26.053848725",
+    "sol_usd": "59.63",
+    "programs": [
+      "11111111111111111111111111111111",
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    ],
+    "instructions": [
+      "CreateV2",
+      "InitializeMint2",
+      "GetAccountDataSize",
+      "InitializeImmutableOwner",
+      "InitializeAccount3",
+      "Initialize",
+      "UpdateAuthority",
+      "MintTo"
+    ],
+    "other_mints": [
+      "9gc59odBuTSxBC14cdCavQFg3KUbidvBLZfApmjpump"
+    ]
+  },
+  {
+    "signature": "5KhPWPbk4XeuzatgSrFmUAY8JcfbNzgQkXad6WFGEAw8HTt7gUVsAQ71JAMsKBQKtWV5h34bUeEQzdwuc92dKmCr",
+    "block_time": 1797706514,
+    "utc": "2026-12-19T18:55:14Z",
+    "slot": 483509340,
+    "status": "SUCCESS",
+    "creator_sol_delta": "2.781953017",
+    "sol_usd": "59.62",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "5pz3RHwn27sDiHrqfrj2y8xn3THFhGzb2wXg8qNnWenjswEYqF6evTHQnvxyuywQqQJy8MYphe7TLe1MNxCVUcEM",
+    "block_time": 1797706516,
+    "utc": "2026-12-19T18:55:16Z",
+    "slot": 483509345,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-3.130143572",
+    "sol_usd": "59.62",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3eQFJi1zycubYd8QzEmUTnC1LyFjNoCMWNWDaMFMGmNpayacaZ6J82H6j5r4G8qkrgCbrFZQaVMo8Rxu65w4pvyY",
+    "block_time": 1797706523,
+    "utc": "2026-12-19T18:55:23Z",
+    "slot": 483509378,
+    "status": "SUCCESS",
+    "creator_sol_delta": "2.813358542",
+    "sol_usd": "59.62",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "5uP1rhPWT7fDAr1HKLF8uRnN5TDwq6vxQEnCHN9U5id4yHHqQJ4gkTSnVgiwgHs2B7kSWjM2EvfbDJ7Nb8rBSsTn",
+    "block_time": 1797706524,
+    "utc": "2026-12-19T18:55:24Z",
+    "slot": 483509382,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-2.813358542",
+    "sol_usd": "59.62",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "5T5s8NTU7y9t2to3YTeuKfn8WaFUZThRDtPua5sm4nJTWqr7QjKnX8URy6CFL3oZSNjTW2jCNWSYXQa4zRudUs7q",
+    "block_time": 1797706550,
+    "utc": "2026-12-19T18:55:50Z",
+    "slot": 483509504,
+    "status": "SUCCESS",
+    "creator_sol_delta": "2.762669064",
+    "sol_usd": "59.62",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "5XJf37MsMQuTC8EnTk1ZQYwKEqtVuM7JHZBbt7aDp4KS5MtvPCqjizvYrLC3k1oTSWL9HHhEdqrCcBm3tvh4s2AM",
+    "block_time": 1797706551,
+    "utc": "2026-12-19T18:55:51Z",
+    "slot": 483509509,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-2.762669064",
+    "sol_usd": "59.62",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "4zbqXSGQF6G3wKoH6iX4T3omXFzgEdn2KkvKV99prDkBqfdeFhZjAtXxnq6J1X5TutMRr9PobNLt4UMN7CKNzNg1",
+    "block_time": 1797706559,
+    "utc": "2026-12-19T18:55:59Z",
+    "slot": 483509543,
+    "status": "SUCCESS",
+    "creator_sol_delta": "2.879429519",
+    "sol_usd": "59.62",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "Dj4dFar6oFFKA4Cjifmn7dyFuBtQsGGKpwkqC37EEhQt3G2cL5JQj8J1vABtxDa2sUx9cLwsLHTs381aNXtR5A5",
+    "block_time": 1797706560,
+    "utc": "2026-12-19T18:56:00Z",
+    "slot": 483509548,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-2.879429519",
+    "sol_usd": "59.67",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "4LrPC1a2tcpPuGfX5ENorxgZVXdRUfNitE1wCcnPYx69x7dwDKUFv6F6Lpb5c8GrTa8dYonbygxHQgk5NxT4d2W2",
+    "block_time": 1797706569,
+    "utc": "2026-12-19T18:56:09Z",
+    "slot": 483509591,
+    "status": "SUCCESS",
+    "creator_sol_delta": "2.856315256",
+    "sol_usd": "59.67",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "2kYvGo7Zogaz7Cnju4QEu1rR9sdeXLoti1eGjeP31yZYk2dviSKjLp1Z3a7fHTjbQuCw4EzMaQg8UyRka2YCWniP",
+    "block_time": 1797706570,
+    "utc": "2026-12-19T18:56:10Z",
+    "slot": 483509596,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-2.856315256",
+    "sol_usd": "59.67",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "sCEpCAegbfVdKrDEdSeqJZ8KyNT73hvvzwTp4BKCoQ6NmQf9KqXrPpSaCagYyVsLvTVGBrUBQSGB8vHpBd8nWm9",
+    "block_time": 1797706574,
+    "utc": "2026-12-19T18:56:14Z",
+    "slot": 483509614,
+    "status": "SUCCESS",
+    "creator_sol_delta": "2.89067192",
+    "sol_usd": "59.67",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "5L1JtxH9gBjZLkBnfai2wZE7c5wqrWcp6UV9U2WNyDQpzCLWP6bkYiHdsgvhxnpawupqH83KfmmcPKKoyZyyHBf5",
+    "block_time": 1797706575,
+    "utc": "2026-12-19T18:56:15Z",
+    "slot": 483509620,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-2.89067192",
+    "sol_usd": "59.67",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "4NsuDb4p1GKDfUV9LQsErsXJqFoywhGSZdX6qXoqJgC7bkaBSxERPHSEwhmh2Y6oQag65iQvDbVqPaHGYxviLwGY",
+    "block_time": 1797706612,
+    "utc": "2026-12-19T18:56:52Z",
+    "slot": 483509793,
+    "status": "SUCCESS",
+    "creator_sol_delta": "2.75111914",
+    "sol_usd": "59.67",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "3SMkcftKa52usRuH7HgvDSWgp9Z1yHUwygTPG1zLRtmrD4YDQ84bXu9ntEPNJfDkK2gCHBTrZUkaAuzd3mxsceg6",
+    "block_time": 1797706613,
+    "utc": "2026-12-19T18:56:53Z",
+    "slot": 483509799,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-2.75111914",
+    "sol_usd": "59.67",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "5QPRNXQQFcjCBLd6Qe7RNjnvVVLVVieUXz17VPqYLdwnMUtyqxFSw8yne67Aym43sAgFLQaWkcRMTC2knGPBQyTC",
+    "block_time": 1797706631,
+    "utc": "2026-12-19T18:57:11Z",
+    "slot": 483509884,
+    "status": "SUCCESS",
+    "creator_sol_delta": "17.09054502",
+    "sol_usd": "59.7",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked",
+      "CloseAccount"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "33TsTPwnqqcBLDsAVksNda3M5mfFdJExCNzPWiaioRqkCCMiWeU7nENuj8R5u5MBVpR2G3mB3r5BPxFGTiS5L576",
+    "block_time": 1797706643,
+    "utc": "2026-12-19T18:57:23Z",
+    "slot": 483509938,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.7",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "5cLK7j1q5544dBu6k83iYAKKbNmMjziavF97bZ1L3DnJSpAQAnTdue1KD8khRUQjxoGYj94fgzZfKSpAWaj2xN7F",
+    "block_time": 1797706643,
+    "utc": "2026-12-19T18:57:23Z",
+    "slot": 483509941,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.000224552",
+    "sol_usd": "59.7",
+    "programs": [
+      "11111111111111111111111111111111",
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "CollectCreatorFee",
+      "CollectCoinCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "5Pfwr8h2Wz4knGVbcUrRXaAFyDoUxynkncxmzgaszy9t7HTavNjhA7aXsq1kbrMi5YyCnEyZQDKLZt91i5XWtcTj",
+    "block_time": 1797706656,
+    "utc": "2026-12-19T18:57:36Z",
+    "slot": 483509998,
+    "status": "SUCCESS",
+    "creator_sol_delta": "13.351274708",
+    "sol_usd": "59.7",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "X9FMnvdgBYeoKTYjBDvkiHZWPnWjhR4ZWXwZkvSCUM84sphxywQajny89nYoEgeCiDA1242hZ2jQkTNSf3JrK3T",
+    "block_time": 1797706656,
+    "utc": "2026-12-19T18:57:36Z",
+    "slot": 483510001,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-30.053848724",
+    "sol_usd": "59.7",
+    "programs": [
+      "11111111111111111111111111111111",
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    ],
+    "instructions": [
+      "CreateV2",
+      "InitializeMint2",
+      "GetAccountDataSize",
+      "InitializeImmutableOwner",
+      "InitializeAccount3",
+      "Initialize",
+      "UpdateAuthority",
+      "MintTo"
+    ],
+    "other_mints": [
+      "EesCrrDAN3tC8r6z8eMWa6mjaUbtePDEzMeqhfZUpump"
+    ]
+  },
+  {
+    "signature": "5ncc6nf65hknZ33d8EfGs8WstzuQg738Umzju6uZwJ3UxaFvEwXsqRLqwnXPUaEnV2hhucshPF7dV1j8dG7Fgaz2",
+    "block_time": 1797706694,
+    "utc": "2026-12-19T18:58:14Z",
+    "slot": 483510178,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.994801605",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "29uTqLDAvU4bXMpPbnnup6Gfpfs1J2o2aY7VisSvFQJoeog5rWxwW3oCXfrU3eqrH1T629UiaQKJi1TQ86PLZRNo",
+    "block_time": 1797706695,
+    "utc": "2026-12-19T18:58:15Z",
+    "slot": 483510183,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.382992161",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "249pT5By8Cnuo3oTWBD5EGGHMEm8YcB3WVPtPoNnRT82nYAh3MGTy6nBT7pr4TQPEB22kXzLvMproFN9zhmtAucy",
+    "block_time": 1797706697,
+    "utc": "2026-12-19T18:58:17Z",
+    "slot": 483510193,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.908243136",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "5APKBuKzrbKAiPbj2er9xHq7yuEYRCox4E8MkPArNfEWLu4TSV1Sw1GVxEfe8WhQiwDXgramCDhEJ3o3Bgct54Yh",
+    "block_time": 1797706699,
+    "utc": "2026-12-19T18:58:19Z",
+    "slot": 483510199,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.908243136",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "4te2JN1BoNbQHefWwqm1Y2nK6bkUsqk9PkzJhnogxNTMhFsDKo2eKaoFhnpXLgCGE2piLjoWzLEtEiTEK2x5fg47",
+    "block_time": 1797706701,
+    "utc": "2026-12-19T18:58:21Z",
+    "slot": 483510208,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.987865841",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "5E7w14u8cczJ8BNjnKHkreGEmW2SPyGqGhQp3mstdyxviw25abcZqKEqCRdaaRA8Wq1N3iFe3fXfQH7T1w128JqN",
+    "block_time": 1797706702,
+    "utc": "2026-12-19T18:58:22Z",
+    "slot": 483510213,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.987865841",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "2Uiua86SQ6ZZoYxzKmVuSs3k7AMGzKWQpRk5idCe8PDV1B6UVoBhk4z9PC9rcDwUxc7ofsEGgTPexdtgXVpugxxQ",
+    "block_time": 1797706704,
+    "utc": "2026-12-19T18:58:24Z",
+    "slot": 483510225,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.91833054",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "2ZF29CKdugfjZBUxpR3AvzCoQRD74W9QrAQsuxBvsR24hDgiq6HeR1MizBBECceVGLmgdQ84VmJCMRYpyyaPr2FL",
+    "block_time": 1797706705,
+    "utc": "2026-12-19T18:58:25Z",
+    "slot": 483510230,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.91833054",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "4AgFZrmDAjsMQavDfWzyuKc1ohHeFJabcrPhZYGw9RLk1KuGCWgUbhYVt2Z2MVx9Co3KQttwEBmEsrcmgbJ4fLCY",
+    "block_time": 1797706717,
+    "utc": "2026-12-19T18:58:37Z",
+    "slot": 483510282,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.987239953",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "3NYYJRxj4kWj5DdTFUWbFtJZ2kqeLPN3GFw2sbr5XtUNqPPfqJgRxZdPERPVxWVpw5hv7TQqR2hwa6PMhhsQmvmE",
+    "block_time": 1797706718,
+    "utc": "2026-12-19T18:58:38Z",
+    "slot": 483510286,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.987239953",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "4nVmhVtemXQu9Z7rPE3duR8v2fE7Sta5Vk4gUodF2GQpzWXBobnDRqjpJquccYzjaVpkyMzfXX66AJuqEa6xaDbp",
+    "block_time": 1797706718,
+    "utc": "2026-12-19T18:58:38Z",
+    "slot": 483510289,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.939843999",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "5LoGWVgGMLS6Ae2QwofX5YXmBj8me8joAJmK32LQXkj96ncSyZ9eytDpYzrQEy8w9w2Vn6ZiQPF4tqahVcx2hseu",
+    "block_time": 1797706720,
+    "utc": "2026-12-19T18:58:40Z",
+    "slot": 483510294,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.939843999",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "2DM7byA1cR1hqZGNxowuMmoKy3SDZckssFRVvzR2ThR8FUKgvReTesdZdvaaeeFzQJNCyU27tgGPzUb2ERd1Nrbd",
+    "block_time": 1797706725,
+    "utc": "2026-12-19T18:58:45Z",
+    "slot": 483510317,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.908513359",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "2C8j8FUfw6zEWUXbyPnenJHTJKU3CLc67krdMPzVpfqJRJiJ1P8mtLHG9jQBeFT4zxq1wu2Jmbuogwo9aFwhgXd",
+    "block_time": 1797706726,
+    "utc": "2026-12-19T18:58:46Z",
+    "slot": 483510322,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.908513359",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "5Z5jsBgs7FDAg6bpYu9EJ7XDDCtrj2KjifZzKDCCBo8RphhNLuAj4N989huvSdtm6A1HbQmECZKeihPkep8LrHQY",
+    "block_time": 1797706726,
+    "utc": "2026-12-19T18:58:46Z",
+    "slot": 483510324,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.914296546",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "5ZoQy8VdCr2UXfcD5uyKs3ziicf4SwnW2oUz4MKgge2DXDyUYWqRbSXRo43LVGV6P4Ff7hXF2oXuhUVX7dRnWKAY",
+    "block_time": 1797706727,
+    "utc": "2026-12-19T18:58:47Z",
+    "slot": 483510329,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.914296546",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "2ZFkx5KkBw74wxqv8AkdkW5FqFAxLQoGHYUYDpYq3muL5yz6Zwym3RNnHuqqt7HM5AHBRjVh1wWgbqASPhuQfdqz",
+    "block_time": 1797706728,
+    "utc": "2026-12-19T18:58:48Z",
+    "slot": 483510334,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.960018021",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "3bBK3oexu9CD62pwpgFR4LK2gG2kqkr1twLxn1Zd2cZyPkw5pqHeeCYdrk3eACdfQy2QBmM7bbAwffayi4ijXdyM",
+    "block_time": 1797706729,
+    "utc": "2026-12-19T18:58:49Z",
+    "slot": 483510338,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.960018021",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "2nMT89KCzZ7JeHznAfPswUCNhTAqi5DbUM159BxZ4Y65voMEWrKvy5ChqJTAmFwzLuWSZKEZu1iX858pgLD3dFxW",
+    "block_time": 1797706730,
+    "utc": "2026-12-19T18:58:50Z",
+    "slot": 483510343,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.914814925",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "4tS5Vvo9KcGxduxuZENFzEe9rBuycVfBB9c9bECbsyGS6tjDLHe13w8yogFFdSmBWyfu5YwVQ3xP6VMfRE8jxcUb",
+    "block_time": 1797706731,
+    "utc": "2026-12-19T18:58:51Z",
+    "slot": 483510347,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.914814925",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "2HB2V21uxc35zgY2pNtnncyqgDiZ4PB3ZuEMVwVywMrNVxsDohp7owrjsjMfqoqbR7XdxXrGASuqRgBZ1JTpeM13",
+    "block_time": 1797706732,
+    "utc": "2026-12-19T18:58:52Z",
+    "slot": 483510352,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.961411955",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "54GJNy1r4eXVad5LxUQEtcDa7SZhoo48pS2q4qW17srLa5ztCFxRK9wGbHXUGHrrUPaGkzxS6qZLRCXjyK3tuq6M",
+    "block_time": 1797706733,
+    "utc": "2026-12-19T18:58:53Z",
+    "slot": 483510356,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.961411955",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "2Ha9Sxzgbqouu1bXFoE5JcbCNSzKNZNwnVpvbpqPeHGfSravA86z7woggzeLmRq125rELv6J8Hb4SnAVHLG3R2gL",
+    "block_time": 1797706733,
+    "utc": "2026-12-19T18:58:53Z",
+    "slot": 483510357,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.906425099",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "29A2YeDi6JyXNFQXEPrrRCGZdJi7h2MUkRvZUT7LDBgy63xia7rFNiUs7LQCKxaRDjhNiDi7LaXSYKxCKfAifAEz",
+    "block_time": 1797706734,
+    "utc": "2026-12-19T18:58:54Z",
+    "slot": 483510360,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.906425099",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3fp9Ecg4NtP8bGVuU6ReMgvY6t72XVzrQ4LZhMmH48DesPDSJ7MsETvP8s3z38QFiFZsxqMm8422U3WhhVrQ5RE7",
+    "block_time": 1797706736,
+    "utc": "2026-12-19T18:58:56Z",
+    "slot": 483510367,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.930148084",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "5LgV44suQqnDiBxnGCMrfq6zbH1hHC16g59FseHsvgpMcfzYcT6jsGNBF8SW9u7WjXtFq66E6GBQeyLVYvXvYqoo",
+    "block_time": 1797706737,
+    "utc": "2026-12-19T18:58:57Z",
+    "slot": 483510372,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.930148084",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "5f58xrzEAqxxhigErr6oattZdB6ehi6f4kibrDfvUwgKhEBQg1fBigtBcXqUm8985yy5Pq5QyVjAb11eBKACAc9N",
+    "block_time": 1797706738,
+    "utc": "2026-12-19T18:58:58Z",
+    "slot": 483510377,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.895734077",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "5VdeExgLTDTdn3obt6HRVCnqYHC4fQMZfdQvXeoWpYjioVNxw1NqtJNG8yWFsKX8CC3RgAWt7qxkvSN9VXMGnpLm",
+    "block_time": 1797706739,
+    "utc": "2026-12-19T18:58:59Z",
+    "slot": 483510381,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.895734077",
+    "sol_usd": "59.68",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "zw7bvWqRdp72MUVYrQHBYAhaXGxox5Kaejc8rQVrcJcxTkH4GK65RCNj1ru19wBrY8DQQpsERdK8F9ww5DeuA4e",
+    "block_time": 1797706740,
+    "utc": "2026-12-19T18:59:00Z",
+    "slot": 483510386,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.959709065",
+    "sol_usd": "59.71",
+    "programs": [
+      "11111111111111111111111111111111",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "3MQ7B7ygcVXrAGB8NhQJXdJ1X4vkTacCPcZUfCi2KNUcbAQPRjg1C9JHD8Php5db7W4tjFC37V4Gtr6wi8ZxrZvm",
+    "block_time": 1797706741,
+    "utc": "2026-12-19T18:59:01Z",
+    "slot": 483510391,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.959709065",
+    "sol_usd": "59.71",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3m1S8LKBYD4KZVabmCqSWD5MZLgN95xXBBpRU4fsBKiW9mgAYqAygSxrqJ2vZCcVngSPcEdAJDCsSx6yWTPwPB5a",
+    "block_time": 1797706742,
+    "utc": "2026-12-19T18:59:02Z",
+    "slot": 483510395,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.928023704",
+    "sol_usd": "59.71",
+    "programs": [
+      "11111111111111111111111111111111",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "3QgTDYdUg9tmCZKwgAwxptezzv54tGDNQ1ZojxuhUYarG8MqrSdMt6nU95thpHRNmTqa3LxGgUuHA9BJDG1qJN41",
+    "block_time": 1797706743,
+    "utc": "2026-12-19T18:59:03Z",
+    "slot": 483510401,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.928023704",
+    "sol_usd": "59.71",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "5QqbADfGQ3RJGyWYSxjYSwjzJky7FMig7wvjkjv8SbtbZz67DqtuEjpgzYFzq2zePCJPu792EBfHKbqKZ1uREtfu",
+    "block_time": 1797706755,
+    "utc": "2026-12-19T18:59:15Z",
+    "slot": 483510452,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.927598111",
+    "sol_usd": "59.71",
+    "programs": [
+      "11111111111111111111111111111111",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "22X41EsSVZUNQnna2rfPHaN7eQL1uo4VZbR5QbGXQLzGkwhiKq7RQChYcmAuUR5ajurjp4gkUi7YBtf9rtVDE92k",
+    "block_time": 1797706755,
+    "utc": "2026-12-19T18:59:15Z",
+    "slot": 483510456,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.927598111",
+    "sol_usd": "59.71",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "216arAbx5gsEnNo5o8vNNd2KDJwBLbfRWZASMNc1dmcWi4Z8QcGuBCLs3SpxejWNrJq6LWcLYtjHg6FuhVaqETMw",
+    "block_time": 1797706763,
+    "utc": "2026-12-19T18:59:23Z",
+    "slot": 483510488,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.904457538",
+    "sol_usd": "59.71",
+    "programs": [
+      "11111111111111111111111111111111",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "4WJ17T7TveGi7fV7raknmBQZ95A8Ue5sEZv4KLRH4EgNhCZCQY5UL7Chs98Pct3ZgqJeaWMnTwHchda2qB349UmR",
+    "block_time": 1797706764,
+    "utc": "2026-12-19T18:59:24Z",
+    "slot": 483510493,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.904457538",
+    "sol_usd": "59.71",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "HqKPDy9ej6YkskC4LKTRrSQVGNNrQUsiNN2MnsRPhaba8XYA2tZuUdv7dx66yNaMeRVhFynq19kJs2k7rBw2NcV",
+    "block_time": 1797707040,
+    "utc": "2026-12-19T19:04:00Z",
+    "slot": 483511761,
+    "status": "SUCCESS",
+    "creator_sol_delta": "1.948681458",
+    "sol_usd": "59.85",
+    "programs": [
+      "11111111111111111111111111111111",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "5mqMNW8BoAj9KNUKMUP5wqEi2Aw7eSCF2dZLbHRgmB9d3ExwUgrBmfWLqvKE7AP9iAcGqH5Gkm3HBeiuzX7c82J9",
+    "block_time": 1797707042,
+    "utc": "2026-12-19T19:04:02Z",
+    "slot": 483511766,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.948681458",
+    "sol_usd": "59.85",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "4DiymwD34VSHAU25DuzSoU7VZF9wyp8aq7ncGiAhFmDkx1XsatcGBXu63nwy4RVsN77nEF4tVoYGTUX7soUw2dY6",
+    "block_time": 1797707044,
+    "utc": "2026-12-19T19:04:04Z",
+    "slot": 483511777,
+    "status": "SUCCESS",
+    "creator_sol_delta": "1.801564203",
+    "sol_usd": "59.85",
+    "programs": [
+      "11111111111111111111111111111111",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "49c4uuMrniPGv9iDnEGwR9EdXYN5omiPy2RMqsfbHLoeqKXPezqfRt7Yseesy6pE3R7L1QAzLvTzmF5Y9LcomsGu",
+    "block_time": 1797707045,
+    "utc": "2026-12-19T19:04:05Z",
+    "slot": 483511782,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.801564203",
+    "sol_usd": "59.85",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "2ZKL9MgVwh6hQ82h2TaxdJznZw4dnM72B3K96C8GgTod5hAfqPr3aGnKeTK8U7TByw75PHDhmxkvz1RVMkAeBPCx",
+    "block_time": 1797707239,
+    "utc": "2026-12-19T19:07:19Z",
+    "slot": 483512679,
+    "status": "SUCCESS",
+    "creator_sol_delta": "52.675541194",
+    "sol_usd": "59.8",
+    "programs": [
+      "11111111111111111111111111111111",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked",
+      "CloseAccount"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "AhL9Dn5N8WkoxEpBuhTdKaB2zNaQgT8CJ8eC5Wem1m7hkHai7gqCeA6rVrs3hyL4UzURojanRmovUYye2H6T3f2",
+    "block_time": 1797707239,
+    "utc": "2026-12-19T19:07:19Z",
+    "slot": 483512682,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-52.685541194",
+    "sol_usd": "59.8",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "4ymDZFwpUtzJKbjP1o9VawcK7ybKDFz6XeNvwETwgB5pqBrNJ7ZJvo3wE3oci5iMCRMWjkhdAcHGdigcWhKeZwdt",
+    "block_time": 1797707246,
+    "utc": "2026-12-19T19:07:26Z",
+    "slot": 483512710,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.01",
+    "sol_usd": "59.8",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "2BaPf4UB4pLonRTG8v1gEGb1HyPWo4ubrpbeu2FFnNvWbGERbd2giagU3gAxJbGVEqZH42k6euHufzXjwYJCNu73",
+    "block_time": 1797707246,
+    "utc": "2026-12-19T19:07:26Z",
+    "slot": 483512714,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.8",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "Ted8uZPzfSnysJq7kABzkcZ9igYkFme45b4WATLMKu7DyGJ97g32k8MFXyeSEvtfrNz4RzaRzzDpzU92pnfD26Z",
+    "block_time": 1797707247,
+    "utc": "2026-12-19T19:07:27Z",
+    "slot": 483512717,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.8",
+    "programs": [
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "4tCFjqjWiDzXAjzJxSsnAScouJiswzcRtVZnmmEHAjDZhmmEATpP3wkNNdawpw482b92UKUXvQ99vz6VvCfquA3k",
+    "block_time": 1797707248,
+    "utc": "2026-12-19T19:07:28Z",
+    "slot": 483512721,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.000062004",
+    "sol_usd": "59.8",
+    "programs": [
+      "11111111111111111111111111111111",
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "CollectCreatorFee",
+      "CollectCoinCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "uqnWkQZpyX7Lap6dZf3iQfbuonuMSfzTT7jWeGW1zjzsYyfko8kXYhhFZpXwgqUDVK5Z7paUfSFZmGWD3rKm5V7",
+    "block_time": 1797707265,
+    "utc": "2026-12-19T19:07:45Z",
+    "slot": 483512794,
+    "status": "SUCCESS",
+    "creator_sol_delta": "30.441987276",
+    "sol_usd": "59.8",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "2VB9KEfLUWQGVTe9vpEsCjWdLZ79Pjj6PeTjSqygWVJjrAh76HXhiGMHHT59D39ahZmSe4b4bzU9Hpg4mmhWZW69",
+    "block_time": 1797707279,
+    "utc": "2026-12-19T19:07:59Z",
+    "slot": 483512860,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-30.053848724",
+    "sol_usd": "59.8",
+    "programs": [
+      "11111111111111111111111111111111",
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    ],
+    "instructions": [
+      "CreateV2",
+      "InitializeMint2",
+      "GetAccountDataSize",
+      "InitializeImmutableOwner",
+      "InitializeAccount3",
+      "Initialize",
+      "UpdateAuthority",
+      "MintTo"
+    ],
+    "other_mints": [
+      "2wJGanNMdB42iXkaMRHabkjEJe64nwtQSDgxyGJepump"
+    ]
+  },
+  {
+    "signature": "4T96Ndb44ToM1qG7BKKznGoJoS3REBwyi89qiZ13B73ernffjkK6641X8Gp1M3WAuYbg8PDKEuhtQoN5FFaExhbm",
+    "block_time": 1797707288,
+    "utc": "2026-12-19T19:08:08Z",
+    "slot": 483512904,
+    "status": "SUCCESS",
+    "creator_sol_delta": "1.876149023",
+    "sol_usd": "59.77",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "3kRbCkno22mvSiSvVsaqaLvW3Z3CeNRGSh47c9oaVijo9a5xfbEeDxnnE687GHf5EBnD5dqJaQvW8FerUzmyE4fy",
+    "block_time": 1797707290,
+    "utc": "2026-12-19T19:08:10Z",
+    "slot": 483512909,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-2.264339579",
+    "sol_usd": "59.77",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "5cm8VFfQZxgfv3jERbX6qLsmdzhBH3rWhX2n6ioq8qK5DnVvmLTTktZPrMuzAwWfdNMMGhkrabQBQDoPsEYtP6YJ",
+    "block_time": 1797707344,
+    "utc": "2026-12-19T19:09:04Z",
+    "slot": 483513163,
+    "status": "SUCCESS",
+    "creator_sol_delta": "1.846136504",
+    "sol_usd": "59.76",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "ADUU29zUb26i4znstbVMRMTitCwYqCa3EuLy4FZ2tWYQfXLfShL8xSE7yRg6dGMi6MimJA4nex5QG1qYgkAuxoN",
+    "block_time": 1797707345,
+    "utc": "2026-12-19T19:09:05Z",
+    "slot": 483513169,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.846136504",
+    "sol_usd": "59.76",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "4pMt6PhMcTXSKpdknRdEwMiP4grKtNgwLG6x7iuHrAmumYaWcxXuBnajw3xtKymVuqcp6fxZfMrHBQfgfTcjWDpp",
+    "block_time": 1797707355,
+    "utc": "2026-12-19T19:09:15Z",
+    "slot": 483513213,
+    "status": "SUCCESS",
+    "creator_sol_delta": "1.779077841",
+    "sol_usd": "59.76",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "3RF3AaPRJk1nJSKxWXkzZVtDMs9Nzv2pyTqGFBMYgNdTQrkabXg9VydkEc9NNJBFTYckMwkn9vPRH4bw6M3yJcKU",
+    "block_time": 1797707356,
+    "utc": "2026-12-19T19:09:16Z",
+    "slot": 483513217,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.779077841",
+    "sol_usd": "59.76",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "4khbdHqjV4bCgFraifWvDvpi5BYGqqqkMMy5CWhb1mbKCY7aBtCT1jEW1ND15ikoV2S2HykpUqL7nCuJ2X9cLkXF",
+    "block_time": 1797707374,
+    "utc": "2026-12-19T19:09:34Z",
+    "slot": 483513299,
+    "status": "SUCCESS",
+    "creator_sol_delta": "24.555604737",
+    "sol_usd": "59.76",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked",
+      "CloseAccount"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "63ysQn583Fm64Wb9Z3KbVXCG9ht2SXroFGquZLQTYH8f329rMuTSj16NtwinBP945EfyDYr639YXeE57jCKaRrLB",
+    "block_time": 1797707375,
+    "utc": "2026-12-19T19:09:35Z",
+    "slot": 483513304,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-24.565604737",
+    "sol_usd": "59.76",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "a3McPkDDw96P1iUY9xFcSeysQxtz1MD4r1QE4pM7TFeSMzu8CnXHUnYwAXP2vFw7dJMAKzd55w4exz65TQQej1C",
+    "block_time": 1797707379,
+    "utc": "2026-12-19T19:09:39Z",
+    "slot": 483513326,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.01",
+    "sol_usd": "59.76",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "YUhrGNMKrd2MtC3KkSVYGGYFFcXiNNhEEj3GTsrTVEFJ7HJXeQGWj3svb6Lr5Q6MHuNSJvJy8rDK8Y68cpiu2W5",
+    "block_time": 1797707380,
+    "utc": "2026-12-19T19:09:40Z",
+    "slot": 483513328,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.76",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "4j3LJp8nKuSbJzNH8FsZbCToG1NsPPdzThvoerNMUcUMdX1emVH9dFUnQpGYqtoZPXztR59C8Tsnqk3FWZQDJWMg",
+    "block_time": 1797707385,
+    "utc": "2026-12-19T19:09:45Z",
+    "slot": 483513354,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.76",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
+    ],
+    "instructions": [
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "PdGVfPgQbNBSc5ZDs9cAXx6YomAfYGwGpTCcrjpiGqnKadNN4omttW9AxvPKgvjJzRMYxHRwyK3xn45h1R8mztk",
+    "block_time": 1797707386,
+    "utc": "2026-12-19T19:09:46Z",
+    "slot": 483513358,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.00001",
+    "sol_usd": "59.76",
+    "programs": [
+      "11111111111111111111111111111111",
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "CollectCreatorFee",
+      "CollectCoinCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "o24jJBH8sbJsoN4j8hqYqCvqQUhnd3rn629zkk97vrFnKeGALK1FdFBsdcmRkzCaBmKQLhWx7zzEBGYRXxcaNba",
+    "block_time": 1797707400,
+    "utc": "2026-12-19T19:10:00Z",
+    "slot": 483513420,
+    "status": "SUCCESS",
+    "creator_sol_delta": "30.44203928",
+    "sol_usd": "59.79",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3YMDkg73kS78ntkPLLTihPwtuiyjdqsZjmz8PheazpZrw2CvgztjTC6kMVv4uwRmDnAY8ftC8HfaixfjFcRgHWnC",
+    "block_time": 1797707419,
+    "utc": "2026-12-19T19:10:19Z",
+    "slot": 483513507,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-2.314436341",
+    "sol_usd": "59.79",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "dz7qw7WjeNBwmrhgVKJrbCmZQNeZwiXocFDZL1e5hdHcdiUnQEH8VxMVwd9xk3DfPgBYUiAnVPs214GeiTLY6nU",
+    "block_time": 1797707443,
+    "utc": "2026-12-19T19:10:43Z",
+    "slot": 483513618,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.905479751",
+    "sol_usd": "59.79",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3jSVpat3vGQDQ5wiPkpx8Kgejg1AapKQPf3p32B6z3CRLqTwRY8qU5VACSJapFp5eug4CBYXxW7NsSZWZNoZFoV4",
+    "block_time": 1797707566,
+    "utc": "2026-12-19T19:12:46Z",
+    "slot": 483514187,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.984086272",
+    "sol_usd": "59.78",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "wBrV6TuPNACxZZDG5Hoe1YX9AMNgTFGVHEHSDoziYxzjNgvnaHftuEx9J5c5PJ3UHN1UhEE3burmKRgf5iLcBnm",
+    "block_time": 1797707568,
+    "utc": "2026-12-19T19:12:48Z",
+    "slot": 483514196,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.914563786",
+    "sol_usd": "59.78",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3UnnwdcUeWhQ8tEzpgDwwi1SRuPRCWt6LihtCDYdgzWLsZmb4JDxsx2pwd59qj3JKP9PiqDXvZdd4rYSrMdckAkV",
+    "block_time": 1797707570,
+    "utc": "2026-12-19T19:12:50Z",
+    "slot": 483514206,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.921389158",
+    "sol_usd": "59.78",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "5gVCvKRKJrT1amgxkRsf3xdMkRPheUNJhRbWutVdVgkDNyxCEUQqqxo6VrbnMzNHoTbRpi8DzCobRyC84Pnd6hAp",
+    "block_time": 1797707574,
+    "utc": "2026-12-19T19:12:54Z",
+    "slot": 483514222,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.958200519",
+    "sol_usd": "59.78",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "2P1ZZn2vCJLt5NWdC2zgizkTcJ29TaM4LwAcnKZNXYMWgcsuE8pMVKj2h9VbrehWd23WVd3VxfLZ2W2yvWyEgpWx",
+    "block_time": 1797707586,
+    "utc": "2026-12-19T19:13:06Z",
+    "slot": 483514278,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.899783268",
+    "sol_usd": "59.77",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3JZSc5pmnTSgnC12hv8GEYKmYcjXsbCNV5QbsWbQHTQrjZpZyv8XEfkquJBCFho7eRdHedkN7uBL2m43a7hrppqh",
+    "block_time": 1797707592,
+    "utc": "2026-12-19T19:13:12Z",
+    "slot": 483514305,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.929310008",
+    "sol_usd": "59.77",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "HtcTxfjXv6KpsXhCh5YeKBoUjeJAvfbNZprxhkdJH3XvqXCpPq68W8Wrq1SSsV8ZEjmxSdi8bWHXNZpD4ystezG",
+    "block_time": 1797707596,
+    "utc": "2026-12-19T19:13:16Z",
+    "slot": 483514320,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.961900024",
+    "sol_usd": "59.77",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "5yTzGRAWSGkTBLoja29ttWqpPrPhcEFFLZNNBmSUia9GGHwJoS42AD4TAqyX6a9kyg6dQg16GgscUu7kDaifcGPt",
+    "block_time": 1797707600,
+    "utc": "2026-12-19T19:13:20Z",
+    "slot": 483514340,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.97249546",
+    "sol_usd": "59.77",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "BXzqZuujS2TFwZD1eq97FUiSSN3rWukk4ovnwjSpNHanTamXgsXFwGawUbsABhWeASyziaR8cPbJybspXLiC9k2",
+    "block_time": 1797707615,
+    "utc": "2026-12-19T19:13:35Z",
+    "slot": 483514412,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.973952012",
+    "sol_usd": "59.77",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "5i5zfswMz8ESPTYnpfuGEjg4aJVFhCZAwfxYuMMxanBMMFSZ4TTuriUV1ibdNarammFArZd7nxNzn8TkaZwggHm8",
+    "block_time": 1797707621,
+    "utc": "2026-12-19T19:13:41Z",
+    "slot": 483514437,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.976030879",
+    "sol_usd": "59.77",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "4jPEGY4dzTWQenqCRoeHPDTaHM8hTNKtBKcSSFz6SJPzQBhMwVjgPcpKNV7MbbaAQQuu5LwZn8Gujoscg5GhU3cv",
+    "block_time": 1797707942,
+    "utc": "2026-12-19T19:19:02Z",
+    "slot": 483515912,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.937689666",
+    "sol_usd": "59.85",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "t9hLtm8A3ZYgGdNWCG3ko7rDaxqdWbNUEXoVSwdQGakG2MANMi3eWbeNUnD7ThEyUMW1fq6ZbvidBthAfLGgyw6",
+    "block_time": 1797708010,
+    "utc": "2026-12-19T19:20:10Z",
+    "slot": 483516225,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.988565964",
+    "sol_usd": "59.92",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "2c3XZBRD2vgdG6io2pxfwVdSUQnGJHo7F7s3hd38Mn4JqRZWcyoPAY3PHqkgyK9aNUWozTTNEG1XSX9ayqkG2DFq",
+    "block_time": 1797708011,
+    "utc": "2026-12-19T19:20:11Z",
+    "slot": 483516231,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.961287777",
+    "sol_usd": "59.92",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3zMonVtBSKHEomjJv79QMcMzqjEB4x96tUH8toHgVeSE55sjPDm16UjcnSENTMF8KwYTQeEgwpQBw5nDPD1f3BJK",
+    "block_time": 1797708161,
+    "utc": "2026-12-19T19:22:41Z",
+    "slot": 483516925,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.898795377",
+    "sol_usd": "59.94",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3MBeacejw8GFGGTwX9f7jPSEnCFvqG7mgDB2iuu3aG5vXEnMkZKemzTXMAhTRjMYz9co9gmqBgVrNcc7Xgca79Z",
+    "block_time": 1797708164,
+    "utc": "2026-12-19T19:22:44Z",
+    "slot": 483516937,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.818333973",
+    "sol_usd": "59.94",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "27oXjfyHxbddYcNdEGLHQDx3u4JCpyivEwEHadVRvi9KXUQgZUNs1xj5qP5HjLUdFzCpHrvQViaeouuwd6DBPKjq",
+    "block_time": 1797708169,
+    "utc": "2026-12-19T19:22:49Z",
+    "slot": 483516962,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.986069413",
+    "sol_usd": "59.94",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "66S1jR7LSACSpgJAHoHRwZbeRNsctoAzbUWQBEtPZUehScMLkMe4EZnf3uKPQ8KVQ22jM2xaThjnA51DCgehBPa6",
+    "block_time": 1797708174,
+    "utc": "2026-12-19T19:22:54Z",
+    "slot": 483516986,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.894841275",
+    "sol_usd": "59.94",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "2xFypiYQwdCPyhDWGE5QKdMDkDKHAXhkSCtVPygdQQgb5e4tnnXXcEBJVgkwSS8Z93TmaWbzVzT1ep7332fcAKqC",
+    "block_time": 1797708175,
+    "utc": "2026-12-19T19:22:55Z",
+    "slot": 483516990,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.892728482",
+    "sol_usd": "59.94",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "5Mqc8o8QEX91kTKKQhySoa5fVr7ZxrgXp1dw1JRoS3CBcM7iA2ERiRcxPnqazau52Lq3rDfNjssBca7yMBGQ3Hcw",
+    "block_time": 1797708184,
+    "utc": "2026-12-19T19:23:04Z",
+    "slot": 483517029,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.92005965",
+    "sol_usd": "59.91",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "4qnqAecBv2drqppnVryDa2U46mwcLbjYAXveN7BFwBGGHKZYmYsB4qkpPWupD5XFV2bMd77kXfdjLbmCGgyfDene",
+    "block_time": 1797708191,
+    "utc": "2026-12-19T19:23:11Z",
+    "slot": 483517063,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.900181804",
+    "sol_usd": "59.91",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3i7NaXz8JPMMt3bqU56v4wTMfFveXgMEaUaP7Q3uazWkEoRS9eyH4LWdvzSXPjksquEHuSQtfTwFu5zY1ZrYnoE9",
+    "block_time": 1797708192,
+    "utc": "2026-12-19T19:23:12Z",
+    "slot": 483517068,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.94103906",
+    "sol_usd": "59.91",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "4LfijKpuRteuE33LQAqBmResCpyUwBsdhRkccQRELtiudGwXfQ88meG5JzQfa46xW75q1LqVKwdHqFEPuiF9Fy7R",
+    "block_time": 1797708196,
+    "utc": "2026-12-19T19:23:16Z",
+    "slot": 483517084,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.780553115",
+    "sol_usd": "59.91",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "4yxHQyQHakDRvnJpanxH1Wr1uyYv2u4rtXDwVMcrPT7VWitHZc9XpT3f6BPFP34uNG5qcParR5H58ErZm7Ff1KkT",
+    "block_time": 1797708197,
+    "utc": "2026-12-19T19:23:17Z",
+    "slot": 483517093,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.825737732",
+    "sol_usd": "59.91",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3UTrSmE24HEo4GQj8xRcGYmPsGg9v8HnYyxsSHPwxkCCAuVsQ26TnLPJgfZccfsreBvkUN6SK76VScmVza1cfLea",
+    "block_time": 1797708200,
+    "utc": "2026-12-19T19:23:20Z",
+    "slot": 483517106,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.777495142",
+    "sol_usd": "59.91",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3BbP2ADBXUQS3oXyKzByLq7MofZqfUeu8LKKkUXaMPe3UZ9BMMMnWwpYF5p7yhWpm5zGAKjHUscoph8knJTd6K7R",
+    "block_time": 1797708205,
+    "utc": "2026-12-19T19:23:25Z",
+    "slot": 483517129,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.954271584",
+    "sol_usd": "59.91",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "5Vh7DNALacEV2thwSVnfzGe58trPsRLS61e3Tpi6VzvQiAS3qzEfzNb2RsWpFHJCvnoFs5q5mETeCduQSTGKKNpS",
+    "block_time": 1797708207,
+    "utc": "2026-12-19T19:23:27Z",
+    "slot": 483517136,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.967211114",
+    "sol_usd": "59.91",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3ofsn9p3Mq61yvC3L8qcSfKpmzKxNgpFw2vhb7gJgSxfxzb3Jy9gv5ABx257nLTBeY3xuELQN65f3pyAuYDYTQ7t",
+    "block_time": 1797708212,
+    "utc": "2026-12-19T19:23:32Z",
+    "slot": 483517157,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.938224844",
+    "sol_usd": "59.91",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "2RJU17zcaueRf5M1cx39g6QjEiCuFXvoDcNWThg47EkFU1kzK9QGKVuabfFiHNrPN6Kpi8we7qZAjGsSrZzJZL65",
+    "block_time": 1797708213,
+    "utc": "2026-12-19T19:23:33Z",
+    "slot": 483517163,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.809697743",
+    "sol_usd": "59.91",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "S7cS5sSzybcTXbFwGvERzfgAnL1ytQkX2DBDuBbMzEX7dyjJK69PFJFKyzNpdJJgEBVsWAnUqjS9HaCRN9aGUt3",
+    "block_time": 1797708215,
+    "utc": "2026-12-19T19:23:35Z",
+    "slot": 483517172,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.855310901",
+    "sol_usd": "59.91",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3KzGMhrQaUeGJLkyccYGnRVnm8SS4iM5dwbytt1SiHVJ9arL8uqYUBtApZofAJU3srnL3R9hiqLLcQaNAK5hNEuW",
+    "block_time": 1797708224,
+    "utc": "2026-12-19T19:23:44Z",
+    "slot": 483517213,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.878256922",
+    "sol_usd": "59.91",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3a6zH3VjGWfwgZDoVJDVPJTLgP77FHvay2mHRZA6JPxZx9WLBHyy6jrdQmtp8NwzdhZPi3niK4yagaGdsKqTKKoV",
+    "block_time": 1797708225,
+    "utc": "2026-12-19T19:23:45Z",
+    "slot": 483517219,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.966644903",
+    "sol_usd": "59.91",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "5psoch5c1KegpnVNr8zPpqqTaKzonfnYN88HDWFTcBX7jnByXVFnmDNNyfYKx55tzrqDyPS2vTqSWCcVZYoKShJE",
+    "block_time": 1797708226,
+    "utc": "2026-12-19T19:23:46Z",
+    "slot": 483517224,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.913957061",
+    "sol_usd": "59.91",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3vukinfTTARWHB4pJjB4VbBXmvpvWBhJj4QvwMPrtuJ4P79y2Quk9LVA1nBoTE1cSZE8YgzSTtd5EnxdEYZoEQWH",
+    "block_time": 1797708228,
+    "utc": "2026-12-19T19:23:48Z",
+    "slot": 483517232,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.894586282",
+    "sol_usd": "59.91",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "yC9mq32fnHsZqqEhKEw8PNkQGpfV4qhdaaBy72gzNtADULjiZivbuDjhPRLXAZZnM4NBhesySJC3qM9Ji4g7mpk",
+    "block_time": 1797708229,
+    "utc": "2026-12-19T19:23:49Z",
+    "slot": 483517236,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.851875309",
+    "sol_usd": "59.91",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "2aPQCd4Ffjm4tG1yQKnffZRTnKNBknS1bCe6SQwUt92WtB9PdmG3DBD94z1ZehMEowUQdNNmBAb2LE6p69ymyymh",
+    "block_time": 1797708231,
+    "utc": "2026-12-19T19:23:51Z",
+    "slot": 483517247,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.855353545",
+    "sol_usd": "59.91",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3wkmUq7T1QcWA4F1YJdw5pTdqAuTEUgBQWVugdL4WGuj9dT1vnazfM8s1wFk9vMHSnkPUfkxSuw6opkS1HyNgxbj",
+    "block_time": 1797708233,
+    "utc": "2026-12-19T19:23:53Z",
+    "slot": 483517259,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.894775256",
+    "sol_usd": "59.91",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3fNTyRSBSgaEewTrve7wPEygtvsQxg3AMeE89Tq13eatX433CMH77Dv4myMyNyfXLMErUaf8VtGcVtUcLcijdKwe",
+    "block_time": 1797708236,
+    "utc": "2026-12-19T19:23:56Z",
+    "slot": 483517271,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.887781941",
+    "sol_usd": "59.91",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "28ehzqWvjdZryj6hSQw7FvRkcw7FuezeGTWXG3AQZPehUozxvo7EuKfGy65HcD4xMQRAnpV9pxH5GzMF43GhPamb",
+    "block_time": 1797708238,
+    "utc": "2026-12-19T19:23:58Z",
+    "slot": 483517280,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.860654363",
+    "sol_usd": "59.91",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3nKUPzSuP3epPMsrmUjXcx9uVz8fpj3BkUr2QsJkdkefBj1brMbk5oF3gYAdUNCNaTsYGBgR4zW9c5CUDW31U4Dg",
+    "block_time": 1797708240,
+    "utc": "2026-12-19T19:24:00Z",
+    "slot": 483517288,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.779387181",
+    "sol_usd": "59.88",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3s22dzjVt84NbkYqnQv3m4j9soyT445wPqSsWPbUSHjzGKyg6EkmG63Zmz4E6D3tta4F1pu5eSC4chAmKKWjfrzH",
+    "block_time": 1797708241,
+    "utc": "2026-12-19T19:24:01Z",
+    "slot": 483517293,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.808238848",
+    "sol_usd": "59.88",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "2zSdQFpdruajWvbcyWc21ob3mvhgCyM4z5uCuHBkDd8KgS6H25zXWsDChmNnUFqaVCRx1jiBYWCKUmbVDypwKTXA",
+    "block_time": 1797708243,
+    "utc": "2026-12-19T19:24:03Z",
+    "slot": 483517301,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.945100719",
+    "sol_usd": "59.88",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "5bYHaZmPNKupTzuVHUbxifEDJUngYEg1W2BZiQrm3ScLbj4BNnByHy9bh9ZEZsoqviWFsdbFJKrxYbGGenN65LW2",
+    "block_time": 1797708246,
+    "utc": "2026-12-19T19:24:06Z",
+    "slot": 483517313,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.987539243",
+    "sol_usd": "59.88",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "2h9dV4wekuFV8JKTD7gsACiV1Z1Um8zk43JySanixZPFahSeJH6hMXMEfo8XFfZyTDdqza8vWxMeCJkw71FSbQhQ",
+    "block_time": 1797708247,
+    "utc": "2026-12-19T19:24:07Z",
+    "slot": 483517321,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.896437316",
+    "sol_usd": "59.88",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3EkDQDkN2VP34wfdLjSNxvkLRzE2jrY6yTUfv9DfDbdjigoHsvMWcCFohvNW554yotJfvLrU2vgRog3YvfxGtMNu",
+    "block_time": 1797708266,
+    "utc": "2026-12-19T19:24:26Z",
+    "slot": 483517407,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-17.380695269",
+    "sol_usd": "59.88",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "2nAvTcRDdNaJvaQYLpYbJhcKhDfn8wreQD2Md9pEUwH117nZJd8TeddQ92979nojGPrcswSgX1Rmx2tzGNTiTg9R",
+    "block_time": 1797708290,
+    "utc": "2026-12-19T19:24:50Z",
+    "slot": 483517518,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.01",
+    "sol_usd": "59.88",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "3vfnsjE13vyTWPzjthHGpjU9nc2w8e9fjjba8troCVYVGrNhd1unwSNchvyLGoV46GKGUSNcqrGEtB4XNZrmSD7m",
+    "block_time": 1797708293,
+    "utc": "2026-12-19T19:24:53Z",
+    "slot": 483517533,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.88",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee",
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "4ct5hjp5gTbqJZNguZkKfBy8bnTK6skt1mfQuDLXUe1hiZfu4H3Ta2vHxmomX6FEVenMCCtxaafUPUy8jKDikqcD",
+    "block_time": 1797708295,
+    "utc": "2026-12-19T19:24:55Z",
+    "slot": 483517541,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.000025",
+    "sol_usd": "59.88",
+    "programs": [
+      "11111111111111111111111111111111",
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "CollectCreatorFee",
+      "CollectCoinCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "3eBJKS9Cw4Ajpi1YRoBxcb5q7rvvkZg346wrufqdUbY69Q623J9qs5mti1MsCN9JiaJd6qrsHYn9Pdq9VpisNrs4",
+    "block_time": 1797708358,
+    "utc": "2026-12-19T19:25:58Z",
+    "slot": 483517837,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.010015",
+    "sol_usd": "59.88",
+    "programs": [
+      "11111111111111111111111111111111",
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
+    ],
+    "instructions": [
+      "CloseUserVolumeAccumulator"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "2WX8UtV7u7oAAZTMAqVMfNXuJiPX2gqJhNQc6TwVYWz9nB26d1urGK4zHfu4k9Djcu4wQqyVwd6gD8Kj53sY37UC",
+    "block_time": 1797708780,
+    "utc": "2026-12-19T19:33:00Z",
+    "slot": 483519774,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0",
+    "sol_usd": "59.96",
+    "programs": [
+      "11111111111111111111111111111111",
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
+    ],
+    "instructions": [
+      "InitUserVolumeAccumulator",
+      "InitUserVolumeAccumulator",
+      "InitUserVolumeAccumulator",
+      "InitUserVolumeAccumulator",
+      "InitUserVolumeAccumulator",
+      "InitUserVolumeAccumulator"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "3D3xV4HHgzJX5EFKpVoJ4a29oAbU2csuvC4p9jnWPDNZceyNC8Eo9KMDjUFXAga22C6XEv2qSBN8mCKem4nfo59z",
+    "block_time": 1797708781,
+    "utc": "2026-12-19T19:33:01Z",
+    "slot": 483519777,
+    "status": "SUCCESS",
+    "creator_sol_delta": "2.12203928",
+    "sol_usd": "59.96",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "2aCJ49FDMe6gHvC7xS443guD226jWiGZyZiT2iaZ2Vd1rGPuUuM4aoQywJuQMp1HvmDiqdQBpbHpEHgy9TPqcFBH",
+    "block_time": 1797708793,
+    "utc": "2026-12-19T19:33:13Z",
+    "slot": 483519830,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-2.003848724",
+    "sol_usd": "59.96",
+    "programs": [
+      "11111111111111111111111111111111",
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    ],
+    "instructions": [
+      "CreateV2",
+      "InitializeMint2",
+      "GetAccountDataSize",
+      "InitializeImmutableOwner",
+      "InitializeAccount3",
+      "Initialize",
+      "UpdateAuthority",
+      "MintTo"
+    ],
+    "other_mints": [
+      "HeMw7Vthd1jcQtbecxjjiudDLmDgKfMj11Bv9RrNpump"
+    ]
+  },
+  {
+    "signature": "3CJe6EFHgaRLgtkyCnsLMaY7J3J5mNSMCAKpXD9VgFrvG7UsSri5r7QDxRMemESFhgMwwnFx5gtcbYkt1LnN32Zi",
+    "block_time": 1797708811,
+    "utc": "2026-12-19T19:33:31Z",
+    "slot": 483519915,
+    "status": "SUCCESS",
+    "creator_sol_delta": "2.91710582",
+    "sol_usd": "59.96",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked",
+      "CloseAccount"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "5fiHYVmDyznDm7tNfjzugdyF7Be3nT5dGrNB39uWtv4CtdijYPMKeEKrRXp7kfnqDwAtfMPXiE1BdozYbwF1XAuG",
+    "block_time": 1797708812,
+    "utc": "2026-12-19T19:33:32Z",
+    "slot": 483519920,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-3.035296376",
+    "sol_usd": "59.96",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "2hz5B92scmB5R5fpHTKZTkvxwV8SCsdPNSqTbs6ZBWTWEmTfhdCRFxLgcm9SgHBkbEFsQYTUm7jGN6ooUpp9LBea",
+    "block_time": 1797708820,
+    "utc": "2026-12-19T19:33:40Z",
+    "slot": 483519957,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.01",
+    "sol_usd": "59.96",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "67EGxMd23Hy7s7DmdayLF5WWw8qdrj1LgQXXioU61UswsdiEb9FsoVEKxrJeEEBQUfPq2ozpnm4ayTaJZCxUYxH2",
+    "block_time": 1797708821,
+    "utc": "2026-12-19T19:33:41Z",
+    "slot": 483519963,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.000025186",
+    "sol_usd": "59.96",
+    "programs": [
+      "11111111111111111111111111111111",
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "CollectCreatorFee",
+      "CollectCoinCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "7PqYunVHrD85bvpseJqJCErd8g6iYD2S9VWnSGtkZRzZzgDhZACh4x7R1qCf4BB9sqqrKsk2QzxQxS7fkgRLiH6",
+    "block_time": 1797708861,
+    "utc": "2026-12-19T19:34:21Z",
+    "slot": 483520146,
+    "status": "SUCCESS",
+    "creator_sol_delta": "2.112019094",
+    "sol_usd": "59.99",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "5UyLKS9kZYzazjmGFCKQgrkhYhiZ6bbebk6NqQ3kHwa81XV6SwJod3VpoSNsw9HCHRCSCaj35SS6wdxcmyQkKJbP",
+    "block_time": 1797708862,
+    "utc": "2026-12-19T19:34:22Z",
+    "slot": 483520150,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-2.003848724",
+    "sol_usd": "59.99",
+    "programs": [
+      "11111111111111111111111111111111",
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    ],
+    "instructions": [
+      "CreateV2",
+      "InitializeMint2",
+      "GetAccountDataSize",
+      "InitializeImmutableOwner",
+      "InitializeAccount3",
+      "Initialize",
+      "UpdateAuthority",
+      "MintTo"
+    ],
+    "other_mints": [
+      "DGwN8rfk9LxTDPW4N9CAcpPCdwa2rVoJh24x9VuKpump"
+    ]
+  },
+  {
+    "signature": "hEeadKSh1qcifhvMFH3foHEPp7UQJRywgy4ayrZZSG2dfPNamro9cTQYwvMpKfJYEDHYQirVoj9SrdzhJY1pwGJ",
+    "block_time": 1797708867,
+    "utc": "2026-12-19T19:34:27Z",
+    "slot": 483520173,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.949395919",
+    "sol_usd": "59.99",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "5T7k3d9hXHwUWU9VtNNZeEzRcEF7ZKrc4MC943HqA1Kfwyw5sEykyeXhpsyjiqaJ4ehKer3se62VQ8MrErf2S6XG",
+    "block_time": 1797708868,
+    "utc": "2026-12-19T19:34:28Z",
+    "slot": 483520178,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.057586475",
+    "sol_usd": "59.99",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "45DRotufhLpgDiRooQX6tLCpUYcjNsVr3kiwhndT9hnJH1XnZztHabXQJhhmmW1XBeeBLLLhaAs1mukYnyaFeoN2",
+    "block_time": 1797708897,
+    "utc": "2026-12-19T19:34:57Z",
+    "slot": 483520311,
+    "status": "SUCCESS",
+    "creator_sol_delta": "1.801464781",
+    "sol_usd": "59.99",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "4TDD5VmsY5i2LjLsYNUmbyT1LzxMJsYryF9jzWWbY8HKfp7Ru3nSWMv93xrZFFLcMGpzHLTHdmbc5TgcpircerN6",
+    "block_time": 1797708898,
+    "utc": "2026-12-19T19:34:58Z",
+    "slot": 483520316,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-1.801464781",
+    "sol_usd": "59.99",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "5iG5tD8GCdXGgfxsQi9ny4Nbffn6VWcXdGZ8FMEQ3teot2geW9N28CYmtb9XYAyDsad4eWFAuGmyEUk6cA4gWhHv",
+    "block_time": 1797708929,
+    "utc": "2026-12-19T19:35:29Z",
+    "slot": 483520459,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.322298569",
+    "sol_usd": "59.97",
+    "programs": [
+      "11111111111111111111111111111111",
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    ],
+    "instructions": [
+      "Sell",
+      "GetFeesWithQuoteMint",
+      "TransferChecked",
+      "CloseAccount"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "3bjBzTGCg5Acuv4rUtkQhufvSMsGHN6jL4Ba79iN8CRKbwSCX23uQqRfzsMFmmb8wtwCWacmcZEL4ALxC6bGThFu",
+    "block_time": 1797708929,
+    "utc": "2026-12-19T19:35:29Z",
+    "slot": 483520463,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.322298569",
+    "sol_usd": "59.97",
+    "programs": [
+      "11111111111111111111111111111111",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    ],
+    "instructions": [],
+    "other_mints": []
+  },
+  {
+    "signature": "55gAdHKjr5STiS9S9MhqXeGLC8a8M1QSUNJ8e3VxmW8dQTKbyDTQm9Cys7g9Lc3LiRjcrmAM15EYUm2YVJi9WU6k",
+    "block_time": 1797709863,
+    "utc": "2026-12-19T19:51:03Z",
+    "slot": 483524749,
+    "status": "SUCCESS",
+    "creator_sol_delta": "-0.000005",
+    "sol_usd": "59.86",
+    "programs": [
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
+    ],
+    "instructions": [
+      "SweepCreatorFee"
+    ],
+    "other_mints": []
+  },
+  {
+    "signature": "tey24kirL91UAbysANsc5MqbQzpWtG54JV2hb4EUtRr5A14JQCLgnjQg1hzUMLRMcQdFDVF4sa7irpmfREkkPZm",
+    "block_time": 1797709864,
+    "utc": "2026-12-19T19:51:04Z",
+    "slot": 483524751,
+    "status": "SUCCESS",
+    "creator_sol_delta": "0.00004228",
+    "sol_usd": "59.86",
+    "programs": [
+      "11111111111111111111111111111111",
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "instructions": [
+      "CollectCreatorFee",
+      "CollectCoinCreatorFee"
+    ],
+    "other_mints": []
+  }
+]

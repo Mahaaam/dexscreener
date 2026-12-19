@@ -1,0 +1,167 @@
+{
+  "agent": "SOL-Research-03",
+  "token": "SANTARALLY",
+  "files": [
+    {
+      "file": "dexscreener_token.json",
+      "bytes": 2573,
+      "sha256": "ff5fe2e574eef0125ccb9b409b3476d9e93ee59b79f9241c54a9019d0da20e6d"
+    },
+    {
+      "file": "earliest_key_txs.json",
+      "bytes": 159696,
+      "sha256": "1f04dbd145c7403dfa9943cf4387ab351b6334331faed1df1585cc814749fac0"
+    },
+    {
+      "file": "geckoterminal_ohlcv_1m.json",
+      "bytes": 3938,
+      "sha256": "ddea7b82039a96a5a4773a0e0e7801f7c720ee373b4d23ed6aba95bf41d34eb5"
+    },
+    {
+      "file": "geckoterminal_pool.json",
+      "bytes": 1713,
+      "sha256": "b09643e100bbb91db9fbf302a23bd0ccaa7a7e147f600e4881c8bbb92d9a8a8e"
+    },
+    {
+      "file": "ipfs_metadata.json",
+      "bytes": 394,
+      "sha256": "d373a704c911d9b303f56c9e3700636e6d01917a72bad33c85239c62cd69f290"
+    },
+    {
+      "file": "master_sig_census.json",
+      "bytes": 274,
+      "sha256": "65e6495b32e0ceb880fd21250849baf37f879b51d0d1bad60a3c39790f4cebe1"
+    },
+    {
+      "file": "rpc_identity.json",
+      "bytes": 2440,
+      "sha256": "595813963c78c38a2cad3ca31ebd5197d08f1f8a514af586f8331ff1ac75b6ed"
+    },
+    {
+      "file": "rugcheck_report.json",
+      "bytes": 9059,
+      "sha256": "cbb298f3f84ab22646a66dc09cb359becaae4babf069a0cfd1e8a9bc9da53fe4"
+    },
+    {
+      "file": "sigs_bonding_curve.json",
+      "bytes": 66122,
+      "sha256": "d2ceee8bf5c79db1a9a05370619ff20bcb67d91185a147d9a256bb84abbe2b26"
+    },
+    {
+      "file": "sigs_creator.json",
+      "bytes": 5099985,
+      "sha256": "b4d6a6c80bc5d769aafbf06fc2d8d4142ca823373a14c0bd1a87a4a44c3a814f"
+    },
+    {
+      "file": "sigs_mint.json",
+      "bytes": 2081004,
+      "sha256": "f41ad39749853ac802c940e647c13fc01339c9ccc39d05d8d84cbe1896ce4882"
+    },
+    {
+      "file": "sigs_pool.json",
+      "bytes": 2008242,
+      "sha256": "d13f5cd33151ed1f3755c62431bc1e7352c0abb6eebd6c4ffec7a0b40d30afd6"
+    },
+    {
+      "file": "sol_usd_1m.json",
+      "bytes": 22806,
+      "sha256": "933fbc93837e644f367a22fdfd3ad6b664d86740f3f740a9d9a000efc7cc3fc0"
+    },
+    {
+      "file": "tx_cache.jsonl.gz",
+      "bytes": 15397640,
+      "sha256": "638542920ac4316bfc0438944c130f50bacea32b5b99a92930ee57d0606e8272"
+    },
+    {
+      "file": "web_search.json",
+      "bytes": 17898,
+      "sha256": "5a33dd5797ecf83446125f5a8829c94adee7a0de83936cf4c1628dfbb0613e0e"
+    },
+    {
+      "file": "website_santaclausrally.html",
+      "bytes": 14149,
+      "sha256": "76015961e9b3f109aba15a2fbc7ed3d3a0399751edc4bbc65dd3f37e40974a6e"
+    },
+    {
+      "file": "x_exact_mentions.json",
+      "bytes": 9152,
+      "sha256": "56ee15e1e91949ae43dbc021f31c0d0976e51da2157d34cf088ad5742af34370"
+    },
+    {
+      "file": "x_santarallyx.json",
+      "bytes": 679,
+      "sha256": "fe514e3161ac8fd052b7f0be8587ac1c660f97f23692ab0bbe5695171ee151d3"
+    },
+    {
+      "file": "x_search_mentions.json",
+      "bytes": 53048,
+      "sha256": "f71f0b13c0b2c73f1378a1916785396a7d467ba6bd4dc50f0b0e6045df1b1943"
+    }
+  ],
+  "binary_storage": {
+    "note": "GitHub MCP accepts text only; binaries stored as base64 sidecars <path>.b64 (decode: base64 -d f.b64 > f)",
+    "files": [
+      {
+        "path": "excel/03_SANTARALLY_Forensic_Research.xlsx",
+        "repo_path": "excel/03_SANTARALLY_Forensic_Research.xlsx.b64",
+        "bytes": 2948994,
+        "sha256": "e2570c3e010a4e31bdc1b640d0d7b01bd644bee6c27a696a61545f0af2410f2c"
+      },
+      {
+        "path": "reports/03_SANTARALLY_Research_Report_FA.pdf",
+        "repo_path": "reports/03_SANTARALLY_Research_Report_FA.pdf.b64",
+        "bytes": 991929,
+        "sha256": "31862fd231ba9abef053c9c242a073c72016c3bb8af03dedd18bf5f3f3e6573a"
+      },
+      {
+        "path": "raw/tx_cache.jsonl.gz",
+        "repo_path": [
+          "raw/tx_cache.jsonl.gz.part00.b64",
+          "raw/tx_cache.jsonl.gz.part01.b64",
+          "raw/tx_cache.jsonl.gz.part02.b64",
+          "raw/tx_cache.jsonl.gz.part03.b64"
+        ],
+        "bytes": 15397640,
+        "sha256": "638542920ac4316bfc0438944c130f50bacea32b5b99a92930ee57d0606e8272",
+        "restore": "for p in raw/tx_cache.jsonl.gz.part0*.b64; do base64 -d $p; done > raw/tx_cache.jsonl.gz"
+      },
+      {
+        "path": "evidence/01_mcap_and_drawdown.png",
+        "repo_path": "evidence/01_mcap_and_drawdown.png.b64",
+        "bytes": 107605,
+        "sha256": "ded5cb5476496c6da43cc2f8877a2c8fa31ab4fb1af3d92955ea9d0f22c4e659"
+      },
+      {
+        "path": "evidence/02_liquidity_and_reserves.png",
+        "repo_path": "evidence/02_liquidity_and_reserves.png.b64",
+        "bytes": 109760,
+        "sha256": "14e9af44399269b7c9ada947d47ca2b95775ecb0875f78dd961b0a5eb83fcc1c"
+      },
+      {
+        "path": "evidence/03_volume_and_netflow.png",
+        "repo_path": "evidence/03_volume_and_netflow.png.b64",
+        "bytes": 115545,
+        "sha256": "f0cd20ef381237244c57a1fb6a66fd36de8a3efa69867f749a9b41d8f493a81f"
+      },
+      {
+        "path": "evidence/04_participants_and_concentration.png",
+        "repo_path": "evidence/04_participants_and_concentration.png.b64",
+        "bytes": 150293,
+        "sha256": "f19bd4d2dc8f2e3f5a43e316ea95c5f8ab6a49e05195282b4792c32a781d4dcc"
+      },
+      {
+        "path": "evidence/05_creator_and_protocol_boost.png",
+        "repo_path": "evidence/05_creator_and_protocol_boost.png.b64",
+        "bytes": 127348,
+        "sha256": "0690ed16023990dee15498da9004a9b00521422aa45f610c6eebcaf0a07fc7b8"
+      },
+      {
+        "path": "evidence/06_holder_distribution.png",
+        "repo_path": "evidence/06_holder_distribution.png.b64",
+        "bytes": 80717,
+        "sha256": "0f66d9dbab4229eec8f13b7ef448f3c5bdd894f7e046a83df3fe36e74955c7ff"
+      }
+    ],
+    "skipped_for_size": []
+  }
+}

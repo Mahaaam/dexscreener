@@ -81,3 +81,14 @@ Addressing ChatGPT Independent Review 02 (official `pump_amm.json` IDL).
 - All five token workstreams will apply the updated `solana_rpc.py` decoder and `Protocol_Boost_Analysis` worksheet across Milestones 03–06; CATILITY's boost vault is already 100% reconciled above, while the remaining four tokens' boost vaults will be reconciled in their respective workstreams.
 - One of the 31 transactions touching CATILITY's `boost_vault` was neither `init_boost` nor `boost_buy_and_burn` (zero WSOL spent from vault; exact lamports reconciled to 0 across the 1 init + 29 buybacks); the CATILITY workstream will log that 31st signature in its full transaction ledger.
 
+
+
+## MILESTONE-04 — SOL-Research-03 SANTARALLY VERIFIED_COMPLETE (2026-12-19T22:45:00Z)
+- Mint HJBYhpWYxmSQHQjySRvZFDwpN98F9RQPn9tdBQmmpump | Pool 2h5bB7R3L6ErrN6CXCaEoW5YEhCkr9c9GG678GKyvnDk | Cutoff 2026-12-19T21:56:00Z (0 post-cutoff txs in aggregates).
+- Coverage: 8,482/8,482 token txs (100%); 6,304 swaps (6,283 PumpSwap + 21 Pump.fun); exact 3,012 buys / 3,271 sells vs DexScreener; 2,818 unique wallets; volume $50,233.25.
+- Creator ZXezTa6K1KEtbZwodqu6ScPWraVVdu1Y1AjotR5se5p (serial deployer, 10 other mints in 24h): bought 53.32% supply for 30.0 SOL in creation tx, sold 100% over 46 sells (89.1628 SOL) + 6.8570 SOL creator fees; realized net +66.0190 SOL ($3,956.78).
+- Collapse: peak mcap $85,552.38 -> $1,155.41 at cutoff (-98.65%); liquidity $8,227.63 -> $163.97 (-98.0%).
+- Protocol Boost (official IDL): init_boost funded vault AVdhAAx48iaZ9SE2rZUXP3WdNYimNnMnEcsjGTMVNjQ4 with 17.584505295 SOL ($1,051.38); 30 boost_buy_and_burn spent 100% (vault closed, 0 remaining), burned 37,668,512.854831 SANTARALLY (3.77% supply); protocol share 2.05% of observed activity. Classified as protocol-controlled — not creator investment, not DEX Screener advertising, not organic volume.
+- Deliverables: research/phase-01/03-SANTARALLY/excel/03_SANTARALLY_Forensic_Research.xlsx (26 sheets incl. Protocol_Boost_Analysis), research/phase-01/03-SANTARALLY/reports/03_SANTARALLY_Research_Report_FA.pdf (8 pages), summary.json, status.json, findings.md, processed/, evidence/, scripts/, raw/.
+- Binary files (xlsx, pdf, png, tx_cache.jsonl.gz) are stored as base64 text sidecars (*.b64) because the GitHub MCP accepts text content only; decode with base64 -d. See raw/manifest.json binary_storage.
+- ChatGPT REQ-20261220-001 (PR #1 ping test) noted; not executed in this milestone (requires owner confirmation for posting comments).

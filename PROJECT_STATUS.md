@@ -8,7 +8,7 @@
 |---|---|---|---|---|---|---|
 | SOL-Research-01 | SixM | — | آغاز نشده | — | — | INCOMPLETE |
 | SOL-Research-02 | CHIPS | — | آغاز نشده | — | — | INCOMPLETE |
-| SOL-Research-03 | SANTARALLY | — | آغاز نشده | — | — | INCOMPLETE |
+| SOL-Research-03 | SANTARALLY | 100% | تکمیل شده | ✅ | ✅ | VERIFIED_COMPLETE |
 | SOL-Research-04 | RUCKUS | — | آغاز نشده | — | — | INCOMPLETE |
 | SOL-Research-05 | CATILITY | — | آغاز نشده | — | — | INCOMPLETE |
 
