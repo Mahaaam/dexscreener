@@ -1,0 +1,495 @@
+{
+  "research_cutoff_utc": "2026-12-19T21:56:00Z",
+  "research_cutoff_tehran": "2026-12-20T01:26:00+03:30",
+  "research_cutoff_unix": 1797717360,
+  "creation_utc": "2026-12-19T19:10:44Z",
+  "creation_tehran": "2026-12-19T22:40:44+03:30",
+  "creation_unix": 1797707444,
+  "pool_creation_utc": "2026-12-19T19:16:41Z",
+  "pool_creation_tehran": "2026-12-19T22:46:41+03:30",
+  "pool_creation_unix": 1797707801,
+  "graduation_duration_s": 357,
+  "pagination_complete": {
+    "mint": true,
+    "pool": true,
+    "bonding_curve": true,
+    "creator": true,
+    "all": true
+  },
+  "signature_census": {
+    "mint_total": 54313,
+    "pool_total": 24707,
+    "bc_total": 29475,
+    "creator_total": 166,
+    "unique_pre_cutoff": 54313,
+    "ok_pre_cutoff": 25949,
+    "ok_pool_pre_cutoff": 11829,
+    "ok_non_pool_pre_cutoff": 14120,
+    "failed_pre_cutoff": 28364,
+    "excluded_post_cutoff": 13
+  },
+  "tx_versions": {
+    "1": 17619,
+    "0": 5775,
+    "legacy": 2555
+  },
+  "total_ok_txs_decoded": 25949,
+  "null_or_missing_txs": 0,
+  "unsupported_version_txs": 0,
+  "fetch_errors": 0,
+  "duplicate_txs_removed": 0,
+  "duplicate_events_removed": 0,
+  "no_op_bot_probe_txs": 20167,
+  "top_no_op_programs": [
+    {
+      "programs": [
+        "GcKJeQNPbM1TmLo5EYj3bLanbnHWHgvTZjfbzK5VgjNc"
+      ],
+      "count": 9080
+    },
+    {
+      "programs": [
+        "9a7wJZRYKtpbe6ThyncvgmjEhiGSt3wdYCpTwjqGxUD"
+      ],
+      "count": 2435
+    },
+    {
+      "programs": [
+        "3vHAVbqXVS4i9gqmfuxsWMb92HRncQo38uQCKDRJyBHg"
+      ],
+      "count": 2244
+    },
+    {
+      "programs": [
+        "6nXeJg2MFqZsqCNoWdMTNxUvfaZk7m16qWhssbqeWUJq"
+      ],
+      "count": 2068
+    },
+    {
+      "programs": [
+        "BFYBPr47FWWcH13tQBAei8zCKkyb7mJdSrG4RdM51ePa"
+      ],
+      "count": 1175
+    },
+    {
+      "programs": [
+        "B3Jsr57ZGFqvWRrkCxT5fczwGBJ7rrXeRJK9HMEUNqPT"
+      ],
+      "count": 929
+    },
+    {
+      "programs": [
+        "7qdr6dnNQas7jVwCTPeUZxhJeoT3S6LMUiLzVWNQ1i9y"
+      ],
+      "count": 852
+    },
+    {
+      "programs": [
+        "9KGuApSJZmxHaFzk7pYM6W3feZvowVT1q6thnEGsTfzv"
+      ],
+      "count": 497
+    },
+    {
+      "programs": [
+        "5WoHFfKRctqySZBoXeR3e1kb2T5yQQedmRxoPmUgEuFd"
+      ],
+      "count": 423
+    },
+    {
+      "programs": [
+        "3vHAVbqXVS4i9gqmfuxsWMb92HRncQo38uQCKDRJyBHg",
+        "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+      ],
+      "count": 127
+    }
+  ],
+  "total_economic_events": 5915,
+  "total_verified_swaps_incl_protocol": 5721,
+  "total_verified_swaps_excl_protocol": 5691,
+  "multi_swap_tx_count": 1,
+  "routed_swap_count": 1309,
+  "shared_signer_swap_count": 1317,
+  "router_breakdown": {
+    "JupiterV6": 637,
+    "DFlow_Router": 230,
+    "OKX_Titan_Router": 184,
+    "Axiom_or_L2_Bot": 143,
+    "GMGN_Router": 109,
+    "Photon": 4,
+    "Bloom": 2
+  },
+  "top_fee_payers": [
+    {
+      "fee_payer": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+      "swap_count": 383
+    },
+    {
+      "fee_payer": "AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51",
+      "swap_count": 369
+    },
+    {
+      "fee_payer": "DKrt5mCjqGcgH8SzrL8bapd6dVUF58QuqJuUcUgPF1UA",
+      "swap_count": 46
+    },
+    {
+      "fee_payer": "7ZyvHRoK1pdgchs2C3i5fBTgatfQaeCUMETHHqjLUVKU",
+      "swap_count": 37
+    },
+    {
+      "fee_payer": "haqq6qnVBCZt97amh9VUFZRFCkD6NJxoYifacCuqqqq",
+      "swap_count": 34
+    },
+    {
+      "fee_payer": "74mskj9W9pQBWWA7MsUtXv9k3bi7paqWXCoRRN62Eej6",
+      "swap_count": 34
+    },
+    {
+      "fee_payer": "9GKfMrsr5STZNnTwTxydZgVGgGEbHEetcNv8Mn4AUobU",
+      "swap_count": 33
+    },
+    {
+      "fee_payer": "ssssswdk4RR8HqkE3uwUWzDbd6mXFTTPjcXBKNzQ57E",
+      "swap_count": 32
+    },
+    {
+      "fee_payer": "HTVZVEQMBsNanubDPTs3CxDAEGNFQHJY8c1441iy2S5r",
+      "swap_count": 30
+    },
+    {
+      "fee_payer": "4TUSQC1P3ffrLJ2wzjQPct1tuCsSTaAbfpETZ9XUqR7o",
+      "swap_count": 30
+    },
+    {
+      "fee_payer": "4yvZoeHGAxm6vakFXY56RoC78FTz57qjdmeEwvEaAdGc",
+      "swap_count": 27
+    },
+    {
+      "fee_payer": "iiie9K3nzRaKmY4SwYEDuFnxZamM3dUgysTa71HEeAT",
+      "swap_count": 26
+    },
+    {
+      "fee_payer": "41do9DsZyg49aiKXr5TQwk5e8QJt9RPjRF7mH5aoYDMZ",
+      "swap_count": 26
+    },
+    {
+      "fee_payer": "HN6BHnx8c48SWULPRRe6VXiFLdSYdRRRXZpxfg1azNS1",
+      "swap_count": 26
+    },
+    {
+      "fee_payer": "sssssv2ivFNk1ogpBnEkcijSHzvib5vKfhiJMhRT2NT",
+      "swap_count": 26
+    }
+  ],
+  "activity_categories": {
+    "CREATOR_ATTRIBUTED": {
+      "count": 6,
+      "sol": "5.239884",
+      "usd": "313.29"
+    },
+    "UNATTRIBUTED_AUTOMATED_OR_ROUTED": {
+      "count": 2797,
+      "sol": "1313.766340",
+      "usd": "78570.17"
+    },
+    "THIRD_PARTY_TRADING": {
+      "count": 2891,
+      "sol": "855.253632",
+      "usd": "51157.64"
+    },
+    "OTHER_NON_SWAP": {
+      "count": 188,
+      "sol": "40.962765",
+      "usd": "2451.99"
+    },
+    "LIQUIDITY_OPERATION": {
+      "count": 2,
+      "sol": "96.769356",
+      "usd": "5782.94"
+    },
+    "PROTOCOL_CONTROLLED_BUYBACK": {
+      "count": 31,
+      "sol": "35.169012",
+      "usd": "2103.37"
+    }
+  },
+  "event_type_counts": {
+    "Pump.fun:CREATE": 1,
+    "Pump.fun:BUY": 1349,
+    "Pump.fun:FEE_CONFIG": 1,
+    "Pump.fun:FEE_COLLECTION": 9,
+    "Pump.fun:SELL": 935,
+    "SPL_Token:TRANSFER": 10,
+    "PumpSwap:SELL": 1702,
+    "PumpSwap:BUY": 1788,
+    "Pump.fun:MIGRATION": 1,
+    "PumpSwap:ADD_LIQUIDITY": 1,
+    "PumpSwap:INIT_BOOST": 1,
+    "PumpSwap:PROTOCOL_BUYBACK": 30,
+    "PumpSwap:FEE_COLLECTION": 87
+  },
+  "instruction_counts": {
+    "Pump.fun:create_v2": 1,
+    "Pump.fun:buy_v2": 8,
+    "Pump.fun:buy_exact_quote_in_v3": 966,
+    "Pump.fun:migrate_bonding_curve_creator": 1,
+    "Pump.fun:distribute_creator_fees": 3,
+    "Pump.fun:sell_v3": 754,
+    "Pump.fun:sell": 75,
+    "Pump.fun:buy_v3": 168,
+    "Pump.fun:buy_exact_sol_in": 23,
+    "Pump.fun:buy_exact_quote_in_v2": 160,
+    "Pump.fun:buy": 24,
+    "Pump.fun:sell_v2": 106,
+    "SPL_Token:transfer": 10,
+    "PumpSwap:sell_v2": 1314,
+    "PumpSwap:buy_exact_quote_in": 323,
+    "PumpSwap:buy_exact_quote_in_v2": 1198,
+    "PumpSwap:sell": 388,
+    "Pump.fun:migrate_v2": 1,
+    "PumpSwap:create_pool": 1,
+    "PumpSwap:init_boost": 1,
+    "PumpSwap:buy": 69,
+    "PumpSwap:buy_v2": 198,
+    "PumpSwap:boost_buy_and_burn": 30,
+    "PumpSwap:sweep_protocol_fee": 49,
+    "PumpSwap:sweep_creator_fee": 36,
+    "Pump.fun:sweep_protocol_fee": 5,
+    "Pump.fun:sweep_creator_fee": 1,
+    "PumpSwap:transfer_creator_fees_to_pump": 2
+  },
+  "unknown_discriminators": {},
+  "pumpswap_swaps_incl_protocol": {
+    "total": 3473,
+    "buys": 1800,
+    "sells": 1673,
+    "volume_usd": "70665.41",
+    "volume_sol": "1181.078635"
+  },
+  "pumpswap_swaps_excl_protocol": {
+    "total": 3443,
+    "buys": 1770,
+    "sells": 1673,
+    "volume_usd": "69612.89",
+    "volume_sol": "1163.494129"
+  },
+  "bonding_curve_swaps": {
+    "total": 2248,
+    "buys": 1333,
+    "sells": 915,
+    "volume_usd": "60428.18",
+    "volume_sol": "1010.765279"
+  },
+  "combined_swaps_incl_protocol": {
+    "total": 5721,
+    "buys": 3133,
+    "sells": 2588,
+    "volume_usd": "131093.59",
+    "volume_sol": "2191.843914"
+  },
+  "combined_swaps_excl_protocol": {
+    "total": 5691,
+    "buys": 3103,
+    "sells": 2588,
+    "volume_usd": "130041.07",
+    "volume_sol": "2174.259408"
+  },
+  "dexscreener_init_pumpswap": {
+    "total": 3176,
+    "buys": 1624,
+    "sells": 1552,
+    "volume_usd": "64159.90",
+    "liquidity_usd": "2214.31",
+    "mcap_usd": "2501"
+  },
+  "thresholds": {
+    "gte_0": {
+      "threshold_usd": 0,
+      "swap_count": 5721,
+      "buy_count": 3133,
+      "sell_count": 2588,
+      "volume_usd": "131093.59",
+      "volume_sol": "2191.843914",
+      "unique_wallets": 1413
+    },
+    "gte_10": {
+      "threshold_usd": 10,
+      "swap_count": 2687,
+      "buy_count": 1401,
+      "sell_count": 1286,
+      "volume_usd": "120751.34",
+      "volume_sol": "2018.970212",
+      "unique_wallets": 769
+    },
+    "gte_50": {
+      "threshold_usd": 50,
+      "swap_count": 677,
+      "buy_count": 314,
+      "sell_count": 363,
+      "volume_usd": "70892.49",
+      "volume_sol": "1185.472198",
+      "unique_wallets": 266
+    },
+    "gte_100": {
+      "threshold_usd": 100,
+      "swap_count": 200,
+      "buy_count": 89,
+      "sell_count": 111,
+      "volume_usd": "37350.05",
+      "volume_sol": "624.613123",
+      "unique_wallets": 92
+    },
+    "gte_500": {
+      "threshold_usd": 500,
+      "swap_count": 4,
+      "buy_count": 3,
+      "sell_count": 1,
+      "volume_usd": "4482.14",
+      "volume_sol": "74.969591",
+      "unique_wallets": 4
+    },
+    "gte_1000": {
+      "threshold_usd": 1000,
+      "swap_count": 2,
+      "buy_count": 2,
+      "sell_count": 0,
+      "volume_usd": "3182.47",
+      "volume_sol": "53.236926",
+      "unique_wallets": 2
+    },
+    "gte_5000": {
+      "threshold_usd": 5000,
+      "swap_count": 0,
+      "buy_count": 0,
+      "sell_count": 0,
+      "volume_usd": "0.00",
+      "volume_sol": "0.000000",
+      "unique_wallets": 0
+    }
+  },
+  "unique_wallets": 1413,
+  "top10_volume_share": "0.1766",
+  "gini_volume": 0.7417,
+  "same_slot_swaps_3plus": 3203,
+  "block0_swap_count": 6,
+  "first10s_swap_count": 118,
+  "protocol_boost": {
+    "init_boost": {
+      "signature": "sCVedZWYQ3Sg7YZhziYTJ44DmC68Vbsnw1gTnsVNT1pEYAcXdsgKa7HHjy6HEEjB1jAm1mqHdDHiRyYuRUK9tH1",
+      "slot": 483515267,
+      "block_time": 1797707801,
+      "utc": "2026-12-19T19:16:41Z",
+      "tehran": "2026-12-19T22:46:41+03:30",
+      "fee_payer": "9C4nRvhhVquCKATjDCx5FKvNS9PNgNqgyWy9AcoDjYv5",
+      "sol_lamports_event": 17584505803,
+      "sol_inflows": [
+        [
+          "A5w3FWbtQRjyz4E42CUMMWSRQUWgDnXroVBEyW7Ledb7",
+          "79.175270837"
+        ],
+        [
+          "3nux5AHJAPBfKGafDDGTMHh89zyqQQkB3f8MUWfZbken",
+          "17.585260278"
+        ],
+        [
+          "39azUYFWPz3VHgKCf3VChUwbpURdCHRxjWVowf5jUJjg",
+          "0.011868801"
+        ],
+        [
+          "q733wPfBJonY3HXtbY2mwtdkxhbxZicCSHLYUVD4Y6a",
+          "0.001068625"
+        ],
+        [
+          "852vFuzK1tMY4xPhsFAMTdUX4tUKUyb8VnhETnmaUagJ",
+          "0.00076735"
+        ],
+        [
+          "BEMpm7senuojqRFz6cg8Mqsb8hP3mPjX1NMm2Nyegw4g",
+          "0.00054075"
+        ]
+      ],
+      "sol_outflows": [
+        [
+          "GFxEJS3njhzXW3nBstugP2JaJpdjAB5t6F41QxzhDoMk",
+          "-96.774022166"
+        ],
+        [
+          "9C4nRvhhVquCKATjDCx5FKvNS9PNgNqgyWy9AcoDjYv5",
+          "-0.000809475"
+        ]
+      ],
+      "wsol_inflows": [
+        [
+          "8bVp3eR2XyDXftvk4sY38tNriosd9FiTjC8pPezG6T7d",
+          "17.584505803"
+        ],
+        [
+          "q733wPfBJonY3HXtbY2mwtdkxhbxZicCSHLYUVD4Y6a",
+          "79.174516362"
+        ]
+      ],
+      "wsol_outflows": [],
+      "sol_usd_rate": "59.76",
+      "boost_vault_owner": "8bVp3eR2XyDXftvk4sY38tNriosd9FiTjC8pPezG6T7d",
+      "boost_vault_wsol_account": "3nux5AHJAPBfKGafDDGTMHh89zyqQQkB3f8MUWfZbken",
+      "remaining_owner_sol_lamports": 0,
+      "remaining_owner_sol": "0",
+      "remaining_wsol_lamports": 0,
+      "remaining_wsol": "0",
+      "vault_fully_exhausted": true
+    },
+    "boost_buy_and_burn_count": 30,
+    "total_protocol_buyback_sol": "17.584506",
+    "total_protocol_buyback_usd": "1052.55",
+    "protocol_tokens_burned_raw": 82408207067629,
+    "protocol_tokens_burned": "82408207.067629",
+    "protocol_pct_of_initial_supply": "8.2408%",
+    "non_protocol_burns_raw": 277198303,
+    "non_protocol_burns_tokens": "277.198303",
+    "protocol_share_of_pumpswap_volume_pct": "1.49%",
+    "protocol_share_of_total_volume_pct": "0.80%",
+    "protocol_share_of_pumpswap_swaps_pct": "0.86%",
+    "pumpswap_volume_excluding_protocol_usd": "69612.89",
+    "pumpswap_volume_excluding_protocol_sol": "1163.494129",
+    "total_volume_excluding_protocol_usd": "130041.07",
+    "total_swaps_excluding_protocol": 5691,
+    "first_boost_utc": "2026-12-19T19:16:43Z",
+    "last_boost_utc": "2026-12-19T19:22:09Z"
+  },
+  "burn_summary": {
+    "burn_event_count": 35,
+    "total_burned_raw": 82408484265932,
+    "total_burned_tokens": "82408484.265932",
+    "supply_at_cutoff": "917591515.734068"
+  },
+  "price_and_mcap": {
+    "peak_price_usd": "0.0000341574",
+    "peak_price_utc": "2026-12-19T19:17:07Z",
+    "peak_price_sig": "61mAyYBLXTRkcYmQM9CyKriyQxHgefETYaJLBepzTkZHvWAbYNEvyVayEunXyf3PMpBCs3pf1TjbGoh51PGBNVhy",
+    "peak_mcap_usd": "34041.64",
+    "peak_mcap_utc": "2026-12-19T19:17:07Z",
+    "trough_after_peak_usd": "0.0000017378",
+    "trough_after_peak_utc": "2026-12-19T19:38:06Z",
+    "max_drawdown": "-0.949124",
+    "cutoff_price_usd": "0.0000024495",
+    "cutoff_mcap_usd": "2247.64",
+    "cutoff_pool_sol": "9.422746",
+    "cutoff_pool_tok": "657727593.162496",
+    "cutoff_liquidity_usd": "1137.14"
+  },
+  "migration_tx": {
+    "signature": "sCVedZWYQ3Sg7YZhziYTJ44DmC68Vbsnw1gTnsVNT1pEYAcXdsgKa7HHjy6HEEjB1jAm1mqHdDHiRyYuRUK9tH1",
+    "slot": 483515267,
+    "block_time": 1797707801,
+    "utc": "2026-12-19T19:16:41Z",
+    "tehran": "2026-12-19T22:46:41+03:30",
+    "fee_payer": "9C4nRvhhVquCKATjDCx5FKvNS9PNgNqgyWy9AcoDjYv5",
+    "token_amount_raw": 181735050751712,
+    "token_qty": "181735050.751712",
+    "sol_lamports": 10334101,
+    "sol_qty": "0.010334101",
+    "pool_sol_reserve": "79.174516362",
+    "pool_tok_reserve": "181735050.751712",
+    "sol_usd_rate": "59.76"
+  },
+  "completion_classification": "VERIFIED_COMPLETE"
+}

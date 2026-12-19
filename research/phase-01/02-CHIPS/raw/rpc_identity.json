@@ -1,0 +1,69 @@
+{
+  "mint_info": {
+    "context": {
+      "apiVersion": "4.5.1",
+      "slot": 483563816
+    },
+    "value": {
+      "data": {
+        "parsed": {
+          "info": {
+            "decimals": 6,
+            "extensions": [
+              {
+                "extension": "metadataPointer",
+                "state": {
+                  "authority": null,
+                  "metadataAddress": "EyrxoJbqA8CB9mpMFJCG7jPPo3zwTTiXBSueZa8bpump"
+                }
+              },
+              {
+                "extension": "tokenMetadata",
+                "state": {
+                  "additionalMetadata": [],
+                  "mint": "EyrxoJbqA8CB9mpMFJCG7jPPo3zwTTiXBSueZa8bpump",
+                  "name": "CHIPS",
+                  "symbol": "CHIPS",
+                  "updateAuthority": null,
+                  "uri": "https://ipfs.io/ipfs/bafkreihhxelndapmbrnmzqlvsfiau4osoqlnw3haieziiqki7igla6xysm"
+                }
+              }
+            ],
+            "freezeAuthority": null,
+            "isInitialized": true,
+            "mintAuthority": null,
+            "supply": "917591515734068"
+          },
+          "type": "mint"
+        },
+        "program": "spl-token-2022",
+        "space": 408
+      },
+      "executable": false,
+      "lamports": 1380200,
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "rentEpoch": 18446744073709551615,
+      "space": 408
+    }
+  },
+  "pool_info": {
+    "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+    "lamports": 1104675,
+    "space": 301
+  },
+  "largest_accounts": {
+    "error": "RPC getTokenLargestAccounts failed after 3 retries: HTTP Error 429: Too Many Requests"
+  },
+  "supply": {
+    "context": {
+      "apiVersion": "4.5.1",
+      "slot": 483563826
+    },
+    "value": {
+      "amount": "917591515734068",
+      "decimals": 6,
+      "uiAmount": 917591515.734068,
+      "uiAmountString": "917591515.734068"
+    }
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "token": "CHIPS",
+  "mint": "EyrxoJbqA8CB9mpMFJCG7jPPo3zwTTiXBSueZa8bpump",
+  "pool": "q733wPfBJonY3HXtbY2mwtdkxhbxZicCSHLYUVD4Y6a",
+  "cutoff_unix": 1797717360,
+  "parts": [
+    {
+      "file": "raw/tx_parts/part_000.jsonl.gz",
+      "records": 5000,
+      "size_bytes": 5731884,
+      "sha256": "b864898a249113339c421be34f5df000ff7fe05fbb2d47c57c7529635f2dee5f"
+    },
+    {
+      "file": "raw/tx_parts/part_001.jsonl.gz",
+      "records": 5000,
+      "size_bytes": 7743843,
+      "sha256": "79f5f9658da724ee1d3c99703c2689ba4c1ee91af727b5f3b25d85a17055f89c"
+    },
+    {
+      "file": "raw/tx_parts/part_002.jsonl.gz",
+      "records": 5000,
+      "size_bytes": 8050242,
+      "sha256": "3e555a9afc25c2ca5a16276d258b881f415b40dfa1b2f40a1bf87fad547fd440"
+    },
+    {
+      "file": "raw/tx_parts/part_003.jsonl.gz",
+      "records": 5000,
+      "size_bytes": 4087566,
+      "sha256": "4f2b185c71bfab1665e474c48f6e961b6dc48cd08d17bc3223c41ab427416cd0"
+    },
+    {
+      "file": "raw/tx_parts/part_004.jsonl.gz",
+      "records": 5000,
+      "size_bytes": 7316740,
+      "sha256": "c5e154760f622aabb4f1b2d722fc7034f9acb1226a5ab3d75577e9909f9b855f"
+    },
+    {
+      "file": "raw/tx_parts/part_005.jsonl.gz",
+      "records": 949,
+      "size_bytes": 2993078,
+      "sha256": "879b9648039462f75c3a6de59d3ced7fe951904ff7ca0dfd18f0a41d2b8864d0"
+    }
+  ],
+  "binary_storage": {
+    "reason": "GitHub MCP accepts text only and rejects requests >~5 MB; binaries stored as base64 (.b64); text files >3.2 MB gzip-compressed then base64; base64 >3 MB split into ordered .chunkNNN parts. Run REASSEMBLY.sh in research/phase-01/02-CHIPS to restore and verify SHA-256.",
+    "files": [
+      {
+        "file": "raw/unique_sigs_census.json",
+        "stored_as": "raw/unique_sigs_census.json.gz.b64.chunk000..001",
+        "bytes": 11477117,
+        "sha256": "2516b056b7cc962c8e51d78185889c44a31f78f2ff382d3d34068c4e51c60d42",
+        "gzip_before_base64": true
+      },
+      {
+        "file": "raw/sigs_pool.json",
+        "stored_as": "raw/sigs_pool.json.gz.b64",
+        "bytes": 6389895,
+        "sha256": "c97ea7d1d52c9c884f4b65c45eebb21cd0a0f54e712eef510e9d28ef1c0da847",
+        "gzip_before_base64": true
+      },
+      {
+        "file": "raw/sigs_bonding_curve.json",
+        "stored_as": "raw/sigs_bonding_curve.json.gz.b64",
+        "bytes": 7581595,
+        "sha256": "955bcb6b8b44a3ee15128db2b633006bdc8b4cf478e3431bc4ee2a4ec92666f8",
+        "gzip_before_base64": true
+      },
+      {
+        "file": "raw/sigs_mint.json",
+        "stored_as": "raw/sigs_mint.json.gz.b64.chunk000..001",
+        "bytes": 14003444,
+        "sha256": "78691a76413645d107599510ec972a0c9f2e118e3300f75a2610c072251319e1",
+        "gzip_before_base64": true
+      },
+      {
+        "file": "evidence/05_drawdown_and_recovery.png",
+        "stored_as": "evidence/05_drawdown_and_recovery.png.b64",
+        "bytes": 66603,
+        "sha256": "e758e280ae2f17bb07c2e8a556ad1f5b23d68f9431d5398c81f2faa1d48c8ce7",
+        "gzip_before_base64": false
+      },
+      {
+        "file": "evidence/09_creator_cashflows.png",
+        "stored_as": "evidence/09_creator_cashflows.png.b64",
+        "bytes": 59387,
+        "sha256": "7480dcf05fd989d9ffb8a9ee50e7b744503ed62cd107e45ff65ebd8ac3cb8860",
+        "gzip_before_base64": false
+      },
+      {
+        "file": "evidence/10_usd_thresholds.png",
+        "stored_as": "evidence/10_usd_thresholds.png.b64",
+        "bytes": 48346,
+        "sha256": "582940e1d046fdf407a245b00f6fd0ee90523a5e141cd858852a5d78c0966e8e",
+        "gzip_before_base64": false
+      },
+      {
+        "file": "evidence/04_participant_growth.png",
+        "stored_as": "evidence/04_participant_growth.png.b64",
+        "bytes": 70661,
+        "sha256": "93b4bb1afc1fb8e7ebbad61bff57da22552e8a9178988564b600ace921d1e3b9",
+        "gzip_before_base64": false
+      },
+      {
+        "file": "evidence/07_protocol_boost_buybacks.png",
+        "stored_as": "evidence/07_protocol_boost_buybacks.png.b64",
+        "bytes": 99747,
+        "sha256": "712ed9ed01b1778a460f6a3903d401df4c3b8b46347638aa6fd325b49fa6fc46",
+        "gzip_before_base64": false
+      },
+      {
+        "file": "evidence/08_tx_composition_integrity.png",
+        "stored_as": "evidence/08_tx_composition_integrity.png.b64",
+        "bytes": 56456,
+        "sha256": "273ad4b6b85bb234cf1e546d45e5077886bb43d7b36eba194790886e03f6460a",
+        "gzip_before_base64": false
+      },
+      {
+        "file": "evidence/01_price_and_mcap.png",
+        "stored_as": "evidence/01_price_and_mcap.png.b64",
+        "bytes": 72884,
+        "sha256": "2ca5203df5dce9a2ea485e63a90322a3d78daa5c291b334e8c5b4a8b92e951c7",
+        "gzip_before_base64": false
+      },
+      {
+        "file": "evidence/03_minute_volume_buy_sell.png",
+        "stored_as": "evidence/03_minute_volume_buy_sell.png.b64",
+        "bytes": 84111,
+        "sha256": "bd93380bab55df45b064fa2351c4921e0ee4c8d1fb017461d26ac06670354f46",
+        "gzip_before_base64": false
+      },
+      {
+        "file": "evidence/02_liquidity_and_reserves.png",
+        "stored_as": "evidence/02_liquidity_and_reserves.png.b64",
+        "bytes": 72575,
+        "sha256": "7488db55e2fa361d7f6160aa8f1bd657bd275e0c4a0ee89be1e5c8576c9e287b",
+        "gzip_before_base64": false
+      },
+      {
+        "file": "evidence/06_concentration_and_holders.png",
+        "stored_as": "evidence/06_concentration_and_holders.png.b64",
+        "bytes": 80721,
+        "sha256": "cb26a704b47f9c7657c63e68032c590506f64888bbca470215c97399a370e10a",
+        "gzip_before_base64": false
+      },
+      {
+        "file": "processed/all_events.csv",
+        "stored_as": "processed/all_events.csv.gz.b64",
+        "bytes": 5937054,
+        "sha256": "a06e089ef1e6760cf18229f3f7e2e7cbfc04ab6966ae9218364b5d0a2a4ca166",
+        "gzip_before_base64": true
+      },
+      {
+        "file": "processed/swaps_all.csv",
+        "stored_as": "processed/swaps_all.csv.gz.b64",
+        "bytes": 5763837,
+        "sha256": "2fadff2d03f3aca5a3283381418be39527f3b19d95a5aacd7ba82b8e2da3da5c",
+        "gzip_before_base64": true
+      },
+      {
+        "file": "excel/02_CHIPS_Forensic_Research.xlsx",
+        "stored_as": "excel/02_CHIPS_Forensic_Research.xlsx.b64.chunk000..001",
+        "bytes": 2522774,
+        "sha256": "185c53875efeeb61c6e370aa6564041fef6c5cd1b894c8d386bb2e89b49d751f",
+        "gzip_before_base64": false
+      },
+      {
+        "file": "reports/02_CHIPS_Research_Report_FA.pdf",
+        "stored_as": "reports/02_CHIPS_Research_Report_FA.pdf.b64",
+        "bytes": 1130366,
+        "sha256": "107df11374f69601ea1f7cced5b35f3c68d40172e7a6682260bd769f7c17e796",
+        "gzip_before_base64": false
+      }
+    ]
+  },
+  "not_pushed_to_github": [
+    {
+      "file": "raw/tx_parts/part_000.jsonl.gz",
+      "bytes": 5731884,
+      "sha256": "b864898a249113339c421be34f5df000ff7fe05fbb2d47c57c7529635f2dee5f",
+      "local_path": "/workspace/solana-intel/research/phase-01/02-CHIPS/raw/tx_parts/part_000.jsonl.gz",
+      "reason": "raw full-transaction archive part; all 6 parts total 35923353 bytes (~47.9 MB base64) would need >12 additional <3.5 MB commits via the text-only GitHub MCP; kept in local research cache only. Derived results are in processed/*.csv/json and summary.json."
+    },
+    {
+      "file": "raw/tx_parts/part_001.jsonl.gz",
+      "bytes": 7743843,
+      "sha256": "79f5f9658da724ee1d3c99703c2689ba4c1ee91af727b5f3b25d85a17055f89c",
+      "local_path": "/workspace/solana-intel/research/phase-01/02-CHIPS/raw/tx_parts/part_001.jsonl.gz",
+      "reason": "raw full-transaction archive part; all 6 parts total 35923353 bytes (~47.9 MB base64) would need >12 additional <3.5 MB commits via the text-only GitHub MCP; kept in local research cache only. Derived results are in processed/*.csv/json and summary.json."
+    },
+    {
+      "file": "raw/tx_parts/part_002.jsonl.gz",
+      "bytes": 8050242,
+      "sha256": "3e555a9afc25c2ca5a16276d258b881f415b40dfa1b2f40a1bf87fad547fd440",
+      "local_path": "/workspace/solana-intel/research/phase-01/02-CHIPS/raw/tx_parts/part_002.jsonl.gz",
+      "reason": "raw full-transaction archive part; all 6 parts total 35923353 bytes (~47.9 MB base64) would need >12 additional <3.5 MB commits via the text-only GitHub MCP; kept in local research cache only. Derived results are in processed/*.csv/json and summary.json."
+    },
+    {
+      "file": "raw/tx_parts/part_003.jsonl.gz",
+      "bytes": 4087566,
+      "sha256": "4f2b185c71bfab1665e474c48f6e961b6dc48cd08d17bc3223c41ab427416cd0",
+      "local_path": "/workspace/solana-intel/research/phase-01/02-CHIPS/raw/tx_parts/part_003.jsonl.gz",
+      "reason": "raw full-transaction archive part; all 6 parts total 35923353 bytes (~47.9 MB base64) would need >12 additional <3.5 MB commits via the text-only GitHub MCP; kept in local research cache only. Derived results are in processed/*.csv/json and summary.json."
+    },
+    {
+      "file": "raw/tx_parts/part_004.jsonl.gz",
+      "bytes": 7316740,
+      "sha256": "c5e154760f622aabb4f1b2d722fc7034f9acb1226a5ab3d75577e9909f9b855f",
+      "local_path": "/workspace/solana-intel/research/phase-01/02-CHIPS/raw/tx_parts/part_004.jsonl.gz",
+      "reason": "raw full-transaction archive part; all 6 parts total 35923353 bytes (~47.9 MB base64) would need >12 additional <3.5 MB commits via the text-only GitHub MCP; kept in local research cache only. Derived results are in processed/*.csv/json and summary.json."
+    },
+    {
+      "file": "raw/tx_parts/part_005.jsonl.gz",
+      "bytes": 2993078,
+      "sha256": "879b9648039462f75c3a6de59d3ced7fe951904ff7ca0dfd18f0a41d2b8864d0",
+      "local_path": "/workspace/solana-intel/research/phase-01/02-CHIPS/raw/tx_parts/part_005.jsonl.gz",
+      "reason": "raw full-transaction archive part; all 6 parts total 35923353 bytes (~47.9 MB base64) would need >12 additional <3.5 MB commits via the text-only GitHub MCP; kept in local research cache only. Derived results are in processed/*.csv/json and summary.json."
+    }
+  ]
+}

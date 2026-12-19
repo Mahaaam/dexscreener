@@ -1,0 +1,83 @@
+{
+  "init_boost": {
+    "signature": "sCVedZWYQ3Sg7YZhziYTJ44DmC68Vbsnw1gTnsVNT1pEYAcXdsgKa7HHjy6HEEjB1jAm1mqHdDHiRyYuRUK9tH1",
+    "slot": 483515267,
+    "block_time": 1797707801,
+    "utc": "2026-12-19T19:16:41Z",
+    "tehran": "2026-12-19T22:46:41+03:30",
+    "fee_payer": "9C4nRvhhVquCKATjDCx5FKvNS9PNgNqgyWy9AcoDjYv5",
+    "sol_lamports_event": 17584505803,
+    "sol_inflows": [
+      [
+        "A5w3FWbtQRjyz4E42CUMMWSRQUWgDnXroVBEyW7Ledb7",
+        "79.175270837"
+      ],
+      [
+        "3nux5AHJAPBfKGafDDGTMHh89zyqQQkB3f8MUWfZbken",
+        "17.585260278"
+      ],
+      [
+        "39azUYFWPz3VHgKCf3VChUwbpURdCHRxjWVowf5jUJjg",
+        "0.011868801"
+      ],
+      [
+        "q733wPfBJonY3HXtbY2mwtdkxhbxZicCSHLYUVD4Y6a",
+        "0.001068625"
+      ],
+      [
+        "852vFuzK1tMY4xPhsFAMTdUX4tUKUyb8VnhETnmaUagJ",
+        "0.00076735"
+      ],
+      [
+        "BEMpm7senuojqRFz6cg8Mqsb8hP3mPjX1NMm2Nyegw4g",
+        "0.00054075"
+      ]
+    ],
+    "sol_outflows": [
+      [
+        "GFxEJS3njhzXW3nBstugP2JaJpdjAB5t6F41QxzhDoMk",
+        "-96.774022166"
+      ],
+      [
+        "9C4nRvhhVquCKATjDCx5FKvNS9PNgNqgyWy9AcoDjYv5",
+        "-0.000809475"
+      ]
+    ],
+    "wsol_inflows": [
+      [
+        "8bVp3eR2XyDXftvk4sY38tNriosd9FiTjC8pPezG6T7d",
+        "17.584505803"
+      ],
+      [
+        "q733wPfBJonY3HXtbY2mwtdkxhbxZicCSHLYUVD4Y6a",
+        "79.174516362"
+      ]
+    ],
+    "wsol_outflows": [],
+    "sol_usd_rate": "59.76",
+    "boost_vault_owner": "8bVp3eR2XyDXftvk4sY38tNriosd9FiTjC8pPezG6T7d",
+    "boost_vault_wsol_account": "3nux5AHJAPBfKGafDDGTMHh89zyqQQkB3f8MUWfZbken",
+    "remaining_owner_sol_lamports": 0,
+    "remaining_owner_sol": "0",
+    "remaining_wsol_lamports": 0,
+    "remaining_wsol": "0",
+    "vault_fully_exhausted": true
+  },
+  "boost_buy_and_burn_count": 30,
+  "total_protocol_buyback_sol": "17.584506",
+  "total_protocol_buyback_usd": "1052.55",
+  "protocol_tokens_burned_raw": 82408207067629,
+  "protocol_tokens_burned": "82408207.067629",
+  "protocol_pct_of_initial_supply": "8.2408%",
+  "non_protocol_burns_raw": 277198303,
+  "non_protocol_burns_tokens": "277.198303",
+  "protocol_share_of_pumpswap_volume_pct": "1.49%",
+  "protocol_share_of_total_volume_pct": "0.80%",
+  "protocol_share_of_pumpswap_swaps_pct": "0.86%",
+  "pumpswap_volume_excluding_protocol_usd": "69612.89",
+  "pumpswap_volume_excluding_protocol_sol": "1163.494129",
+  "total_volume_excluding_protocol_usd": "130041.07",
+  "total_swaps_excluding_protocol": 5691,
+  "first_boost_utc": "2026-12-19T19:16:43Z",
+  "last_boost_utc": "2026-12-19T19:22:09Z"
+}

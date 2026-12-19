@@ -1,0 +1,82 @@
+{
+  "creator_wallet": "6fPQCxC9Q4hy2pHJCupRbKfvqnymwftsCzvQqw4UPr2o",
+  "fee_sharing_config": "4xTKE3E1zaW6QwzstcMZJuqbzbLqbJvzW4dUbY4twUXm",
+  "disclosed_treasury": "9m83NDPUrYXomrE2X3ipPugn1x15ZRprcKJzjtdtYjVj",
+  "counterparty_wallet": "8LjA1UsdMXqKT6Qkrzf3WQnS9JZ1U7QChZGMb9xF69fs",
+  "funding_source": "iGdFcQoyR2MwbXMHQskhmNsqddZ6rinsipHc4TNSdwu",
+  "funding_sol": "1.491509",
+  "initial_buy_tokens": "34612903.225805",
+  "initial_buy_pct_supply": "3.461290",
+  "time_to_full_exit_s": 29,
+  "remaining_chips_balance": "0",
+  "sweep_creator_fee_count": 37,
+  "sweep_creator_fee_sol": "6.950758",
+  "distribute_creator_fees_count": 3,
+  "distribute_creator_fees_sol": "8.174095",
+  "categories": [
+    {
+      "category": "creator_fee_revenue",
+      "amount_sol": "6.950758",
+      "amount_usd": "416.16",
+      "tx_count": 37,
+      "verification_level": "ONCHAIN_VERIFIED",
+      "notes": "37 SweepCreatorFee + 3 DistributeCreatorFees events routed via FeeSharingConfig 4xTKE3...; website claims claimedSol=0 (manual deposit of 0.505956 SOL to treasury 9m83ND...)."
+    },
+    {
+      "category": "gross_token_sale_proceeds",
+      "amount_sol": "4.239436",
+      "amount_usd": "253.48",
+      "tx_count": 2,
+      "verification_level": "ONCHAIN_VERIFIED",
+      "notes": "2 GMGN-routed SellV3 transactions on Pump.fun bonding curve 27-29s after creation (100% of 34.61M CHIPS dumped)."
+    },
+    {
+      "category": "token_acquisition_costs",
+      "amount_sol": "1.000860",
+      "amount_usd": "59.84",
+      "tx_count": 1,
+      "verification_level": "ONCHAIN_VERIFIED",
+      "notes": "Initial creator purchase in creation tx 34GT2zTgze... (SOL into bonding curve)."
+    },
+    {
+      "category": "network_and_trading_expenses",
+      "amount_sol": "0.096535",
+      "amount_usd": "5.77",
+      "tx_count": 6,
+      "verification_level": "ONCHAIN_VERIFIED",
+      "notes": "Creation rent/fees (0.027125 SOL) + FeeSharingConfig setup (0.004671 SOL) + sell fees (0.064698 SOL) + transfer fees."
+    },
+    {
+      "category": "liquidity_related_flows",
+      "amount_sol": "0.000000",
+      "amount_usd": "0.00",
+      "tx_count": 0,
+      "verification_level": "ONCHAIN_VERIFIED",
+      "notes": "Automatic Pump.fun migration; creator did not manually add/remove PumpSwap LP."
+    },
+    {
+      "category": "realized_pnl",
+      "amount_sol": "3.142082",
+      "amount_usd": "187.87",
+      "tx_count": 4,
+      "verification_level": "ONCHAIN_VERIFIED",
+      "notes": "Verified net profit from creator's own token buy & dump within 29 seconds (+3.1421 SOL / +$187.87, >304% ROI)."
+    },
+    {
+      "category": "unrealized_holdings",
+      "amount_sol": "0.000000",
+      "amount_usd": "0.00",
+      "tx_count": 0,
+      "verification_level": "ONCHAIN_VERIFIED",
+      "notes": "Creator holds 0 CHIPS at cutoff."
+    },
+    {
+      "category": "unattributed_transfers",
+      "amount_sol": "4.131183",
+      "amount_usd": "247.00",
+      "tx_count": 2,
+      "verification_level": "ONCHAIN_VERIFIED",
+      "notes": "Net outbound SOL to 8LjA1UsdMXqKT6Qkrzf3WQnS9JZ1U7QChZGMb9xF69fs (-4.638612 SOL out, +0.507428 SOL back). Excluded from revenue."
+    }
+  ]
+}

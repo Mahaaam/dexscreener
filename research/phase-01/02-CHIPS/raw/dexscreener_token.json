@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.0.0",
+  "pairs": [
+    {
+      "chainId": "solana",
+      "dexId": "pumpswap",
+      "url": "https://dexscreener.com/solana/q733wpfbjony3hxtby2mwtdkxhbxziccshlyuvd4y6a",
+      "pairAddress": "q733wPfBJonY3HXtbY2mwtdkxhbxZicCSHLYUVD4Y6a",
+      "baseToken": {
+        "address": "EyrxoJbqA8CB9mpMFJCG7jPPo3zwTTiXBSueZa8bpump",
+        "name": "CHIPS",
+        "symbol": "CHIPS"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.00000003512",
+      "priceUsd": "0.000002112",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 13,
+          "sells": 15
+        },
+        "h6": {
+          "buys": 1629,
+          "sells": 1556
+        },
+        "h24": {
+          "buys": 1629,
+          "sells": 1556
+        }
+      },
+      "volume": {
+        "h24": 64302.14,
+        "h6": 64302.14,
+        "h1": 347.17
+      },
+      "priceChange": {
+        "h1": -26.61,
+        "h6": -93.22,
+        "h24": -93.22
+      },
+      "liquidity": {
+        "base": 710970754,
+        "quote": 7.4052,
+        "usd": 1947.48
+      },
+      "fdv": 2113,
+      "marketCap": 2113,
+      "pairCreatedAt": 1797707801000,
+      "info": {
+        "imageUrl": "https://cdn.dexscreener.com/cms/images/E7zx6D3o-UVXe3z2?width=800&height=800&quality=95&format=auto",
+        "header": "https://cdn.dexscreener.com/cms/images/20WxL12T1MlDuPH6?width=1500&height=500&quality=95&format=auto",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/EyrxoJbqA8CB9mpMFJCG7jPPo3zwTTiXBSueZa8bpump?timestamp=1797718500000",
+        "websites": [
+          {
+            "url": "https://weshipchips.fun/",
+            "label": "Website"
+          }
+        ],
+        "socials": [
+          {
+            "url": "https://x.com/WeShipChips",
+            "type": "twitter"
+          }
+        ]
+      }
+    },
+    {
+      "chainId": "solana",
+      "dexId": "meteora",
+      "url": "https://dexscreener.com/solana/27mgsbzmdr3a6gx6vgnovlgbd7s4ciuew4yij1qsv4xf",
+      "pairAddress": "27MGSbZMDr3A6GX6vgNoVLGBD7S4ciUeW4yiJ1Qsv4xF",
+      "labels": [
+        "DYN2"
+      ],
+      "baseToken": {
+        "address": "EyrxoJbqA8CB9mpMFJCG7jPPo3zwTTiXBSueZa8bpump",
+        "name": "CHIPS",
+        "symbol": "CHIPS"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.00000003861",
+      "priceUsd": "0.000002322",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 0,
+          "sells": 4
+        },
+        "h6": {
+          "buys": 9,
+          "sells": 32
+        },
+        "h24": {
+          "buys": 9,
+          "sells": 32
+        }
+      },
+      "volume": {
+        "h24": 0.62,
+        "h6": 0.62,
+        "h1": 0.03
+      },
+      "priceChange": {
+        "h1": -30.45,
+        "h6": -90.93,
+        "h24": -90.93
+      },
+      "liquidity": {
+        "base": 85971,
+        "quote": 0.003223,
+        "usd": 0.39
+      },
+      "fdv": 2315,
+      "marketCap": 2315,
+      "pairCreatedAt": 1797707823000,
+      "info": {
+        "imageUrl": "https://cdn.dexscreener.com/cms/images/E7zx6D3o-UVXe3z2?width=800&height=800&quality=95&format=auto",
+        "header": "https://cdn.dexscreener.com/cms/images/20WxL12T1MlDuPH6?width=1500&height=500&quality=95&format=auto",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/EyrxoJbqA8CB9mpMFJCG7jPPo3zwTTiXBSueZa8bpump?timestamp=1797718500000",
+        "websites": [
+          {
+            "url": "https://weshipchips.fun/",
+            "label": "Website"
+          }
+        ],
+        "socials": [
+          {
+            "url": "https://x.com/WeShipChips",
+            "type": "twitter"
+          }
+        ]
+      }
+    },
+    {
+      "chainId": "solana",
+      "dexId": "pumpfun",
+      "url": "https://dexscreener.com/solana/gfxejs3njhzxw3nbstugp2jajpdjab5t6f41qxzhdomk",
+      "pairAddress": "GFxEJS3njhzXW3nBstugP2JaJpdjAB5t6F41QxzhDoMk",
+      "baseToken": {
+        "address": "EyrxoJbqA8CB9mpMFJCG7jPPo3zwTTiXBSueZa8bpump",
+        "name": "CHIPS",
+        "symbol": "CHIPS"
+      },
+      "quoteToken": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "priceNative": "0.0000004108",
+      "priceUsd": "0.00002457",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h6": {
+          "buys": 1250,
+          "sells": 884
+        },
+        "h24": {
+          "buys": 1250,
+          "sells": 884
+        }
+      },
+      "volume": {
+        "h24": 56456.46,
+        "h6": 56456.46
+      },
+      "priceChange": {
+        "h6": 1277,
+        "h24": 1277
+      },
+      "fdv": 24570.63,
+      "marketCap": 24570.63,
+      "pairCreatedAt": 1797707444000,
+      "info": {
+        "imageUrl": "https://cdn.dexscreener.com/cms/images/E7zx6D3o-UVXe3z2?width=800&height=800&quality=95&format=auto",
+        "header": "https://cdn.dexscreener.com/cms/images/20WxL12T1MlDuPH6?width=1500&height=500&quality=95&format=auto",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/EyrxoJbqA8CB9mpMFJCG7jPPo3zwTTiXBSueZa8bpump?timestamp=1797718500000",
+        "websites": [
+          {
+            "url": "https://weshipchips.fun/",
+            "label": "Website"
+          }
+        ],
+        "socials": [
+          {
+            "url": "https://x.com/WeShipChips",
+            "type": "twitter"
+          }
+        ]
+      }
+    }
+  ]
+}
