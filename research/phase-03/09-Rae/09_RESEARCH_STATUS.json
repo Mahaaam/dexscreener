@@ -1,0 +1,60 @@
+{
+  "bot_id": "GROK-09-Rae",
+  "token": "Rae",
+  "token_name": "The Inucorn",
+  "mint": "3Nyqcq8BUQ4qLp4aHG1b7b7qtHpfHrnpsSG3jmgKpump",
+  "bonding_curve": "4BLanCSJ8Hpz8y2PuNbLkzDAbJ3exrfHkrBR4VP1msfD",
+  "branch": "phase-03/09-Rae",
+  "commit_sha": "HEAD_OF_THIS_COMMIT",
+  "status": "COMPLETED",
+  "start_time_utc": "2026-12-20T22:20:32Z",
+  "end_time_utc": "2026-12-20T22:35:11Z",
+  "duration_sec": 879,
+  "api_calls": {
+    "solana_public_rpc": 138,
+    "dexscreener_public_api": 1,
+    "geckoterminal_public_api": 3,
+    "metadata_http_fetch": 1,
+    "total": 143,
+    "rpc_transient_errors_retried": 26
+  },
+  "credits_used": 0,
+  "cost_usd": 0.0,
+  "coverage_limitations": [
+    "Phase 02 Hour-1 trade/transfer CSVs have VERIFIED_PARTIAL status (RPC sig cache had 0/3267 Birdeye trade sig overlap).",
+    "Solana public RPC getTokenLargestAccounts returned HTTP 403; mitigated by reconstructing Top-25 Hour-1 holders from Phase 02 CSVs and querying live t+26.6h balances of Top-12 via getTokenAccountsByOwner (11/12 exited to 0.00).",
+    "Post-Hour-1 windows (3h, 6h, 12h, 24h) rely on aggregated GeckoTerminal OHLCV + live DexScreener & BondingCurve RPC state rather than full post-1h tx extraction.",
+    "Token age is ~26.6 hours at investigation time; 3d and 7d lifecycle windows are RIGHT_CENSORED."
+  ],
+  "key_metrics": {
+    "h1_trades": 3267,
+    "h1_unique_traders": 847,
+    "h1_volume_sol": 1500.875808,
+    "h1_volume_usd": 89805.23,
+    "h1_net_sol_inflow": 8.070153,
+    "peak_curve_net_sol": 56.4034,
+    "live_curve_rsol_26h": 1.656257,
+    "migrated": false,
+    "failed_txs_h1": 39702,
+    "failed_txs_min0": 15154,
+    "deployer_wallet": "4HXb7ivgvjbHC3TBesmmD9LovH8tmTv9DZsq12GMvEpU",
+    "create_event_creator": "AEJUsGevvBKxwZPW2cUiBCLqYXtpukebPoH2WiFi7zZ3",
+    "launch_bundle_wallets": 8,
+    "launch_bundle_net_extraction_sol": 18.382731,
+    "launch_bundle_net_extraction_usd": 1099.93,
+    "ath_price_usd": 1.3942e-05,
+    "live_price_usd_26h": 1.879e-06,
+    "drawdown_from_ath_pct": -86.52
+  },
+  "deliverables": [
+    "01_ownership_network.csv",
+    "02_coordinated_wallets.csv",
+    "03_transaction_patterns.csv",
+    "04_capital_flow.csv",
+    "05_external_traders.csv",
+    "06_token_lifecycle.csv",
+    "07_evidence.csv",
+    "08_FINAL_REPORT.fa.md",
+    "09_RESEARCH_STATUS.json"
+  ]
+}
