@@ -1,0 +1,19 @@
+token,bot_id,network_name,wallet_count,creator_link,supply_share_pct,vol_share_pct,net_cashflow_sol,net_cashflow_usd,evidence_summary,confidence_level
+SixM,GROK-01,NET_CREATOR_COLLECTOR_22,22,DIRECT_CREATOR,39.64,2.57,212.4446,12649.69,Slot 483511849 simultaneous sweep of 242.77 SOL from Creator + 21 BC buyers to AmhNVheF->DpqgzCvd,ESTABLISHED
+SixM,GROK-01,H1_SYNC_CLIQUE_5,5,UNKNOWN,0.0,1.2,0.0,0.0,24-25 exact-slot Hour-1 co-trades; no creator link observed,HIGH_CONFIDENCE
+Rattle Client,GROK-02,CREATOR_STREAMFLOW_LOCK,1,DIRECT_CREATOR,1.0,0.0,254.4958,15277.93,0 RATTLE sold; 9.95M locked 360d in Streamflow; 256.50 SOL creator fees + 2 buybacks,ESTABLISHED
+Rattle Client,GROK-02,CLUSTER_A_CTMMLQTA,4,INDEPENDENT_OF_CREATOR,9.46,4.2,0.0,0.0,7 same-slot trades + shared funder CtmmLqTA; exited 100%,ESTABLISHED
+Rattle Client,GROK-02,ROUNDTRIP_C9PBHC1U,3,INDEPENDENT_OF_CREATOR,6.64,0.8,0.2866,16.63,36.13M split in slot 483188888 & exact return 77s later in slot 483189246 (holder masking),ESTABLISHED
+RatX,GROK-03,CREATOR_MIN10_DUMP,1,DIRECT_CREATOR,3.42,1.16,27.9392,1671.88,Funded by 6LY1Jz; dumped 34.20M at t=634s (-74% crash in 3s); swept 20.16 SOL to GLY6v7 + 13.07 SOL fees,ESTABLISHED
+RatX,GROK-03,ATOMIC_4W_CLUSTER_2YRK,4,UNKNOWN,2.1,4.05,0.0,0.0,3-signer atomic 4-wallet cluster 2Yrk3qhA + slot-0 consecutive-index snipers,ESTABLISHED
+BarkLM,GROK-04,SERIAL_DEPLOYER_6JVN,1,DIRECT_CREATOR,22.59,2.38,12.6956,760.94,"Bought 225.89M at t+0s for 8.00 SOL, dumped 100% by t+13s for 20.70 SOL",ESTABLISHED
+BarkLM,GROK-04,FLASHX_TWIN_GXZSY5_DEVA1R,2,INDEPENDENT_OF_CREATOR,0.0,0.75,-2.2847,-136.67,148/148 exact BarkLM slots (217=217 trades) + 46 exact non-BarkLM slots 98m prior; 0 shared sigs with creator,ESTABLISHED
+CHIPS,GROK-05,SYNDICATE_HUB_8LJA1U_6W,6,DIRECT_CREATOR,35.43,4.2,40.82,2443.62,Hub 8LjA1U funded 4 Block-0 snipers exact 4.620489 SOL in slot 483511724; swept 53.01 SOL in slot 483514585 -> CEX 60.82 SOL,ESTABLISHED
+RUCKUS,GROK-06,CREATOR_SYBIL_HOP2_16W,16,DIRECT_CREATOR,24.51,14.5,26.1609,1565.47,Creator funded 6 Slot-0 Sybils exact 1.425744 SOL -> split 84.72M to 8 Hop-2 -> swept 32.21 SOL back to Creator (11.2x Phase 01 est),ESTABLISHED
+SANTARALLY,GROK-07,MASTER_CTRL_DJOD_3W,3,DIRECT_CREATOR,78.95,47.77,73.8145,4418.04,"DjoDYTgj funded & swept Creator (53.32%), CekgnQ8 (25.63%), and AM3yzg4 (20.41% vol); co-dumped slot 483517317",ESTABLISHED
+SANTARALLY,GROK-07,COMMERCIAL_HUB_GNSB_72W,72,UNKNOWN,0.0,12.0,-7.33,-438.7,"72 mid-size 0.95 SOL wallets funded by 3,000-SOL commercial hub GNsBncjnhR (6/6 RPC verified)",ESTABLISHED
+CATILITY,GROK-08,TREASURY_MM2Z_583W,583,DIRECT_CREATOR,78.06,90.79,-7.6648,-459.12,"mM2zHVeg staged 3,436 SOL across 4 sub-hubs (Top-5 + 6 wash + 572 micro); single-slot 78.06% dump (483522255) & sweep (483522265)",ESTABLISHED
+Rae,GROK-09,LAUNCH_BUNDLE_8W,8,DIRECT_CREATOR,16.6,2.8,18.3827,1099.93,Deployer + 3 slot-0 2.10 SOL buyers (shared jjVSfX6a bundler fee + moon7fwy tip) split 40% to 4 co-init wallets; 100% exit by t=71s,ESTABLISHED
+AppuBot,GROK-10,CREATOR_DIRECT_3W,3,DIRECT_CREATOR,5.18,1.08,4.4501,266.54,Creator EjKCuGso transferred 30.04M (3.00%) to Co6bAY91 + swept 3.92 SOL fees to DeFJPXPA; Wave-2 ignition slot 483534320,ESTABLISHED
+AppuBot,GROK-10,PRIV_CLUSTERS_3JD7_6SIU,6,UNKNOWN,11.38,2.43,0.0,0.0,Two independent 3-wallet private clusters (NET_3JD7_PRIV_3W 4.45% + NET_6SIU_SPLIT_3W 6.93%),ESTABLISHED
+ALL_10_TOKENS,CROSS_TOKEN,ARU4N5M_ROUTER_PROVF4PM,1,PROTOCOL_ROUTER,0.0,0.0,0.0,0.0,ARu4n5mFdZogZAravu7CcizaojWnS6oqka37gdLT5SZn (CROSS_TOKEN_BOT_SUSPECTED) independently proven across GROK-02/03/09/10 as OKX/Titan public DEX swap router (proVF4pM) intermediate relay,ESTABLISHED
