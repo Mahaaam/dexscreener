@@ -1,0 +1,61 @@
+{
+  "bot_id": "GROK-10-AppuBot",
+  "token": "AppuBot",
+  "mint": "BeqyLFDFbW9yxUig6NwHfdzaXux44wHMupuqgFZopump",
+  "branch": "phase-03/10-AppuBot",
+  "commit_sha": "d8f035d41cd15370527dd7f037b7f8a9446f172b",
+  "status": "COMPLETED",
+  "start_time_utc": "2026-12-20T22:20:29Z",
+  "end_time_utc": "2026-12-20T22:38:52Z",
+  "duration_sec": 1103,
+  "api_calls": {
+    "dexscreener_public_api": 2,
+    "geckoterminal_public_api": 5,
+    "solana_public_rpc_total": 815,
+    "total": 822
+  },
+  "credits_used": 0,
+  "cost_usd": 0.0,
+  "coverage_limitations": [
+    "Phase 02 Birdeye trades.csv has VERIFIED_PARTIAL coverage with empty per-trade fee columns; compensated via direct RPC trace of 38 SweepCreatorFee transactions (3.918183 SOL).",
+    "Free public Solana RPC (publicnode.com) returns HTTP 403 for getTokenLargestAccounts and getTokenAccountsByOwner; post-Hour-1 balances are verified for Bonding Curve, Creator (20.71M), and Co6bAY91 (31.09M), and marked UNKNOWN_RPC_403 for other top holders.",
+    "Token age is ~26.9 hours as of analysis; 3d and 7d lifecycle windows are RIGHT_CENSORED.",
+    "Post-Hour-1 market metrics rely on GeckoTerminal 1h/5m OHLCV and live bonding curve RPC state, plus full tx histories for Creator (200 txs) and Co6bAY91 (38 txs)."
+  ],
+  "key_metrics": {
+    "h1_trades": 722,
+    "h1_unique_traders": 197,
+    "h1_volume_sol": 333.379692,
+    "h1_volume_usd": 19967.86,
+    "h1_net_sol_inflow_curve": 35.27449,
+    "h1_price_change_pct": 351.17,
+    "creator_direct_volume_share_h1_pct": 1.081,
+    "coordinated_financial_volume_share_h1_pct": 3.5067,
+    "coordinated_behavioral_volume_share_h1_pct": 6.2227,
+    "public_bot_volume_share_h1_pct": 56.5759,
+    "creator_fees_swept_count": 38,
+    "creator_fees_swept_sol": 3.918183,
+    "creator_fees_swept_usd": 234.68,
+    "creator_w2_realized_pnl_sol": 0.531874,
+    "creator_plus_co6b_post_h1_tokens": 51798194.44,
+    "ath_usd": 1.327e-05,
+    "ath_time_utc": "2026-12-19T20:35:00Z",
+    "current_price_usd": 2.039e-06,
+    "current_fdv_usd": 2039.76,
+    "drawdown_from_ath_pct": -84.64,
+    "migration_status": "NOT_MIGRATED",
+    "live_curve_real_sol": 2.998295,
+    "gecko_23h_cum_vol_usd": 93153.92
+  },
+  "deliverables": [
+    "research/phase-03/10-AppuBot/01_ownership_network.csv",
+    "research/phase-03/10-AppuBot/02_coordinated_wallets.csv",
+    "research/phase-03/10-AppuBot/03_transaction_patterns.csv",
+    "research/phase-03/10-AppuBot/04_capital_flow.csv",
+    "research/phase-03/10-AppuBot/05_external_traders.csv",
+    "research/phase-03/10-AppuBot/06_token_lifecycle.csv",
+    "research/phase-03/10-AppuBot/07_evidence.csv",
+    "research/phase-03/10-AppuBot/08_FINAL_REPORT.fa.md",
+    "research/phase-03/10-AppuBot/09_RESEARCH_STATUS.json"
+  ]
+}
