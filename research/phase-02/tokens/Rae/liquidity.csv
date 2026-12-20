@@ -1,0 +1,3 @@
+﻿signature,event_index,slot,block_time_utc,tehran_time,seconds_since_creation,protocol,pool,wallet,action,token_amount,token_raw,sol_amount,lp_raw,in_first_window,source
+4qNWigsKWzGS4QqjqUHCe182cksJhtBySNG3X7wQtmqagg5W2XidvWbGNaJpynJMTdSttMhVywgvSWgSXfWh2Rwc,cpi:0.14,483523284,2026-12-19T19:45:45+00:00,2026-12-19T23:15:45+03:30,0,Pump.fun,4BLanCSJ8Hpz8y2PuNbLkzDAbJ3exrfHkrBR4VP1msfD,4HXb7ivgvjbHC3TBesmmD9LovH8tmTv9DZsq12GMvEpU,create_bonding_curve,,,,,True,rpc_cache
+4qNWigsKWzGS4QqjqUHCe182cksJhtBySNG3X7wQtmqagg5W2XidvWbGNaJpynJMTdSttMhVywgvSWgSXfWh2Rwc,0.14,483523284,2026-12-19T19:45:45+00:00,2026-12-19T23:15:45+03:30,0,pump_dot_fun,4BLanCSJ8Hpz8y2PuNbLkzDAbJ3exrfHkrBR4VP1msfD,4HXb7ivgvjbHC3TBesmmD9LovH8tmTv9DZsq12GMvEpU,add,,,,,True,birdeye

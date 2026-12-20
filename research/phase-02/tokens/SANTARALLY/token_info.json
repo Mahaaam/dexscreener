@@ -1,0 +1,17 @@
+{
+  "mint": "HJBYhpWYxmSQHQjySRvZFDwpN98F9RQPn9tdBQmmpump",
+  "name": "Santa Claus Rally",
+  "symbol": "SANTARALLY",
+  "uri": "https://ipfs.io/ipfs/bafkreigtootqjsir3gzqh5lmty3qay3onuazc6tsxljtzbjdtrrm22pssa",
+  "creator": "ZXezTa6K1KEtbZwodqu6ScPWraVVdu1Y1AjotR5se5p",
+  "bonding_curve": "2tM6b7DDVhrmvdkXjAco3nkJxDtRPbR8Lq1ZCbR9bFd7",
+  "creation_signature": "66P9Y8k8Bd66H2Fjc4dGictLeegmaYDJPCAgD6difpZPVvZS73Bw6Sd7zWVoLfUu4YTSHgeX4vjWbrA3nDwFopva",
+  "creation_slot": 483513423,
+  "creation_block_time": 1797707400,
+  "creation_utc": "2026-12-19T19:10:00+00:00",
+  "creation_tehran": "2026-12-19T22:40:00+03:30",
+  "decimals": 6,
+  "window_start_utc": "2026-12-19T19:10:00+00:00",
+  "window_end_exclusive_utc": "2026-12-19T20:10:00+00:00",
+  "source": "helius"
+}

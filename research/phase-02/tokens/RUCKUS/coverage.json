@@ -1,0 +1,852 @@
+{
+  "mint": "9uNx3spzxySEvdqaBcVjuB46weTAruskQUKVkxyXpump",
+  "window_seconds": 3600,
+  "start_utc": "2026-12-19T18:25:58+00:00",
+  "end_exclusive_utc": "2026-12-19T19:25:58+00:00",
+  "creation": {
+    "name": "Ruckus",
+    "symbol": "RUCKUS",
+    "mint": "9uNx3spzxySEvdqaBcVjuB46weTAruskQUKVkxyXpump",
+    "bonding_curve": "87sgSNfLUsou7tAsY6AXtRXtZNypBvttr5Za3pNcENqv",
+    "creator": "EArQZbNCTQ8JDHNbCsoFVJK9qESqeiHguGtTSuT8kAXR",
+    "user": "EArQZbNCTQ8JDHNbCsoFVJK9qESqeiHguGtTSuT8kAXR",
+    "signature": "4GovXCdHJNbfUxxpUMzv9kpU6DcbL1cvzPL9g7d4JmDYv9v1RXqaa62ZxKGydCQcesWQt5mNfocqmwdzPa8U1PRx",
+    "slot": 483501240,
+    "block_time": 1797704758,
+    "source": "helius"
+  },
+  "counts": {
+    "trades": 1093,
+    "buys": 633,
+    "sells": 460,
+    "transfers": 1148,
+    "wallets": 313,
+    "unique_trader_wallets": 298,
+    "transfer_participant_wallets": 311,
+    "failed": 8244,
+    "unique_signatures": 9351,
+    "creator_activity": 21,
+    "supplemented_trades": 0,
+    "trade_signatures_in_rpc_sig_cache": 0,
+    "rpc_cache_failed_signatures": 0,
+    "failed_cache_match": false
+  },
+  "volume_sol": "530.658012990",
+  "volume_usd": "31661.01228471",
+  "coverage": {
+    "token_info": "VERIFIED_COMPLETE",
+    "trades": "VERIFIED_PARTIAL",
+    "transfers": "VERIFIED_PARTIAL",
+    "wallets": "VERIFIED_PARTIAL",
+    "creator": "VERIFIED_PARTIAL",
+    "liquidity": "VERIFIED_PARTIAL",
+    "minute_analysis": "VERIFIED_PARTIAL",
+    "failed_transactions": "VERIFIED_PARTIAL"
+  },
+  "trade_coverage_reason": "Some Birdeye trade signatures are absent from the RPC signature cache.",
+  "trade_fetch": {
+    "pages": 11,
+    "splits": 0,
+    "incomplete": false,
+    "notes": [],
+    "windows": [
+      [
+        1797704758,
+        1797708358
+      ]
+    ]
+  },
+  "transfer_fetch": {
+    "pages": 18,
+    "total_calls": 36,
+    "api_total": 1148,
+    "incomplete": false,
+    "notes": [],
+    "method": "time_split_no_cursor",
+    "cursor_issue": "live cursor pages overlapped the previous page instead of advancing by a full page"
+  },
+  "failed_fetch": {
+    "status": "VERIFIED_PARTIAL",
+    "pages": 10,
+    "count": 8244,
+    "addresses": [
+      "87sgSNfLUsou7tAsY6AXtRXtZNypBvttr5Za3pNcENqv"
+    ],
+    "reason": "Helius failed-signature paging finished, but no independent RPC signature cache confirmed the set."
+  },
+  "creator_gap": {
+    "creation_signature_in_birdeye_trades": true,
+    "boundary_probe": null,
+    "reason": "present"
+  },
+  "supplemented_creator_trades": [],
+  "transfer_total_match": true,
+  "non_trade_birdeye_events": [
+    {
+      "signature": "4GovXCdHJNbfUxxpUMzv9kpU6DcbL1cvzPL9g7d4JmDYv9v1RXqaa62ZxKGydCQcesWQt5mNfocqmwdzPa8U1PRx",
+      "tx_type": "add",
+      "owner": "EArQZbNCTQ8JDHNbCsoFVJK9qESqeiHguGtTSuT8kAXR",
+      "block_unix_time": 1797704758
+    }
+  ],
+  "gecko_error": null,
+  "gecko_legacy_creation_relative": {
+    "mismatch_count": 51,
+    "mismatches": [
+      {
+        "minute": 1,
+        "birdeye_usd": "731.99067677",
+        "gecko_volume": "1676.9474520995805",
+        "rel": "0.5634981430971321057001826891"
+      },
+      {
+        "minute": 2,
+        "birdeye_usd": "153.79585518",
+        "gecko_volume": "733.3296225681834",
+        "rel": "0.7902773180750646759953579199"
+      },
+      {
+        "minute": 3,
+        "birdeye_usd": "264.52261306",
+        "gecko_volume": "154.12289232470258",
+        "rel": "0.7163096868355533881722371206"
+      },
+      {
+        "minute": 4,
+        "birdeye_usd": "95.03925755",
+        "gecko_volume": "265.08492728196643",
+        "rel": "0.6414761920850055657362846742"
+      },
+      {
+        "minute": 5,
+        "birdeye_usd": "598.38098984",
+        "gecko_volume": "95.1750978893896",
+        "rel": "5.287159174088007675175119485"
+      },
+      {
+        "minute": 7,
+        "birdeye_usd": "232.25131363",
+        "gecko_volume": "664.5782898369198",
+        "rel": "0.6505282866116617849287359751"
+      },
+      {
+        "minute": 8,
+        "birdeye_usd": "400.73074176",
+        "gecko_volume": "232.72835942914097",
+        "rel": "0.7218818658067792498045711746"
+      },
+      {
+        "minute": 9,
+        "birdeye_usd": "739.09142233",
+        "gecko_volume": "401.4164689874229",
+        "rel": "0.8412085189089664969953436627"
+      },
+      {
+        "minute": 11,
+        "birdeye_usd": "359.35680615",
+        "gecko_volume": "591.5709151994748",
+        "rel": "0.3925380763034527242384525083"
+      },
+      {
+        "minute": 13,
+        "birdeye_usd": "2258.85834831",
+        "gecko_volume": "965.0734849254904",
+        "rel": "1.340607615475414016981335787"
+      },
+      {
+        "minute": 14,
+        "birdeye_usd": "1984.58842541",
+        "gecko_volume": "1586.73606186049",
+        "rel": "0.2507363216305915307486619816"
+      },
+      {
+        "minute": 15,
+        "birdeye_usd": "1053.32359767",
+        "gecko_volume": "2052.962342156402",
+        "rel": "0.4869250272931922839339106301"
+      },
+      {
+        "minute": 16,
+        "birdeye_usd": "516.05317827",
+        "gecko_volume": "990.7795258109436",
+        "rel": "0.4791442850541189863191677830"
+      },
+      {
+        "minute": 17,
+        "birdeye_usd": "359.74523137",
+        "gecko_volume": "517.0213091224035",
+        "rel": "0.3041965098486275011669654870"
+      },
+      {
+        "minute": 18,
+        "birdeye_usd": "279.64950914",
+        "gecko_volume": "379.6396464201142",
+        "rel": "0.2633817047902942302221759308"
+      },
+      {
+        "minute": 19,
+        "birdeye_usd": "437.70731512",
+        "gecko_volume": "260.82707424941395",
+        "rel": "0.6781513820204325687153356339"
+      },
+      {
+        "minute": 20,
+        "birdeye_usd": "1602.10865200",
+        "gecko_volume": "455.61121534977906",
+        "rel": "2.516394237069074186790072926"
+      },
+      {
+        "minute": 21,
+        "birdeye_usd": "275.83854235",
+        "gecko_volume": "1587.6652362565699",
+        "rel": "0.8262615216036487329299336028"
+      },
+      {
+        "minute": 22,
+        "birdeye_usd": "457.84737994",
+        "gecko_volume": "304.98075785366177",
+        "rel": "0.5012336619600370883321437552"
+      },
+      {
+        "minute": 23,
+        "birdeye_usd": "605.81251084",
+        "gecko_volume": "448.75012380980996",
+        "rel": "0.3499996516920327085086081637"
+      }
+    ],
+    "note": "Legacy alignment of creation-relative minutes to floored UTC Gecko candles. Not the primary volume check."
+  },
+  "gecko_minute_mismatches": [
+    {
+      "minute": 1,
+      "birdeye_usd": "731.99067677",
+      "gecko_volume": "1676.9474520995805",
+      "rel": "0.5634981430971321057001826891"
+    },
+    {
+      "minute": 2,
+      "birdeye_usd": "153.79585518",
+      "gecko_volume": "733.3296225681834",
+      "rel": "0.7902773180750646759953579199"
+    },
+    {
+      "minute": 3,
+      "birdeye_usd": "264.52261306",
+      "gecko_volume": "154.12289232470258",
+      "rel": "0.7163096868355533881722371206"
+    },
+    {
+      "minute": 4,
+      "birdeye_usd": "95.03925755",
+      "gecko_volume": "265.08492728196643",
+      "rel": "0.6414761920850055657362846742"
+    },
+    {
+      "minute": 5,
+      "birdeye_usd": "598.38098984",
+      "gecko_volume": "95.1750978893896",
+      "rel": "5.287159174088007675175119485"
+    },
+    {
+      "minute": 7,
+      "birdeye_usd": "232.25131363",
+      "gecko_volume": "664.5782898369198",
+      "rel": "0.6505282866116617849287359751"
+    },
+    {
+      "minute": 8,
+      "birdeye_usd": "400.73074176",
+      "gecko_volume": "232.72835942914097",
+      "rel": "0.7218818658067792498045711746"
+    },
+    {
+      "minute": 9,
+      "birdeye_usd": "739.09142233",
+      "gecko_volume": "401.4164689874229",
+      "rel": "0.8412085189089664969953436627"
+    },
+    {
+      "minute": 11,
+      "birdeye_usd": "359.35680615",
+      "gecko_volume": "591.5709151994748",
+      "rel": "0.3925380763034527242384525083"
+    },
+    {
+      "minute": 13,
+      "birdeye_usd": "2258.85834831",
+      "gecko_volume": "965.0734849254904",
+      "rel": "1.340607615475414016981335787"
+    },
+    {
+      "minute": 14,
+      "birdeye_usd": "1984.58842541",
+      "gecko_volume": "1586.73606186049",
+      "rel": "0.2507363216305915307486619816"
+    },
+    {
+      "minute": 15,
+      "birdeye_usd": "1053.32359767",
+      "gecko_volume": "2052.962342156402",
+      "rel": "0.4869250272931922839339106301"
+    },
+    {
+      "minute": 16,
+      "birdeye_usd": "516.05317827",
+      "gecko_volume": "990.7795258109436",
+      "rel": "0.4791442850541189863191677830"
+    },
+    {
+      "minute": 17,
+      "birdeye_usd": "359.74523137",
+      "gecko_volume": "517.0213091224035",
+      "rel": "0.3041965098486275011669654870"
+    },
+    {
+      "minute": 18,
+      "birdeye_usd": "279.64950914",
+      "gecko_volume": "379.6396464201142",
+      "rel": "0.2633817047902942302221759308"
+    },
+    {
+      "minute": 19,
+      "birdeye_usd": "437.70731512",
+      "gecko_volume": "260.82707424941395",
+      "rel": "0.6781513820204325687153356339"
+    },
+    {
+      "minute": 20,
+      "birdeye_usd": "1602.10865200",
+      "gecko_volume": "455.61121534977906",
+      "rel": "2.516394237069074186790072926"
+    },
+    {
+      "minute": 21,
+      "birdeye_usd": "275.83854235",
+      "gecko_volume": "1587.6652362565699",
+      "rel": "0.8262615216036487329299336028"
+    },
+    {
+      "minute": 22,
+      "birdeye_usd": "457.84737994",
+      "gecko_volume": "304.98075785366177",
+      "rel": "0.5012336619600370883321437552"
+    },
+    {
+      "minute": 23,
+      "birdeye_usd": "605.81251084",
+      "gecko_volume": "448.75012380980996",
+      "rel": "0.3499996516920327085086081637"
+    }
+  ],
+  "gecko_mismatch_count": 51,
+  "gecko_creation_relative_mismatch_count": 51,
+  "gecko_utc_comparison": {
+    "error": null,
+    "rows": [
+      {
+        "utc_minute": "2026-12-19T18:25:00+00:00",
+        "birdeye_usd": "1486.02994724",
+        "gecko_volume": null,
+        "partial_window_minute": true,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T18:26:00+00:00",
+        "birdeye_usd": "1674.08512049",
+        "gecko_volume": "1676.9474520995805",
+        "partial_window_minute": false,
+        "rel": "0.001706870186061458658894761191"
+      },
+      {
+        "utc_minute": "2026-12-19T18:27:00+00:00",
+        "birdeye_usd": "731.99067677",
+        "gecko_volume": "733.3296225681834",
+        "partial_window_minute": false,
+        "rel": "0.001825844418358959336441183694"
+      },
+      {
+        "utc_minute": "2026-12-19T18:28:00+00:00",
+        "birdeye_usd": "153.79585518",
+        "gecko_volume": "154.12289232470258",
+        "partial_window_minute": false,
+        "rel": "0.002121924522501080715372451219"
+      },
+      {
+        "utc_minute": "2026-12-19T18:29:00+00:00",
+        "birdeye_usd": "264.52261306",
+        "gecko_volume": "265.08492728196643",
+        "partial_window_minute": false,
+        "rel": "0.002121260637985296352997707768"
+      },
+      {
+        "utc_minute": "2026-12-19T18:30:00+00:00",
+        "birdeye_usd": "95.03925755",
+        "gecko_volume": "95.1750978893896",
+        "partial_window_minute": false,
+        "rel": "0.001427267661415706101361259624"
+      },
+      {
+        "utc_minute": "2026-12-19T18:31:00+00:00",
+        "birdeye_usd": "598.38098984",
+        "gecko_volume": "599.5784277169031",
+        "partial_window_minute": false,
+        "rel": "0.001997133021384288640954116887"
+      },
+      {
+        "utc_minute": "2026-12-19T18:32:00+00:00",
+        "birdeye_usd": "663.37166132",
+        "gecko_volume": "664.5782898369198",
+        "partial_window_minute": false,
+        "rel": "0.001815630355929763160892747433"
+      },
+      {
+        "utc_minute": "2026-12-19T18:33:00+00:00",
+        "birdeye_usd": "232.25131363",
+        "gecko_volume": "232.72835942914097",
+        "partial_window_minute": false,
+        "rel": "0.002049796596818346062151695304"
+      },
+      {
+        "utc_minute": "2026-12-19T18:34:00+00:00",
+        "birdeye_usd": "400.73074176",
+        "gecko_volume": "401.4164689874229",
+        "partial_window_minute": false,
+        "rel": "0.001708268794134565185093862803"
+      },
+      {
+        "utc_minute": "2026-12-19T18:35:00+00:00",
+        "birdeye_usd": "739.09142233",
+        "gecko_volume": "740.4963529483304",
+        "partial_window_minute": false,
+        "rel": "0.001897282292798046794912382180"
+      },
+      {
+        "utc_minute": "2026-12-19T18:36:00+00:00",
+        "birdeye_usd": "590.42887600",
+        "gecko_volume": "591.5709151994748",
+        "partial_window_minute": false,
+        "rel": "0.001930519520368424476680724916"
+      },
+      {
+        "utc_minute": "2026-12-19T18:37:00+00:00",
+        "birdeye_usd": "364.81818336",
+        "gecko_volume": "365.4848337459069",
+        "partial_window_minute": false,
+        "rel": "0.001824016551040719845314415240"
+      },
+      {
+        "utc_minute": "2026-12-19T18:38:00+00:00",
+        "birdeye_usd": "963.35889356",
+        "gecko_volume": "965.0734849254904",
+        "partial_window_minute": false,
+        "rel": "0.001776643325376177943088394837"
+      },
+      {
+        "utc_minute": "2026-12-19T18:39:00+00:00",
+        "birdeye_usd": "1583.42085620",
+        "gecko_volume": "1586.73606186049",
+        "partial_window_minute": false,
+        "rel": "0.002089323952594128149730302668"
+      },
+      {
+        "utc_minute": "2026-12-19T18:40:00+00:00",
+        "birdeye_usd": "2049.00833823",
+        "gecko_volume": "2052.962342156402",
+        "partial_window_minute": false,
+        "rel": "0.001925999247628074546372986458"
+      },
+      {
+        "utc_minute": "2026-12-19T18:41:00+00:00",
+        "birdeye_usd": "988.90368485",
+        "gecko_volume": "990.7795258109436",
+        "partial_window_minute": false,
+        "rel": "0.001893298066901657106563369222"
+      },
+      {
+        "utc_minute": "2026-12-19T18:42:00+00:00",
+        "birdeye_usd": "516.05317827",
+        "gecko_volume": "517.0213091224035",
+        "partial_window_minute": false,
+        "rel": "0.001872516345693398578045683775"
+      },
+      {
+        "utc_minute": "2026-12-19T18:43:00+00:00",
+        "birdeye_usd": "379.03626517",
+        "gecko_volume": "379.6396464201142",
+        "partial_window_minute": false,
+        "rel": "0.001589352576328370124646749480"
+      },
+      {
+        "utc_minute": "2026-12-19T18:44:00+00:00",
+        "birdeye_usd": "260.35847534",
+        "gecko_volume": "260.82707424941395",
+        "partial_window_minute": false,
+        "rel": "0.001796588451419179658501092933"
+      },
+      {
+        "utc_minute": "2026-12-19T18:45:00+00:00",
+        "birdeye_usd": "454.77564217",
+        "gecko_volume": "455.61121534977906",
+        "partial_window_minute": false,
+        "rel": "0.001833960955367568950107669712"
+      },
+      {
+        "utc_minute": "2026-12-19T18:46:00+00:00",
+        "birdeye_usd": "1585.04032495",
+        "gecko_volume": "1587.6652362565699",
+        "partial_window_minute": false,
+        "rel": "0.001653315350507371722694732284"
+      },
+      {
+        "utc_minute": "2026-12-19T18:47:00+00:00",
+        "birdeye_usd": "304.38736389",
+        "gecko_volume": "304.98075785366177",
+        "partial_window_minute": false,
+        "rel": "0.001945676730026675613496545779"
+      },
+      {
+        "utc_minute": "2026-12-19T18:48:00+00:00",
+        "birdeye_usd": "447.87392788",
+        "gecko_volume": "448.75012380980996",
+        "partial_window_minute": false,
+        "rel": "0.001952525210179798964969432237"
+      },
+      {
+        "utc_minute": "2026-12-19T18:49:00+00:00",
+        "birdeye_usd": "587.23714136",
+        "gecko_volume": "588.3289482915741",
+        "partial_window_minute": false,
+        "rel": "0.001855776321638696060247041713"
+      },
+      {
+        "utc_minute": "2026-12-19T18:50:00+00:00",
+        "birdeye_usd": "529.48676532",
+        "gecko_volume": "530.4553233115565",
+        "partial_window_minute": false,
+        "rel": "0.001825899277454567482516762389"
+      },
+      {
+        "utc_minute": "2026-12-19T18:51:00+00:00",
+        "birdeye_usd": "1221.37579047",
+        "gecko_volume": "1223.9118911389724",
+        "partial_window_minute": false,
+        "rel": "0.002072126831460314295718828519"
+      },
+      {
+        "utc_minute": "2026-12-19T18:52:00+00:00",
+        "birdeye_usd": "231.93665606",
+        "gecko_volume": "232.39461019238436",
+        "partial_window_minute": false,
+        "rel": "0.001970588440090110541418605798"
+      },
+      {
+        "utc_minute": "2026-12-19T18:53:00+00:00",
+        "birdeye_usd": "448.97003319",
+        "gecko_volume": "449.7584926766492",
+        "partial_window_minute": false,
+        "rel": "0.001753073036946647651087553949"
+      },
+      {
+        "utc_minute": "2026-12-19T18:54:00+00:00",
+        "birdeye_usd": "460.67745242",
+        "gecko_volume": "461.5582648912808",
+        "partial_window_minute": false,
+        "rel": "0.001908345139238864581618829784"
+      },
+      {
+        "utc_minute": "2026-12-19T18:55:00+00:00",
+        "birdeye_usd": "404.07982987",
+        "gecko_volume": "404.8293274137907",
+        "partial_window_minute": false,
+        "rel": "0.001851391421117599634479430056"
+      },
+      {
+        "utc_minute": "2026-12-19T18:56:00+00:00",
+        "birdeye_usd": "750.39734694",
+        "gecko_volume": "751.8587974590408",
+        "partial_window_minute": false,
+        "rel": "0.001943783226291790255898855390"
+      },
+      {
+        "utc_minute": "2026-12-19T18:57:00+00:00",
+        "birdeye_usd": "410.16284988",
+        "gecko_volume": "410.90579613303413",
+        "partial_window_minute": false,
+        "rel": "0.001808069538142010150700760286"
+      },
+      {
+        "utc_minute": "2026-12-19T18:58:00+00:00",
+        "birdeye_usd": "498.81240968",
+        "gecko_volume": "499.6059338942644",
+        "partial_window_minute": false,
+        "rel": "0.001588300219092953921251713833"
+      },
+      {
+        "utc_minute": "2026-12-19T18:59:00+00:00",
+        "birdeye_usd": "226.41333382",
+        "gecko_volume": "226.856538137848",
+        "partial_window_minute": false,
+        "rel": "0.001953676634079153510424534676"
+      },
+      {
+        "utc_minute": "2026-12-19T19:00:00+00:00",
+        "birdeye_usd": "170.36856178",
+        "gecko_volume": "170.71302042858147",
+        "partial_window_minute": false,
+        "rel": "0.002017764361011793851716492999"
+      },
+      {
+        "utc_minute": "2026-12-19T19:01:00+00:00",
+        "birdeye_usd": "389.99117779",
+        "gecko_volume": "390.7131630266457",
+        "partial_window_minute": false,
+        "rel": "0.001847865147549334905919063410"
+      },
+      {
+        "utc_minute": "2026-12-19T19:02:00+00:00",
+        "birdeye_usd": "225.34796163",
+        "gecko_volume": "225.76615624333357",
+        "partial_window_minute": false,
+        "rel": "0.001852335267128500192972760715"
+      },
+      {
+        "utc_minute": "2026-12-19T19:03:00+00:00",
+        "birdeye_usd": "128.90153320",
+        "gecko_volume": "129.13198741693566",
+        "partial_window_minute": false,
+        "rel": "0.001784640827927317485985695023"
+      },
+      {
+        "utc_minute": "2026-12-19T19:04:00+00:00",
+        "birdeye_usd": "659.66700002",
+        "gecko_volume": "660.7349830985131",
+        "partial_window_minute": false,
+        "rel": "0.001616356187929991503450989448"
+      },
+      {
+        "utc_minute": "2026-12-19T19:05:00+00:00",
+        "birdeye_usd": "497.10107653",
+        "gecko_volume": "498.1172474264628",
+        "partial_window_minute": false,
+        "rel": "0.002040023511960038318094391481"
+      },
+      {
+        "utc_minute": "2026-12-19T19:06:00+00:00",
+        "birdeye_usd": "90.25159654",
+        "gecko_volume": "90.44544766419301",
+        "partial_window_minute": false,
+        "rel": "0.002143293324311278550182694357"
+      },
+      {
+        "utc_minute": "2026-12-19T19:07:00+00:00",
+        "birdeye_usd": "136.34862100",
+        "gecko_volume": "136.58045972154576",
+        "partial_window_minute": false,
+        "rel": "0.001697451612173678420797501873"
+      },
+      {
+        "utc_minute": "2026-12-19T19:08:00+00:00",
+        "birdeye_usd": "149.84566092",
+        "gecko_volume": "150.16426326448402",
+        "partial_window_minute": false,
+        "rel": "0.002121692189325141365790111623"
+      },
+      {
+        "utc_minute": "2026-12-19T19:09:00+00:00",
+        "birdeye_usd": "250.33583287",
+        "gecko_volume": "250.8448079300714",
+        "partial_window_minute": false,
+        "rel": "0.002029043631683571383716053592"
+      },
+      {
+        "utc_minute": "2026-12-19T19:10:00+00:00",
+        "birdeye_usd": "112.91231444",
+        "gecko_volume": "113.09694829544891",
+        "partial_window_minute": false,
+        "rel": "0.001632527298319151717218415063"
+      },
+      {
+        "utc_minute": "2026-12-19T19:11:00+00:00",
+        "birdeye_usd": "0.58459113",
+        "gecko_volume": "0.5856764845717444",
+        "partial_window_minute": false,
+        "rel": "0.001853163991274172219807519485"
+      },
+      {
+        "utc_minute": "2026-12-19T19:12:00+00:00",
+        "birdeye_usd": "191.04073196",
+        "gecko_volume": "191.3784634068883",
+        "partial_window_minute": false,
+        "rel": "0.001764730685344942557523630071"
+      },
+      {
+        "utc_minute": "2026-12-19T19:13:00+00:00",
+        "birdeye_usd": "58.26389398",
+        "gecko_volume": "58.36378404323236",
+        "partial_window_minute": false,
+        "rel": "0.001711507656158269053737322708"
+      },
+      {
+        "utc_minute": "2026-12-19T19:14:00+00:00",
+        "birdeye_usd": "161.60909097",
+        "gecko_volume": "161.9625118854678",
+        "partial_window_minute": false,
+        "rel": "0.002182115548551892640624486476"
+      },
+      {
+        "utc_minute": "2026-12-19T19:15:00+00:00",
+        "birdeye_usd": "216.53918033",
+        "gecko_volume": "217.0189509843648",
+        "partial_window_minute": false,
+        "rel": "0.002210731607486966568322322320"
+      },
+      {
+        "utc_minute": "2026-12-19T19:16:00+00:00",
+        "birdeye_usd": "402.31666096",
+        "gecko_volume": "403.07919940316356",
+        "partial_window_minute": false,
+        "rel": "0.001891783163935636293848160745"
+      },
+      {
+        "utc_minute": "2026-12-19T19:17:00+00:00",
+        "birdeye_usd": "1245.61657535",
+        "gecko_volume": "1248.106021078002",
+        "partial_window_minute": false,
+        "rel": "0.001994578734466676264479081716"
+      },
+      {
+        "utc_minute": "2026-12-19T19:18:00+00:00",
+        "birdeye_usd": "458.52457122",
+        "gecko_volume": "459.4237750864646",
+        "partial_window_minute": false,
+        "rel": "0.001957242779382429187470348075"
+      },
+      {
+        "utc_minute": "2026-12-19T19:19:00+00:00",
+        "birdeye_usd": "684.88238291",
+        "gecko_volume": "686.0755408059488",
+        "partial_window_minute": false,
+        "rel": "0.001739105717931832744772829123"
+      },
+      {
+        "utc_minute": "2026-12-19T19:20:00+00:00",
+        "birdeye_usd": "133.35893625",
+        "gecko_volume": "133.58970955846158",
+        "partial_window_minute": false,
+        "rel": "0.001727478180949176299587546104"
+      },
+      {
+        "utc_minute": "2026-12-19T19:21:00+00:00",
+        "birdeye_usd": "457.71700929",
+        "gecko_volume": "458.73813150323195",
+        "partial_window_minute": false,
+        "rel": "0.002225937071953993174165200810"
+      },
+      {
+        "utc_minute": "2026-12-19T19:22:00+00:00",
+        "birdeye_usd": "683.86730176",
+        "gecko_volume": "684.9477144998925",
+        "partial_window_minute": false,
+        "rel": "0.001577365274780648336285585080"
+      },
+      {
+        "utc_minute": "2026-12-19T19:23:00+00:00",
+        "birdeye_usd": "104.68692820",
+        "gecko_volume": "104.863038352825",
+        "partial_window_minute": false,
+        "rel": "0.001679430193815813746183240610"
+      },
+      {
+        "utc_minute": "2026-12-19T19:24:00+00:00",
+        "birdeye_usd": "506.45902749",
+        "gecko_volume": "507.3831998468749",
+        "partial_window_minute": false,
+        "rel": "0.001821448477509325260007550864"
+      },
+      {
+        "utc_minute": "2026-12-19T19:25:00+00:00",
+        "birdeye_usd": "248.17084814",
+        "gecko_volume": "248.6291186215289",
+        "partial_window_minute": true,
+        "rel": "0.001843189100575519500605347431"
+      }
+    ],
+    "mismatch_count": 0,
+    "mismatches": [],
+    "note": "Primary Gecko comparison uses standard UTC minute boundaries. First-hour analysis remains creation-relative."
+  },
+  "balance_basis": "OBSERVED_RECONSTRUCTED_BALANCE",
+  "wallet_sum_check": {
+    "wallet_buy_count": 633,
+    "wallet_sell_count": 460,
+    "trade_buys": 633,
+    "trade_sells": 460
+  },
+  "analysis_filter": {
+    "min_sol": null,
+    "min_usd": null,
+    "filtered_trade_count": 1093,
+    "raw_unfiltered": true
+  },
+  "credits": {
+    "birdeye_before": {
+      "data": {
+        "start_time": 1797792634,
+        "end_time": 1800471034,
+        "usage": {
+          "total": 4000,
+          "api": 4000,
+          "ws": 0
+        },
+        "remaining": {
+          "total": 26000
+        },
+        "overage_usage": {
+          "total": 0
+        },
+        "overage_cost": {
+          "total": 0
+        }
+      },
+      "success": true
+    },
+    "birdeye_after": {
+      "data": {
+        "start_time": 1797792634,
+        "end_time": 1800471034,
+        "usage": {
+          "total": 4348,
+          "api": 4348,
+          "ws": 0
+        },
+        "remaining": {
+          "total": 25652
+        },
+        "overage_usage": {
+          "total": 0
+        },
+        "overage_cost": {
+          "total": 0
+        }
+      },
+      "success": true
+    },
+    "birdeye_used_reported": 348,
+    "birdeye_tracked_cu_uncached": 347,
+    "helius_tracked_credits_uncached": 111,
+    "birdeye_requests_uncached": 67,
+    "helius_requests_uncached": 12,
+    "http_attempts": 79,
+    "cache_hits": 1,
+    "rate_limit_responses": 1
+  },
+  "runtime_seconds": 139.93,
+  "financial_cost_usd": 0,
+  "notes": [
+    "Raw trades and transfers are stored without amount filters.",
+    "Wallet is Birdeye owner, not fee payer.",
+    "Net cash flow is not realized PnL.",
+    "USD values are Birdeye volume_usd except supplemented chain rows which may lack USD.",
+    "Trade coverage stays partial unless pagination, creator buy, cache signature membership, and independent minute comparison all agree."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "mint": "EyrxoJbqA8CB9mpMFJCG7jPPo3zwTTiXBSueZa8bpump",
+  "name": "CHIPS",
+  "symbol": "CHIPS",
+  "uri": "https://ipfs.io/ipfs/bafkreihhxelndapmbrnmzqlvsfiau4osoqlnw3haieziiqki7igla6xysm",
+  "creator": "6fPQCxC9Q4hy2pHJCupRbKfvqnymwftsCzvQqw4UPr2o",
+  "bonding_curve": "GFxEJS3njhzXW3nBstugP2JaJpdjAB5t6F41QxzhDoMk",
+  "creation_signature": "34GT2zTgzeA1dcUB9jku4wmMuEgAGBDeYWf5H8mJMsNLt2Kq53oBt9ePHFWqYnaVRy2uTW6srZ4FkrrVzPihtvsn",
+  "creation_slot": 483513625,
+  "creation_block_time": 1797707444,
+  "creation_utc": "2026-12-19T19:10:44+00:00",
+  "creation_tehran": "2026-12-19T22:40:44+03:30",
+  "decimals": 6,
+  "window_start_utc": "2026-12-19T19:10:44+00:00",
+  "window_end_exclusive_utc": "2026-12-19T20:10:44+00:00",
+  "source": "helius"
+}

@@ -594,7 +594,85 @@ def fetch_all_trades(api: Birdeye, mint, start, end, checkpoint, ckpt_path):
     return list(collected.values()), {"pages": pages, "splits": split_count, "incomplete": incomplete, "notes": notes, "windows": windows}
 
 
-def fetch_all_transfers(api: Birdeye, mint, start, end, checkpoint, ckpt_path):
+def account_key(value):
+    if isinstance(value, dict):
+        return value.get("pubkey") or ""
+    return value or ""
+
+
+def mint_transfer_rows_from_tx(tx, mint, decimals=6):
+    if not tx or not tx.get("meta") or tx["meta"].get("err") is not None:
+        return []
+    keys = [account_key(k) for k in tx["transaction"]["message"].get("accountKeys") or []]
+    owners = {}
+    for field in ("preTokenBalances", "postTokenBalances"):
+        for bal in tx["meta"].get(field) or []:
+            if bal.get("mint") != mint:
+                continue
+            idx = bal.get("accountIndex")
+            if isinstance(idx, int) and 0 <= idx < len(keys):
+                owners[keys[idx]] = bal.get("owner") or ""
+    rows = []
+    signature = ((tx.get("transaction") or {}).get("signatures") or [""])[0]
+    for pos, ins in instructions(tx):
+        parsed = ins.get("parsed") if isinstance(ins, dict) else None
+        if not isinstance(parsed, dict) or parsed.get("type") not in ("transfer", "transferChecked"):
+            continue
+        info = parsed.get("info") or {}
+        source_acct = info.get("source") or ""
+        dest_acct = info.get("destination") or ""
+        checked_mint = info.get("mint")
+        if checked_mint and checked_mint != mint:
+            continue
+        if source_acct not in owners and dest_acct not in owners:
+            continue
+        token_amount = info.get("tokenAmount") if isinstance(info.get("tokenAmount"), dict) else {}
+        raw = token_amount.get("amount") if token_amount else info.get("amount")
+        ui = token_amount.get("uiAmountString") or token_amount.get("uiAmount")
+        if ui is None and raw not in (None, ""):
+            ui = str(Decimal(str(raw)).scaleb(-decimals))
+        rows.append({
+            "tx_hash": signature,
+            "unix_time": tx.get("blockTime"),
+            "block_number": tx.get("slot"),
+            "from_token_account": source_acct,
+            "to_token_account": dest_acct,
+            "from_address": owners.get(source_acct) or info.get("authority") or "",
+            "to_address": owners.get(dest_acct) or "",
+            "amount": "" if raw is None else str(raw),
+            "ui_amount": ui,
+            "value": None,
+            "source": "helius",
+            "event_hint": pos,
+        })
+    return rows
+
+
+def fetch_dense_second_transfers(helius: Helius | None, mint, second):
+    if not helius:
+        return [], {"status": "UNVERIFIED", "reason": "helius unavailable for dense transfer second"}
+    rows = []
+    token = None
+    pages = 0
+    while True:
+        result = helius.history(
+            mint, second, second + 1, details="full", status="succeeded", limit=100,
+            pagination=token, sort="asc", token_accounts="balanceChanged",
+        )
+        pages += 1
+        data = (result or {}).get("data") or []
+        for tx in data:
+            rows.extend(mint_transfer_rows_from_tx(tx, mint))
+        token = (result or {}).get("paginationToken")
+        print(f"Helius dense transfers {second} page {pages} txs={len(data)} decoded={len(rows)}", file=sys.stderr, flush=True)
+        if not token or not data:
+            break
+        if pages > 30:
+            return rows, {"status": "VERIFIED_PARTIAL", "pages": pages, "reason": "dense second page safety stop"}
+    return rows, {"status": "VERIFIED_PARTIAL", "pages": pages, "decoded": len(rows)}
+
+
+def fetch_all_transfers(api: Birdeye, mint, start, end, checkpoint, ckpt_path, helius: Helius | None = None):
     """Cursor paging advanced by about one row on the live API, so windows are split by time."""
     hour_total_payload = api.transfer_total(mint, start, end - 1)
     api_total = ((hour_total_payload or {}).get("data") or {}).get("total")
@@ -625,6 +703,11 @@ def fetch_all_transfers(api: Birdeye, mint, start, end, checkpoint, ckpt_path):
         payload = api.transfers_page(mint, time_from, time_to, limit=TRANSFER_PAGE)
         pages += 1
         batch = (payload or {}).get("data") or []
+        if window_total > TRANSFER_PAGE and time_from == time_to:
+            decoded, dense_meta = fetch_dense_second_transfers(helius, mint, time_from)
+            notes.append(f"dense transfer second {time_from} birdeye_page={len(batch) if isinstance(batch, list) else 'bad'} helius_decoded={len(decoded)} meta={dense_meta}")
+            if decoded:
+                batch = decoded
         print(
             f"Birdeye transfers {time_from}-{time_to} total={window_total} n={len(batch) if isinstance(batch, list) else 'bad'}",
             file=sys.stderr,
@@ -667,27 +750,37 @@ def fetch_all_transfers(api: Birdeye, mint, start, end, checkpoint, ckpt_path):
     }
 
 
-def fetch_failed(helius: Helius | None, curve, start, end):
-    if not helius or not curve:
-        return [], {"status": "UNVERIFIED", "reason": "helius unavailable or curve unknown"}
+def fetch_failed(helius: Helius | None, addresses, start, end):
+    targets = [addr for addr in addresses if addr]
+    if not helius or not targets:
+        return [], {"status": "UNVERIFIED", "reason": "helius unavailable or pool unknown"}
     rows = []
-    token = None
+    seen = set()
     pages = 0
+    queried = []
     try:
-        while True:
-            result = helius.history(curve, start, end, details="signatures", status="failed", limit=1000, pagination=token)
-            pages += 1
-            data = (result or {}).get("data") or []
-            rows.extend(data)
-            token = (result or {}).get("paginationToken")
-            print(f"Helius failed page {pages} n={len(data)}", file=sys.stderr, flush=True)
-            if not token:
-                break
-            if pages > 80:
-                return rows, {"status": "VERIFIED_PARTIAL", "pages": pages, "reason": "page safety stop"}
+        for address in targets:
+            token = None
+            queried.append(address)
+            while True:
+                result = helius.history(address, start, end, details="signatures", status="failed", limit=1000, pagination=token)
+                pages += 1
+                data = (result or {}).get("data") or []
+                for row in data:
+                    sig = row.get("signature")
+                    if sig and sig not in seen:
+                        seen.add(sig)
+                        rows.append(row)
+                token = (result or {}).get("paginationToken")
+                print(f"Helius failed {address[:6]} page {pages} n={len(data)}", file=sys.stderr, flush=True)
+                if not token:
+                    break
+                if pages > 80:
+                    return rows, {"status": "VERIFIED_PARTIAL", "pages": pages, "reason": "page safety stop", "addresses": queried}
     except ApiError as e:
-        return rows, {"status": "VERIFIED_PARTIAL" if rows else "FAILED", "pages": pages, "reason": str(e)}
-    return rows, {"status": "VERIFIED_COMPLETE", "pages": pages, "count": len(rows)}
+        return rows, {"status": "VERIFIED_PARTIAL" if rows else "FAILED", "pages": pages, "reason": str(e), "addresses": queried}
+    status = "VERIFIED_PARTIAL"
+    return rows, {"status": status, "pages": pages, "count": len(rows), "addresses": queried, "reason": "Helius failed-signature paging finished, but no independent RPC signature cache confirmed the set."}
 
 
 def gecko_minutes(curve, end):
@@ -899,7 +992,8 @@ def run(args):
     start = int(creation["block_time"])
     end = start + args.minutes * 60
     curve = creation.get("bonding_curve")
-    creator = creation.get("creator") or creation.get("user")
+    # Deployer wallet is CreateEvent.user. CreateEvent.creator can be a different fee recipient.
+    creator = creation.get("user") or creation.get("creator")
     print(f"Creation {utc(start)} curve {curve}", file=sys.stderr, flush=True)
 
     trade_items, trade_meta = fetch_all_trades(birdeye, args.mint, start, end, checkpoint, ckpt_path)
@@ -927,7 +1021,7 @@ def run(args):
         source = creation.get("source") or "rpc_cache"
         supplemented = supplement_creator_trade(trades, creation, creation_tx, args.mint, start, source)
 
-    transfers_raw, transfer_meta = fetch_all_transfers(birdeye, args.mint, start, end, checkpoint, ckpt_path)
+    transfers_raw, transfer_meta = fetch_all_transfers(birdeye, args.mint, start, end, checkpoint, ckpt_path, helius)
     trade_sigs = {t["signature"] for t in trades}
     transfers = []
     for i, item in enumerate(transfers_raw):
@@ -951,7 +1045,7 @@ def run(args):
             "usd_estimate": dround(item.get("value"), "0.00000001") if item.get("value") is not None else "",
             "authority": "",
             "withheld_fee_raw": "",
-            "source": "birdeye",
+            "source": item.get("source") or "birdeye",
         })
 
     curve_sigs = load_sig_cache(cache, curve) if curve else {}
@@ -961,7 +1055,12 @@ def run(args):
     trades.sort(key=execution_key)
     transfers.sort(key=execution_key)
 
-    failed_raw, failed_meta = fetch_failed(helius, curve, start, end)
+    failed_pools = [curve]
+    for trade in trades:
+        pool = trade.get("pool")
+        if pool and pool not in failed_pools:
+            failed_pools.append(pool)
+    failed_raw, failed_meta = fetch_failed(helius, failed_pools, start, end)
     failed_rows = []
     for row in failed_raw:
         ts = row.get("blockTime")
@@ -976,6 +1075,7 @@ def run(args):
         })
 
     gecko, gecko_err = gecko_minutes(curve, end)
+    gecko_utc_rows, gecko_utc_mismatches = gecko_utc_compare(trades, gecko, start, end)
     credits_after = None
     try:
         credits_after = birdeye.credits()
@@ -1060,6 +1160,8 @@ def run(args):
             "token_transfers_out": dround(w["tout"], "0.000001"),
             "opening_token_balance": "0",
             "closing_token_balance": "UNKNOWN",
+            "balance_basis": "OBSERVED_RECONSTRUCTED_BALANCE",
+            "wallet_role": "",
             "realized_pnl_sol": "",
             "pnl_status": "CASH_FLOW_ONLY_NOT_REALIZED_PNL",
             "average_buy_price": dround(w["sol_spent"] / w["tokens_bought"], "0.000000000001") if w["tokens_bought"] else "",
@@ -1078,6 +1180,9 @@ def run(args):
             row["closing_token_balance"] = "UNKNOWN"
         else:
             row["closing_token_balance"] = dround(balances[addr], "0.000001")
+        traded = int(row.get("buy_count") or 0) + int(row.get("sell_count") or 0)
+        row["balance_basis"] = "OBSERVED_RECONSTRUCTED_BALANCE"
+        row["wallet_role"] = "trader" if traded else "transfer_only"
     wallet_rows.sort(key=lambda r: (-(r["buy_count"] + r["sell_count"]), r["wallet"]))
 
     creator_rows = []
@@ -1264,7 +1369,13 @@ def run(args):
     cache_failed = {sig for sig, row in sig_cache.items() if row.get("err") not in (None, "") and row.get("blockTime") is not None and start <= row["blockTime"] < end}
     helius_failed = {row.get("signature") for row in failed_raw if row.get("signature")}
     failed_cache_match = bool(cache_failed) and cache_failed == helius_failed
-    if failed_meta.get("status") == "VERIFIED_COMPLETE" and cache_failed and not failed_cache_match:
+    if cache_failed and failed_cache_match and failed_meta.get("status") in ("VERIFIED_COMPLETE", "VERIFIED_PARTIAL"):
+        failed_meta["status"] = "VERIFIED_COMPLETE"
+        failed_meta["reason"] = "Helius failed signatures matched the RPC signature cache."
+    elif failed_meta.get("status") == "VERIFIED_COMPLETE":
+        failed_meta["status"] = "VERIFIED_PARTIAL"
+        failed_meta["reason"] = "Failed-signature paging finished without an independent RPC cache match."
+    if cache_failed and not failed_cache_match:
         failed_meta["status"] = "VERIFIED_PARTIAL"
         failed_meta["cache_failed_count"] = len(cache_failed)
         failed_meta["helius_failed_count"] = len(helius_failed)
@@ -1312,6 +1423,8 @@ def run(args):
         "symbol": creation.get("symbol"),
         "uri": creation.get("uri"),
         "creator": creator,
+        "create_event_creator": creation.get("creator"),
+        "create_user": creation.get("user"),
         "bonding_curve": curve,
         "creation_signature": creation["signature"],
         "creation_slot": creation["slot"],
@@ -1342,7 +1455,7 @@ def run(args):
         "total_trades", "total_tokens_bought", "total_tokens_sold", "total_sol_spent", "total_sol_received",
         "total_usd_spent", "total_usd_received", "net_cash_flow_sol", "net_cash_flow_usd", "total_trading_volume_sol",
         "trading_volume_share", "token_transfers_in", "token_transfers_out", "opening_token_balance",
-        "closing_token_balance", "realized_pnl_sol", "pnl_status", "average_buy_price", "average_sell_price",
+        "closing_token_balance", "balance_basis", "wallet_role", "realized_pnl_sol", "pnl_status", "average_buy_price", "average_sell_price",
         "repeated_trading", "same_slot_trading", "exclude_from_raw_volume", "source",
     ])
     put_csv(out / "creator_activity.csv", creator_rows, [
@@ -1372,13 +1485,19 @@ def run(args):
         "window_seconds": end - start,
         "start_utc": utc(start),
         "end_exclusive_utc": utc(end),
-        "creation": {k: creation.get(k) for k in ("name", "symbol", "mint", "bonding_curve", "creator", "user", "signature", "slot", "block_time", "source")},
+        "creation": {
+            **{k: creation.get(k) for k in ("name", "symbol", "mint", "bonding_curve", "user", "signature", "slot", "block_time", "source")},
+            "creator": creator,
+            "create_event_creator": creation.get("creator"),
+        },
         "counts": {
             "trades": len(trades),
             "buys": sum(1 for t in trades if t["side"] == "buy"),
             "sells": sum(1 for t in trades if t["side"] == "sell"),
             "transfers": len(transfers),
             "wallets": len(wallet_rows),
+            "unique_trader_wallets": len({t["wallet"] for t in trades if t.get("wallet")}),
+            "transfer_participant_wallets": len({addr for tr in transfers for addr in (tr.get("source_wallet"), tr.get("destination_wallet")) if addr}),
             "failed": len(failed_rows),
             "unique_signatures": len(audit),
             "creator_activity": len(creator_rows),
@@ -1420,8 +1539,22 @@ def run(args):
             if (item.get("tx_type") or item.get("side")) not in ("buy", "sell")
         ],
         "gecko_error": gecko_err,
+        "gecko_legacy_creation_relative": {
+            "mismatch_count": len(gecko_mismatch),
+            "mismatches": gecko_mismatch[:20],
+            "note": "Legacy alignment of creation-relative minutes to floored UTC Gecko candles. Not the primary volume check.",
+        },
         "gecko_minute_mismatches": gecko_mismatch[:20],
         "gecko_mismatch_count": len(gecko_mismatch),
+        "gecko_creation_relative_mismatch_count": len(gecko_mismatch),
+        "gecko_utc_comparison": {
+            "error": gecko_err,
+            "rows": gecko_utc_rows,
+            "mismatch_count": len(gecko_utc_mismatches),
+            "mismatches": gecko_utc_mismatches,
+            "note": "Primary Gecko comparison uses standard UTC minute boundaries. First-hour analysis remains creation-relative.",
+        },
+        "balance_basis": "OBSERVED_RECONSTRUCTED_BALANCE",
         "wallet_sum_check": {
             "wallet_buy_count": sum(int(w["buy_count"]) for w in wallet_rows),
             "wallet_sell_count": sum(int(w["sell_count"]) for w in wallet_rows),
@@ -1485,7 +1618,9 @@ def build_report(token_info, coverage, creator):
         "## شمارش",
         f"- معاملات: {c['trades']} (خرید {c['buys']}، فروش {c['sells']})",
         f"- انتقالات: {c['transfers']}",
-        f"- کیف پول‌ها: {c['wallets']}",
+        f"- کیف پول‌های درگیر: {c['wallets']}",
+        f"- کیف پول‌های معامله‌گر یکتا: {c.get('unique_trader_wallets', 'UNKNOWN')}",
+        f"- کیف پول‌های طرف انتقال: {c.get('transfer_participant_wallets', 'UNKNOWN')}",
         f"- تراکنش‌های ناموفق: {c['failed']}",
         f"- حجم SOL: {coverage.get('volume_sol')}",
         f"- حجم USD Birdeye: {coverage.get('volume_usd')}",
@@ -1503,8 +1638,8 @@ def build_report(token_info, coverage, creator):
         f"- علت فاصله خرید سازنده در Birdeye: {(coverage.get('creator_gap') or {}).get('reason')}",
         "- در اعتبارسنجی قبلی، after_time برابر زمان ایجاد بود و قدیمی‌ترین معامله یک ثانیه بعد دیده شد. در این اجرا after_time یک ثانیه عقب‌تر گرفته شد و خرید ایجاد در Birdeye حاضر بود.",
         f"- روش انتقالات: {(coverage.get('transfer_fetch') or {}).get('method')}",
-        f"- مغایرت دقیقه‌ای Gecko روی بازه ساخت: {coverage.get('gecko_creation_relative_mismatch_count', coverage.get('gecko_mismatch_count'))}",
-        f"- مغایرت Gecko با دقیقه UTC: {((coverage.get('gecko_utc_comparison') or {}).get('mismatch_count'))}",
+        f"- شاخص قدیمی Gecko روی دقیقه وابسته به ایجاد: {coverage.get('gecko_creation_relative_mismatch_count', coverage.get('gecko_mismatch_count'))}",
+        f"- شاخص اصلاح‌شده Gecko روی دقیقه UTC: {((coverage.get('gecko_utc_comparison') or {}).get('mismatch_count'))}",
         f"- امضاهای ممیزی فقط‌انتقال: {len(coverage.get('leftover_audit_signatures') or [])}",
         "- اختلاف قبلی Birdeye و Gecko عمدتاً از مقایسه دقیقه‌های وابسته به زمان ایجاد با کندل‌های دقیقه UTC بود.",
     ]
@@ -1523,7 +1658,7 @@ def build_report(token_info, coverage, creator):
         f"- اعتبار Birdeye گزارش‌شده: {((coverage.get('credits') or {}).get('birdeye_used_reported'))}",
         f"- اعتبار Helius ردیابی‌شده: {((coverage.get('credits') or {}).get('helius_tracked_credits_uncached'))}",
         "",
-        "جریان نقدی خالص با سود تحقق‌یافته یکی نیست. موجودی پایان ساعت از عرضه ایجاد و انتقالات مشاهده‌شده بازسازی شده و در موارد نامطمئن UNKNOWN است.",
+        "جریان نقدی خالص با سود تحقق‌یافته یکی نیست. موجودی پایان ساعت با برچسب OBSERVED_RECONSTRUCTED_BALANCE ثبت شده و موجودی قطعی بلاکچین نیست. موارد نامطمئن UNKNOWN هستند.",
         "تطبیق شمارش انتقال با یک API، پوشش کامل creator یا transfers را ثابت نمی‌کند.",
         "بدون شمارش مستقل همه معاملات زنجیره، پوشش معاملات VERIFIED_COMPLETE اعلام نشده است.",
     ]

@@ -1,0 +1,19 @@
+{
+  "mint": "3Nyqcq8BUQ4qLp4aHG1b7b7qtHpfHrnpsSG3jmgKpump",
+  "name": "The Inucorn",
+  "symbol": "Rae",
+  "uri": "https://j7m.io/metadata/66fe10da041b4ffc.json",
+  "creator": "4HXb7ivgvjbHC3TBesmmD9LovH8tmTv9DZsq12GMvEpU",
+  "create_event_creator": "AEJUsGevvBKxwZPW2cUiBCLqYXtpukebPoH2WiFi7zZ3",
+  "create_user": "4HXb7ivgvjbHC3TBesmmD9LovH8tmTv9DZsq12GMvEpU",
+  "bonding_curve": "4BLanCSJ8Hpz8y2PuNbLkzDAbJ3exrfHkrBR4VP1msfD",
+  "creation_signature": "4qNWigsKWzGS4QqjqUHCe182cksJhtBySNG3X7wQtmqagg5W2XidvWbGNaJpynJMTdSttMhVywgvSWgSXfWh2Rwc",
+  "creation_slot": 483523284,
+  "creation_block_time": 1797709545,
+  "creation_utc": "2026-12-19T19:45:45+00:00",
+  "creation_tehran": "2026-12-19T23:15:45+03:30",
+  "decimals": 6,
+  "window_start_utc": "2026-12-19T19:45:45+00:00",
+  "window_end_exclusive_utc": "2026-12-19T20:45:45+00:00",
+  "source": "rpc_cache"
+}

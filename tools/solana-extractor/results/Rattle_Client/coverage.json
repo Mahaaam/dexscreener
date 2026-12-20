@@ -27,7 +27,9 @@
     "supplemented_trades": 0,
     "trade_signatures_in_rpc_sig_cache": 942,
     "rpc_cache_failed_signatures": 13659,
-    "failed_cache_match": true
+    "failed_cache_match": true,
+    "unique_trader_wallets": 197,
+    "transfer_participant_wallets": 203
   },
   "volume_sol": "517.325700262",
   "volume_usd": "29854.35659383",
@@ -281,7 +283,10 @@
     "Trade coverage stays partial unless pagination, creator buy, cache signature membership, and independent minute comparison all agree.",
     "Phase 01A reanalysis used existing outputs and caches. Full extraction was not rerun.",
     "Minute OHLC uses execution order, not signature order.",
-    "API transfer-count agreement is not treated as VERIFIED_COMPLETE."
+    "API transfer-count agreement is not treated as VERIFIED_COMPLETE.",
+    "Phase 02 labeling separated unique trader wallets from transfer-participant wallets.",
+    "Closing balances are OBSERVED_RECONSTRUCTED_BALANCE, not chain-final balances.",
+    "Legacy creation-relative Gecko mismatches are stored separately from the UTC-minute comparison."
   ],
   "transfer_coverage_reason": "Birdeye transfer total matched the collected rows, but one API count is not proof of full chain coverage.",
   "creator_coverage_reason": "Creator buy is present and matches the cached creation trade, but creator activity is not an independent chain enumeration.",
@@ -387,7 +392,8 @@
     "supply_ui": "1000000000.000000",
     "unknown_wallets": [],
     "curve_closing_observed": "445638766.453297",
-    "note": "Observed transfer reconstruction is not a chain-verified holder snapshot."
+    "note": "OBSERVED_RECONSTRUCTED_BALANCE is not a chain-verified holder snapshot.",
+    "balance_basis": "OBSERVED_RECONSTRUCTED_BALANCE"
   },
   "gecko_creation_relative_mismatch_count": 27,
   "gecko_utc_comparison": {
@@ -819,5 +825,10 @@
     ],
     "note": "Gecko candles use UTC minute boundaries. Creation-relative first-hour minutes stay offset by the creation second."
   },
-  "trade_order": "slot, transaction_index, instruction_index, inner_instruction_index"
+  "trade_order": "slot, transaction_index, instruction_index, inner_instruction_index",
+  "balance_basis": "OBSERVED_RECONSTRUCTED_BALANCE",
+  "gecko_legacy_creation_relative": {
+    "mismatch_count": 27,
+    "note": "Legacy alignment of creation-relative minutes to floored UTC Gecko candles. Not the primary volume check."
+  }
 }

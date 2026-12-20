@@ -1,0 +1,17 @@
+{
+  "mint": "Ry9DXCANFh5kkdw2jTWg9fKngqYan1jLjQvqkAbpump",
+  "name": "Catility",
+  "symbol": "CATILITY",
+  "uri": "https://ipfs.io/ipfs/bafkreibxg5wyvav4fnriign2cn5dwodzwhfns2bv7hshjbvxsgaxiwfxxq",
+  "creator": "CznPgJz4AzXm64D3seXvHUHymkFZzK4HkDhNivfbUMRV",
+  "bonding_curve": "E7YW4HGRnCdYFJEQSBfcbrijGfmZEs2EDEj7wmiDmvpj",
+  "creation_signature": "koRRKNVUFTbRBXbfD5otiEKynhqZRFEgM9WJNuNVEdy5WKVnhGD7pahrY78kn6HhmUiSvi7Vm7GiynmtEcRftDL",
+  "creation_slot": 483517737,
+  "creation_block_time": 1797708337,
+  "creation_utc": "2026-12-19T19:25:37+00:00",
+  "creation_tehran": "2026-12-19T22:55:37+03:30",
+  "decimals": 6,
+  "window_start_utc": "2026-12-19T19:25:37+00:00",
+  "window_end_exclusive_utc": "2026-12-19T20:25:37+00:00",
+  "source": "rpc_cache"
+}

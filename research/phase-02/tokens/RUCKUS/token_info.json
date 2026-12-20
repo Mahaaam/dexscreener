@@ -1,0 +1,17 @@
+{
+  "mint": "9uNx3spzxySEvdqaBcVjuB46weTAruskQUKVkxyXpump",
+  "name": "Ruckus",
+  "symbol": "RUCKUS",
+  "uri": "https://meta.uxento.io/data/9af74a11-0bae-4f42-860b-458c476bc20b",
+  "creator": "EArQZbNCTQ8JDHNbCsoFVJK9qESqeiHguGtTSuT8kAXR",
+  "bonding_curve": "87sgSNfLUsou7tAsY6AXtRXtZNypBvttr5Za3pNcENqv",
+  "creation_signature": "4GovXCdHJNbfUxxpUMzv9kpU6DcbL1cvzPL9g7d4JmDYv9v1RXqaa62ZxKGydCQcesWQt5mNfocqmwdzPa8U1PRx",
+  "creation_slot": 483501240,
+  "creation_block_time": 1797704758,
+  "creation_utc": "2026-12-19T18:25:58+00:00",
+  "creation_tehran": "2026-12-19T21:55:58+03:30",
+  "decimals": 6,
+  "window_start_utc": "2026-12-19T18:25:58+00:00",
+  "window_end_exclusive_utc": "2026-12-19T19:25:58+00:00",
+  "source": "helius"
+}

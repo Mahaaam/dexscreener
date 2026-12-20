@@ -1,0 +1,11 @@
+﻿token,extract_status,runtime_seconds,birdeye_used,helius_used,financial_cost_usd,note
+Rattle_Client,REUSED_PHASE_01,113.034,191,151,0,phase-01 extract reused; not rerun in phase 02
+CHIPS,EXTRACTED,630.771,1692,331,0,first run
+RUCKUS,EXTRACTED,139.93,348,111,0,first run
+SANTARALLY,EXTRACTED,639.5,1752,331,0,first run
+CATILITY,EXTRACTED,177.803+25.672,496,261,0,496/261 are the tracked counters after the pilot and dense-transfer resume; the later cache resume overwrote coverage credits to 1/110
+Rae,EXTRACTED,449.709+7.848,997,421,0,Birdeye and Helius are account/tracker deltas around the first run; later creator-fix resume overwrote coverage credits
+AppuBot,EXTRACTED,119.941,300,61,0,first run
+SixM,NOT_EXTRACTED_BIRDEYE_CAP,UNKNOWN,UNKNOWN,UNKNOWN,0,"extraction stopped before this token because phase Birdeye usage reached 5728, above the 5000 cap"
+RatX,NOT_EXTRACTED_BIRDEYE_CAP,UNKNOWN,UNKNOWN,UNKNOWN,0,"extraction stopped before this token because phase Birdeye usage reached 5728, above the 5000 cap"
+BarkLM,NOT_EXTRACTED_BIRDEYE_CAP,UNKNOWN,UNKNOWN,UNKNOWN,0,"extraction stopped before this token because phase Birdeye usage reached 5728, above the 5000 cap"
