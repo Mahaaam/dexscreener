@@ -1,0 +1,102 @@
+{
+  "bot_id": "GROK-05-CHIPS",
+  "token": "CHIPS",
+  "mint": "EyrxoJbqA8CB9mpMFJCG7jPPo3zwTTiXBSueZa8bpump",
+  "branch": "phase-03/05-CHIPS",
+  "github_path": "research/phase-03/05-CHIPS/",
+  "commit_sha": "a839dab53061eb562b31a6b3f2098a4fdd3d65c8",
+  "status": "COMPLETED",
+  "start_time_utc": "2026-12-20T22:20:17Z",
+  "end_time_utc": "2026-12-20T22:41:51Z",
+  "duration_sec": 1294,
+  "api_calls": {
+    "solana_rpc_publicnode": 265,
+    "dexscreener_public": 1,
+    "geckoterminal_public": 2,
+    "rugcheck_public": 1,
+    "total": 269
+  },
+  "credits_used": 0,
+  "cost_usd": 0.0,
+  "coverage_limitations": [
+    "3d and 7d lifecycle windows are strictly RIGHT_CENSORED (token age ~27 hours at investigation time 2026-12-20T22:25Z).",
+    "Full historical transaction trace was performed for core syndicate wallets (8LjA1Usd, 6fPQCxC9, Cj2xZPNr, CiynH8bo, 4 Block-0 snipers, Top-Holder Triplet); wallets with >50 historical txs (e.g., Block-0 whale Cf9W2GwY and m16 dump pairs) were sampled over their 50 most recent txs.",
+    "Real-world KYC identity behind CEX hot wallet is6MTRHEgyFLNTfYcuV4QBWLjrZBfmhVNYR6ccgr8KV and personal deposit address CiynH8bo4dqhpHxAinJGRjYK9U8p2bCQ7yoH5A71PftR is off-chain (UNKNOWN)."
+  ],
+  "key_metrics": {
+    "sol_usd_baseline_rate": 59.87,
+    "total_raw_txs_pre_cutoff": 54313,
+    "failed_tx_pct": 52.17,
+    "verified_swaps_2h45m": 5721,
+    "verified_swaps_hour1": 5445,
+    "unique_trading_wallets_2h45m": 1413,
+    "total_swap_volume_sol_2h45m": 2191.8439,
+    "total_swap_volume_usd_2h45m": 131225.7,
+    "block0_total_sniped_supply_pct": 66.28,
+    "syndicate_block0_sniped_supply_pct": 35.43,
+    "syndicate_central_hub": "8LjA1UsdMXqKT6Qkrzf3WQnS9JZ1U7QChZGMb9xF69fs",
+    "syndicate_cex_deposit": "CiynH8bo4dqhpHxAinJGRjYK9U8p2bCQ7yoH5A71PftR",
+    "syndicate_total_initial_funding_sol": 21.491509,
+    "syndicate_total_cex_cashout_sol": 60.817958,
+    "syndicate_total_cex_cashout_usd": 3641.17,
+    "syndicate_net_realized_profit_sol": 40.815422,
+    "syndicate_net_realized_profit_usd": 2443.62,
+    "creator_fee_extracted_by_cj2xzpnr_sol": 9.264008,
+    "creator_fee_extracted_by_cj2xzpnr_usd": 554.64,
+    "website_treasury_claimed_sol_reported": 0.0,
+    "website_treasury_actual_spend_usdc": 21.75,
+    "protocol_boost_burn_sol": 17.584506,
+    "protocol_boost_burn_chips": 82408207.07,
+    "protocol_boost_burn_supply_pct": 8.2408,
+    "independent_retail_wallets": 1245,
+    "independent_retail_net_pnl_sol": -71.84,
+    "independent_retail_net_pnl_usd": -4301.21,
+    "cross_token_bot_wallet": "ARu4n5mFdZogZAravu7CcizaojWnS6oqka37gdLT5SZn",
+    "cross_token_bot_trades_2h45m": 184,
+    "cross_token_bot_volume_sol_2h45m": 131.31,
+    "pumpswap_wsol_reserve_migration_sol": 79.1745,
+    "pumpswap_wsol_reserve_27h_sol": 3.0004,
+    "pumpswap_wsol_drain_pct": -96.21,
+    "live_27h_price_usd": 1.403e-06,
+    "live_27h_liquidity_usd": 1389.9,
+    "live_27h_mcap_usd": 1403.0,
+    "live_27h_holders": 641,
+    "live_27h_pool_supply_pct": 94.0546
+  },
+  "deliverables": {
+    "01_ownership_network.csv": {
+      "rows": 20,
+      "bytes": 10757
+    },
+    "02_coordinated_wallets.csv": {
+      "rows": 43,
+      "bytes": 17173
+    },
+    "03_transaction_patterns.csv": {
+      "rows": 13,
+      "bytes": 4346
+    },
+    "04_capital_flow.csv": {
+      "rows": 26,
+      "bytes": 8291
+    },
+    "05_external_traders.csv": {
+      "rows": 48,
+      "bytes": 9122
+    },
+    "06_token_lifecycle.csv": {
+      "rows": 15,
+      "bytes": 3514
+    },
+    "07_evidence.csv": {
+      "rows": 28,
+      "bytes": 7490
+    },
+    "08_FINAL_REPORT.fa.md": {
+      "bytes": 27546
+    },
+    "09_RESEARCH_STATUS.json": {
+      "bytes": 3609
+    }
+  }
+}
