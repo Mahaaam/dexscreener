@@ -59,6 +59,16 @@ def run(directory):
             assert start <= ts < end
     assert abs((end - start).total_seconds() - summary["window_seconds"]) < 1e-6
     assert len(minutes) == int(summary["window_seconds"] // 60)
+    assert all(r.get("new_traders") not in ("", None) for r in minutes)
+    def order_key(row):
+        event = str(row.get("event_index") or "")
+        if event.startswith("cpi:"):
+            event = event[4:]
+        parts = event.split(".")
+        ins = int(parts[0]) if parts and parts[0].isdigit() else 0
+        inner = int(parts[1]) if len(parts) > 1 and parts[1].isdigit() else 0
+        return (int(row["slot"]), int(row.get("transaction_index") or 0), ins, inner)
+    assert trades == sorted(trades, key=order_key)
     buys = sum(1 for r in trades if r["side"] == "buy")
     sells = sum(1 for r in trades if r["side"] == "sell")
     assert buys == counts["buys"] and sells == counts["sells"]

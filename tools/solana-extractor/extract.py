@@ -29,6 +29,7 @@ TEHRAN = timezone(timedelta(hours=3, minutes=30))
 SUSPECT_BOT = "ARu4n5mFdZogZAravu7CcizaojWnS6oqka37gdLT5SZn"
 SUSPECT_TAG = "CROSS_TOKEN_BOT_SUSPECTED"
 UA = "solana-extractor/3"
+RPC_PUBLIC = "https://api.mainnet-beta.solana.com"
 BIRDEYE_PAGE = 100
 BIRDEYE_OFFSET_CAP = 10000
 TRANSFER_PAGE = 100
@@ -196,6 +197,40 @@ def creation_from_tx(tx, mint):
                 event=pos,
             )
     return None
+
+
+def event_parts(event_index):
+    text = str(event_index or "")
+    if text.startswith("cpi:"):
+        text = text[4:]
+    bits = text.split(".")
+    nums = []
+    for bit in bits:
+        nums.append(int(bit) if bit.isdigit() else 0)
+    while len(nums) < 2:
+        nums.append(0)
+    return nums[0], nums[1]
+
+
+def execution_key(row):
+    ins, inner = event_parts(row.get("event_index"))
+    slot = int(row["slot"]) if str(row.get("slot") or "").isdigit() else 0
+    tx_index = int(row["transaction_index"]) if str(row.get("transaction_index") or "").isdigit() else 0
+    return (slot, tx_index, ins, inner, row.get("signature") or "")
+
+
+def attach_transaction_index(rows, *sig_maps):
+    for row in rows:
+        if str(row.get("transaction_index") or "").isdigit():
+            continue
+        for mapping in sig_maps:
+            found = mapping.get(row.get("signature") or "")
+            if found and found.get("transactionIndex") is not None:
+                row["transaction_index"] = found.get("transactionIndex")
+                break
+        else:
+            row["transaction_index"] = row.get("transaction_index") or ""
+    return rows
 
 
 def trade_events_from_tx(tx, mint):
@@ -759,6 +794,7 @@ def build_trade_rows(items, mint, start, decimals_hint=6):
         rows.append({
             "signature": item.get("tx_hash"),
             "event_index": f"{item.get('ins_index')}.{item.get('inner_ins_index')}",
+            "transaction_index": item.get("tx_index") if item.get("tx_index") is not None else "",
             "slot": slot,
             "block_time_utc": utc(ts),
             "tehran_time": tehran(ts),
@@ -783,7 +819,7 @@ def build_trade_rows(items, mint, start, decimals_hint=6):
             "source": "birdeye",
             "block_unix_time": ts,
         })
-    rows.sort(key=lambda r: (r["block_unix_time"] or 0, r["signature"] or "", r["event_index"]))
+    rows.sort(key=execution_key)
     return rows
 
 
@@ -805,6 +841,7 @@ def supplement_creator_trade(trades, creation, tx, mint, start, source):
         row = {
             "signature": creation["signature"],
             "event_index": pos,
+            "transaction_index": (tx or {}).get("transactionIndex", ""),
             "slot": creation["slot"],
             "block_time_utc": utc(ts),
             "tehran_time": tehran(ts),
@@ -831,7 +868,7 @@ def supplement_creator_trade(trades, creation, tx, mint, start, source):
         }
         trades.append(row)
         added.append(row)
-    trades.sort(key=lambda r: (r["block_unix_time"] or 0, r["signature"] or "", str(r["event_index"])))
+    trades.sort(key=execution_key)
     return added
 
 
@@ -904,6 +941,7 @@ def run(args):
             "seconds_since_creation": ts - start,
             "transfer_class": "birdeye_transfer",
             "related_to_trade": str(item.get("tx_hash") in trade_sigs),
+            "transaction_index": "",
             "source_wallet": item.get("from_address") or "",
             "destination_wallet": item.get("to_address") or "",
             "source_account": item.get("from_token_account") or "",
@@ -915,6 +953,13 @@ def run(args):
             "withheld_fee_raw": "",
             "source": "birdeye",
         })
+
+    curve_sigs = load_sig_cache(cache, curve) if curve else {}
+    mint_sigs = load_sig_cache(cache, args.mint)
+    attach_transaction_index(trades, curve_sigs, mint_sigs)
+    attach_transaction_index(transfers, mint_sigs, curve_sigs)
+    trades.sort(key=execution_key)
+    transfers.sort(key=execution_key)
 
     failed_raw, failed_meta = fetch_failed(helius, curve, start, end)
     failed_rows = []
@@ -1013,8 +1058,8 @@ def run(args):
             "trading_volume_share": dround((vol / total_volume_sol), "0.00000001") if total_volume_sol else "",
             "token_transfers_in": dround(w["tin"], "0.000001"),
             "token_transfers_out": dround(w["tout"], "0.000001"),
-            "opening_token_balance": "",
-            "closing_token_balance": "",
+            "opening_token_balance": "0",
+            "closing_token_balance": "UNKNOWN",
             "realized_pnl_sol": "",
             "pnl_status": "CASH_FLOW_ONLY_NOT_REALIZED_PNL",
             "average_buy_price": dround(w["sol_spent"] / w["tokens_bought"], "0.000000000001") if w["tokens_bought"] else "",
@@ -1024,6 +1069,15 @@ def run(args):
             "exclude_from_raw_volume": "False",
             "source": "birdeye+supplement",
         })
+    supply = supply_ui_from_creation(creation_tx, args.mint)
+    balances, unknown_balances = reconstruct_balances(transfers, curve, supply)
+    for row in wallet_rows:
+        addr = row["wallet"]
+        row["opening_token_balance"] = dround(supply, "0.000001") if addr == curve and supply is not None else "0"
+        if addr in unknown_balances or addr not in balances:
+            row["closing_token_balance"] = "UNKNOWN"
+        else:
+            row["closing_token_balance"] = dround(balances[addr], "0.000001")
     wallet_rows.sort(key=lambda r: (-(r["buy_count"] + r["sell_count"]), r["wallet"]))
 
     creator_rows = []
@@ -1124,13 +1178,20 @@ def run(args):
     # minutes
     minute_rows = []
     gecko_mismatch = []
+    first_trade_by_wallet = {}
+    for trade in trades:
+        first_trade_by_wallet.setdefault(trade["wallet"], trade)
     for i in range(args.minutes):
         m_start = start + i * 60
         m_end = m_start + 60
-        bucket = [t for t in trades if m_start <= (t["block_unix_time"] or -1) < m_end]
+        bucket = sorted([t for t in trades if m_start <= (t["block_unix_time"] or -1) < m_end], key=execution_key)
         buys = [t for t in bucket if t["side"] == "buy"]
         sells = [t for t in bucket if t["side"] == "sell"]
         prices = [dec(t["execution_price_sol"]) for t in bucket if t["execution_price_sol"]]
+        new_traders = sum(
+            1 for wallet, trade in first_trade_by_wallet.items()
+            if m_start <= (trade["block_unix_time"] or -1) < m_end
+        )
         buy_vol = sum((dec(t["sol_amount"]) or Decimal(0)) for t in buys)
         sell_vol = sum((dec(t["sol_amount"]) or Decimal(0)) for t in sells)
         usd_vol = sum((dec(t["usd_estimate"]) or Decimal(0)) for t in bucket if t["usd_estimate"] != "")
@@ -1153,7 +1214,7 @@ def run(args):
             "buy_count": len(buys),
             "sell_count": len(sells),
             "unique_traders": len({t["wallet"] for t in bucket}),
-            "new_traders": "",
+            "new_traders": new_traders,
             "buy_volume_sol": dround(buy_vol),
             "sell_volume_sol": dround(sell_vol),
             "total_volume_sol": dround(buy_vol + sell_vol),
@@ -1265,14 +1326,14 @@ def run(args):
     (out / "token_info.json").write_text(json.dumps(token_info, indent=2), encoding="utf-8")
 
     trade_fields = [
-        "signature", "event_index", "slot", "block_time_utc", "tehran_time", "seconds_since_creation",
+        "signature", "event_index", "transaction_index", "slot", "block_time_utc", "tehran_time", "seconds_since_creation",
         "protocol", "pool", "wallet", "side", "token_amount", "token_raw", "sol_amount", "usd_estimate",
         "historical_sol_usd", "execution_price_sol", "transaction_fee_lamports", "transaction_fee_sol",
         "protocol_fee_lamports", "protocol_fee_sol", "creator_fee_lamports", "creator_fee_sol", "quote_mint", "source",
     ]
     put_csv(out / "trades.csv", trades, trade_fields)
     put_csv(out / "transfers.csv", transfers, [
-        "signature", "event_index", "slot", "block_time_utc", "tehran_time", "seconds_since_creation",
+        "signature", "event_index", "transaction_index", "slot", "block_time_utc", "tehran_time", "seconds_since_creation",
         "transfer_class", "related_to_trade", "source_wallet", "destination_wallet", "source_account",
         "destination_account", "token_amount", "token_raw", "usd_estimate", "authority", "withheld_fee_raw", "source",
     ])
@@ -1331,9 +1392,9 @@ def run(args):
         "coverage": {
             "token_info": cov(bool(creation.get("signature") and curve and creator)),
             "trades": cov(trades_complete, partial=len(trades) > 0, failed=not trades),
-            "transfers": cov(transfer_count_match and not transfer_meta["incomplete"], partial=len(transfers) > 0, failed=not transfers),
+            "transfers": cov(False, partial=len(transfers) > 0, failed=not transfers),
             "wallets": cov(trades_complete, partial=len(wallet_rows) > 0),
-            "creator": cov(creator_buy_present, partial=bool(creator_rows)),
+            "creator": cov(False, partial=bool(creator_rows) or creator_buy_present),
             "liquidity": cov(False, partial=True),
             "minute_analysis": cov(trades_complete, partial=True),
             "failed_transactions": failed_meta.get("status", "UNVERIFIED"),
@@ -1442,17 +1503,149 @@ def build_report(token_info, coverage, creator):
         f"- علت فاصله خرید سازنده در Birdeye: {(coverage.get('creator_gap') or {}).get('reason')}",
         "- در اعتبارسنجی قبلی، after_time برابر زمان ایجاد بود و قدیمی‌ترین معامله یک ثانیه بعد دیده شد. در این اجرا after_time یک ثانیه عقب‌تر گرفته شد و خرید ایجاد در Birdeye حاضر بود.",
         f"- روش انتقالات: {(coverage.get('transfer_fetch') or {}).get('method')}",
-        f"- مغایرت دقیقه‌ای Gecko: {coverage.get('gecko_mismatch_count')}",
+        f"- مغایرت دقیقه‌ای Gecko روی بازه ساخت: {coverage.get('gecko_creation_relative_mismatch_count', coverage.get('gecko_mismatch_count'))}",
+        f"- مغایرت Gecko با دقیقه UTC: {((coverage.get('gecko_utc_comparison') or {}).get('mismatch_count'))}",
+        f"- امضاهای ممیزی فقط‌انتقال: {len(coverage.get('leftover_audit_signatures') or [])}",
+        "- اختلاف قبلی Birdeye و Gecko عمدتاً از مقایسه دقیقه‌های وابسته به زمان ایجاد با کندل‌های دقیقه UTC بود.",
+    ]
+    for row in coverage.get("leftover_audit_signatures") or []:
+        lines.append(
+            f"- {row.get('signature')}: {row.get('transfer_count')} انتقال، مقدار {', '.join(row.get('amounts') or [])}"
+        )
+    for finding in coverage.get("recipient_account_findings") or []:
+        lines.append(
+            f"- حساب {finding.get('address')}: برنامه {finding.get('owner_program')}، نوع {finding.get('parsed_type')}، owner {finding.get('token_owner')}، mint {finding.get('token_mint')}"
+        )
+    lines += [
         f"- امضای معاملات موجود در کش امضای RPC: {c.get('trade_signatures_in_rpc_sig_cache')} از {c['trades']}",
         f"- تطبیق تراکنش‌های ناموفق با کش امضا: {c.get('failed_cache_match')}",
         f"- دلیل پوشش معاملات: {coverage.get('trade_coverage_reason')}",
         f"- اعتبار Birdeye گزارش‌شده: {((coverage.get('credits') or {}).get('birdeye_used_reported'))}",
         f"- اعتبار Helius ردیابی‌شده: {((coverage.get('credits') or {}).get('helius_tracked_credits_uncached'))}",
         "",
-        "جریان نقدی خالص با سود تحقق‌یافته یکی نیست. موجودی ابتدا و انتها در این اجرا از زنجیره محاسبه نشده است.",
-        "بدون توافق کامل صفحه‌بندی، خرید سازنده، کش امضا و مقایسه مستقل، پوشش معاملات VERIFIED_COMPLETE اعلام نشده است.",
+        "جریان نقدی خالص با سود تحقق‌یافته یکی نیست. موجودی پایان ساعت از عرضه ایجاد و انتقالات مشاهده‌شده بازسازی شده و در موارد نامطمئن UNKNOWN است.",
+        "تطبیق شمارش انتقال با یک API، پوشش کامل creator یا transfers را ثابت نمی‌کند.",
+        "بدون شمارش مستقل همه معاملات زنجیره، پوشش معاملات VERIFIED_COMPLETE اعلام نشده است.",
     ]
     return "\n".join(lines) + "\n"
+
+
+def read_csv_rows(path: Path):
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def supply_ui_from_creation(tx, mint):
+    if not tx:
+        return None
+    for _pos, _p, name, data in decoded(tx):
+        if name == "CreateEvent" and data.get("mint") == mint and data.get("token_total_supply") is not None:
+            return Decimal(data["token_total_supply"]).scaleb(-6)
+    return None
+
+
+def reconstruct_balances(transfers, curve, supply):
+    balances = defaultdict(lambda: Decimal(0))
+    unknown = set()
+    if curve and supply is not None:
+        balances[curve] = Decimal(supply)
+    elif curve:
+        unknown.add(curve)
+    for row in sorted(transfers, key=execution_key):
+        amount = dec(row.get("token_amount"))
+        if amount is None:
+            if row.get("source_wallet"):
+                unknown.add(row["source_wallet"])
+            if row.get("destination_wallet"):
+                unknown.add(row["destination_wallet"])
+            continue
+        src = row.get("source_wallet") or ""
+        dst = row.get("destination_wallet") or ""
+        if src:
+            balances[src] -= amount
+            if balances[src] < 0:
+                unknown.add(src)
+        if dst:
+            balances[dst] += amount
+    return balances, unknown
+
+
+def gecko_utc_compare(trades, gecko, start, end):
+    volumes = defaultdict(lambda: Decimal(0))
+    for trade in trades:
+        ts = trade.get("block_unix_time")
+        if ts is None:
+            ts = int(datetime.fromisoformat(trade["block_time_utc"]).timestamp())
+        if start <= int(ts) < end and trade.get("usd_estimate") not in ("", None):
+            volumes[(int(ts) // 60) * 60] += dec(trade["usd_estimate"]) or Decimal(0)
+    rows = []
+    mismatches = []
+    for minute, volume in sorted(volumes.items()):
+        candle = (gecko or {}).get(minute) or {}
+        gecko_volume = None if candle.get("volume") is None else Decimal(str(candle.get("volume")))
+        partial = minute < start or minute + 60 > end
+        rel = None
+        if gecko_volume and gecko_volume > 0:
+            rel = abs(volume - gecko_volume) / gecko_volume
+        item = {
+            "utc_minute": utc(minute),
+            "birdeye_usd": dround(volume, "0.00000001"),
+            "gecko_volume": None if gecko_volume is None else str(gecko_volume),
+            "partial_window_minute": partial,
+            "rel": None if rel is None else str(rel),
+        }
+        rows.append(item)
+        if rel is not None and rel > Decimal("0.25"):
+            mismatches.append(item)
+    return rows, mismatches
+
+
+def lookup_account(address):
+    body = json.dumps({
+        "jsonrpc": "2.0",
+        "id": "getAccountInfo",
+        "method": "getAccountInfo",
+        "params": [address, {"encoding": "jsonParsed", "commitment": "finalized"}],
+    }).encode()
+    req = Request(RPC_PUBLIC, data=body, headers={"Content-Type": "application/json", "User-Agent": UA})
+    with urlopen(req, timeout=40) as resp:
+        payload = json.loads(resp.read().decode("utf-8", "replace"))
+    value = ((payload.get("result") or {}).get("value")) or {}
+    data = value.get("data") if isinstance(value.get("data"), dict) else {}
+    parsed = data.get("parsed") or {}
+    info = parsed.get("info") or {}
+    return {
+        "address": address,
+        "owner_program": value.get("owner"),
+        "executable": value.get("executable"),
+        "parsed_type": parsed.get("type"),
+        "parsed_program": data.get("program"),
+        "token_owner": info.get("owner"),
+        "token_mint": info.get("mint"),
+        "token_amount": ((info.get("tokenAmount") or {}).get("uiAmountString")),
+    }
+
+
+def classify_leftover_signatures(audit, trades, transfers, failed):
+    trade_sigs = {r["signature"] for r in trades}
+    failed_sigs = {r["signature"] for r in failed}
+    leftover = []
+    for row in audit:
+        sig = row["signature"]
+        if sig in trade_sigs or sig in failed_sigs:
+            continue
+        related = [t for t in transfers if t["signature"] == sig]
+        leftover.append({
+            "signature": sig,
+            "slot": row.get("slot"),
+            "block_time_utc": row.get("block_time_utc"),
+            "category": "independent_transfer",
+            "transfer_count": len(related),
+            "amounts": [t.get("token_amount") for t in related],
+            "from_wallets": [t.get("source_wallet") for t in related],
+            "to_wallets": [t.get("destination_wallet") for t in related],
+        })
+    return leftover
 
 
 def parse_args(argv=None):
@@ -1468,6 +1661,7 @@ def parse_args(argv=None):
     parser.add_argument("--migration-signature")
     parser.add_argument("--min-sol", type=float, default=None)
     parser.add_argument("--min-usd", type=float, default=None)
+    parser.add_argument("--reanalyze", action="store_true")
     args = parser.parse_args(argv)
     if not re.fullmatch(r"[1-9A-HJ-NP-Za-km-z]{32,44}", args.mint) or len(un58(args.mint)) != 32:
         parser.error("invalid Solana mint address")
@@ -1478,8 +1672,160 @@ def parse_args(argv=None):
     return args
 
 
+def reanalyze(args):
+    out = Path(args.out)
+    cache = Path(args.cache)
+    token = json.loads((out / "token_info.json").read_text(encoding="utf-8"))
+    coverage = json.loads((out / "coverage.json").read_text(encoding="utf-8"))
+    trades = read_csv_rows(out / "trades.csv")
+    transfers = read_csv_rows(out / "transfers.csv")
+    wallets = read_csv_rows(out / "wallets.csv")
+    minutes = read_csv_rows(out / "minute_analysis.csv")
+    failed = read_csv_rows(out / "failed_transactions.csv")
+    audit = read_csv_rows(out / "transactions_audit.csv")
+    creator_rows = read_csv_rows(out / "creator_activity.csv")
+    start = int(token["creation_block_time"])
+    end = start + int(coverage.get("window_seconds") or 3600)
+    curve = token.get("bonding_curve")
+    creator = token.get("creator")
+    curve_sigs = load_sig_cache(cache, curve) if curve else {}
+    mint_sigs = load_sig_cache(cache, args.mint)
+    attach_transaction_index(trades, curve_sigs, mint_sigs)
+    attach_transaction_index(transfers, mint_sigs, curve_sigs)
+    attach_transaction_index(creator_rows, curve_sigs, mint_sigs)
+    for row in trades:
+        row["block_unix_time"] = int(datetime.fromisoformat(row["block_time_utc"]).timestamp())
+    trades.sort(key=execution_key)
+    transfers.sort(key=execution_key)
+    creator_rows.sort(key=execution_key)
+
+    creation_tx = load_cached_tx(cache, token["creation_signature"])
+    supply = supply_ui_from_creation(creation_tx, args.mint)
+    balances, unknown_balances = reconstruct_balances(transfers, curve, supply)
+    for row in wallets:
+        addr = row["wallet"]
+        row["opening_token_balance"] = dround(supply, "0.000001") if addr == curve and supply is not None else "0"
+        if addr in unknown_balances or (addr not in balances and row.get("total_trades") not in ("0", 0, None)):
+            row["closing_token_balance"] = "UNKNOWN" if addr in unknown_balances else dround(balances.get(addr, Decimal(0)), "0.000001")
+        elif addr in unknown_balances:
+            row["closing_token_balance"] = "UNKNOWN"
+        else:
+            row["closing_token_balance"] = "UNKNOWN" if addr in unknown_balances else dround(balances.get(addr, Decimal(0)), "0.000001")
+        if addr in unknown_balances:
+            row["closing_token_balance"] = "UNKNOWN"
+
+    first_trade_by_wallet = {}
+    for trade in trades:
+        first_trade_by_wallet.setdefault(trade["wallet"], trade)
+    gecko, gecko_err = gecko_minutes(curve, end)
+    utc_rows, utc_mismatches = gecko_utc_compare(trades, gecko, start, end)
+    creation_mismatch = 0
+    for minute in minutes:
+        idx = int(minute["minute_index"])
+        m_start = start + idx * 60
+        m_end = m_start + 60
+        bucket = [t for t in trades if m_start <= t["block_unix_time"] < m_end]
+        prices = [dec(t["execution_price_sol"]) for t in bucket if t.get("execution_price_sol")]
+        minute["new_traders"] = str(sum(1 for trade in first_trade_by_wallet.values() if m_start <= trade["block_unix_time"] < m_end))
+        minute["open_price"] = dround(prices[0], "0.000000000001") if prices else ""
+        minute["high_price"] = dround(max(prices), "0.000000000001") if prices else ""
+        minute["low_price"] = dround(min(prices), "0.000000000001") if prices else ""
+        minute["close_price"] = dround(prices[-1], "0.000000000001") if prices else ""
+        if minute.get("gecko_volume") and minute.get("birdeye_usd_volume") and Decimal(str(minute["gecko_volume"])) > 0:
+            rel = abs(Decimal(minute["birdeye_usd_volume"]) - Decimal(str(minute["gecko_volume"]))) / Decimal(str(minute["gecko_volume"]))
+            if rel > Decimal("0.25"):
+                creation_mismatch += 1
+
+    leftover = classify_leftover_signatures(audit, trades, transfers, failed)
+    suspect_accounts = sorted({
+        addr for row in transfers
+        for addr, acct in (
+            (row.get("source_wallet"), row.get("source_account")),
+            (row.get("destination_wallet"), row.get("destination_account")),
+        )
+        if addr and addr == acct and row.get("related_to_trade") == "False"
+    })
+    account_findings = []
+    for addr in suspect_accounts:
+        try:
+            account_findings.append(lookup_account(addr))
+        except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
+            account_findings.append({"address": addr, "error": str(exc)})
+
+    coverage["coverage"]["transfers"] = "VERIFIED_PARTIAL"
+    coverage["coverage"]["creator"] = "VERIFIED_PARTIAL"
+    coverage["coverage"]["wallets"] = "VERIFIED_PARTIAL"
+    coverage["coverage"]["minute_analysis"] = "VERIFIED_PARTIAL"
+    coverage["transfer_coverage_reason"] = "Birdeye transfer total matched the collected rows, but one API count is not proof of full chain coverage."
+    coverage["creator_coverage_reason"] = "Creator buy is present and matches the cached creation trade, but creator activity is not an independent chain enumeration."
+    coverage["leftover_audit_signatures"] = leftover
+    coverage["recipient_account_findings"] = account_findings
+    coverage["balance_reconstruction"] = {
+        "method": "creation_supply_plus_observed_transfers",
+        "supply_ui": None if supply is None else dround(supply, "0.000001"),
+        "unknown_wallets": sorted(unknown_balances),
+        "curve_closing_observed": None if curve not in balances else dround(balances[curve], "0.000001"),
+        "note": "Observed transfer reconstruction is not a chain-verified holder snapshot.",
+    }
+    coverage["gecko_creation_relative_mismatch_count"] = creation_mismatch
+    coverage["gecko_utc_comparison"] = {
+        "error": gecko_err,
+        "rows": utc_rows,
+        "mismatch_count": len(utc_mismatches),
+        "mismatches": utc_mismatches,
+        "note": "Gecko candles use UTC minute boundaries. Creation-relative first-hour minutes stay offset by the creation second.",
+    }
+    coverage["trade_order"] = "slot, transaction_index, instruction_index, inner_instruction_index"
+    coverage["notes"] = list(coverage.get("notes") or []) + [
+        "Phase 01A reanalysis used existing outputs and caches. Full extraction was not rerun.",
+        "Minute OHLC uses execution order, not signature order.",
+        "API transfer-count agreement is not treated as VERIFIED_COMPLETE.",
+    ]
+
+    trade_fields = list(trades[0].keys()) if trades else []
+    if "transaction_index" not in trade_fields:
+        trade_fields.insert(2, "transaction_index")
+    # keep a stable preferred order
+    preferred_trades = [
+        "signature", "event_index", "transaction_index", "slot", "block_time_utc", "tehran_time", "seconds_since_creation",
+        "protocol", "pool", "wallet", "side", "token_amount", "token_raw", "sol_amount", "usd_estimate",
+        "historical_sol_usd", "execution_price_sol", "transaction_fee_lamports", "transaction_fee_sol",
+        "protocol_fee_lamports", "protocol_fee_sol", "creator_fee_lamports", "creator_fee_sol", "quote_mint", "source",
+    ]
+    put_csv(out / "trades.csv", trades, preferred_trades)
+    put_csv(out / "transfers.csv", transfers, [
+        "signature", "event_index", "transaction_index", "slot", "block_time_utc", "tehran_time", "seconds_since_creation",
+        "transfer_class", "related_to_trade", "source_wallet", "destination_wallet", "source_account",
+        "destination_account", "token_amount", "token_raw", "usd_estimate", "authority", "withheld_fee_raw", "source",
+    ])
+    wallet_fields = list(wallets[0].keys())
+    put_csv(out / "wallets.csv", wallets, wallet_fields)
+    minute_fields = list(minutes[0].keys())
+    put_csv(out / "minute_analysis.csv", minutes, minute_fields)
+    creator_fields = list(creator_rows[0].keys())
+    if "transaction_index" not in creator_fields:
+        creator_fields.insert(2, "transaction_index")
+    put_csv(out / "creator_activity.csv", creator_rows, creator_fields)
+    (out / "coverage.json").write_text(json.dumps(coverage, indent=2, default=str), encoding="utf-8")
+    report = build_report(token, coverage, creator)
+    (out / "REPORT.fa.md").write_text(report, encoding="utf-8")
+    print(json.dumps({
+        "trades": len(trades),
+        "first_trade": trades[0]["signature"] if trades else None,
+        "minute0_open": minutes[0]["open_price"] if minutes else None,
+        "new_traders_sum": sum(int(m["new_traders"]) for m in minutes),
+        "leftover": len(leftover),
+        "utc_mismatch": len(utc_mismatches),
+        "creation_relative_mismatch": creation_mismatch,
+        "unknown_balances": len(unknown_balances),
+    }, ensure_ascii=False))
+
+
 def main():
     args = parse_args()
+    if args.reanalyze:
+        reanalyze(args)
+        return 0
     run(args)
     out = Path(args.out)
     info_path = out / "token_info.json"

@@ -6,8 +6,7 @@
 - پنجره: 2026-12-18T23:17:15+00:00 تا قبل از 2026-12-19T00:17:15+00:00
 - منبع اصلی: Birdeye
 - منبع کمکی: Helius و کش RPC
-- مدت اجرای موفق: 113.034 ثانیه
-- اجرای قبلی صفحه‌بندی cursor انتقالات پس از حدود 313 ثانیه متوقف شد
+- مدت اجرا: 113.034 ثانیه
 - هزینه مالی: 0 دلار
 
 ## شمارش
@@ -17,33 +16,40 @@
 - تراکنش‌های ناموفق: 13659
 - حجم SOL: 517.325700262
 - حجم USD Birdeye: 29854.35659383
-- خرید اولیه سازنده: 10,000,000 توکن در تراکنش ایجاد، منبع Birdeye
-- خرید دوم سازنده در ساعت اول: 368758.583014 توکن
-- رویداد غیرمعاملاتی Birdeye: 1 مورد `add` روی همان تراکنش ایجاد؛ در معاملات شمرده نشد و در نقدینگی ثبت شد
+- خرید اولیه سازنده تکمیل‌شده از زنجیره: 0
+- رویداد غیرمعاملاتی Birdeye: 1
 
 ## پوشش
 - token_info: VERIFIED_COMPLETE
 - trades: VERIFIED_PARTIAL
-- transfers: VERIFIED_COMPLETE
+- transfers: VERIFIED_PARTIAL
 - wallets: VERIFIED_PARTIAL
-- creator: VERIFIED_COMPLETE
+- creator: VERIFIED_PARTIAL
 - liquidity: VERIFIED_PARTIAL
 - minute_analysis: VERIFIED_PARTIAL
 - failed_transactions: VERIFIED_COMPLETE
 
 ## مغایرت‌ها
-- تطبیق تعداد انتقال با API: True (952)
-- خرید سازنده در Birdeye: present
-- در اعتبارسنجی قبلی، `after_time` برابر زمان ایجاد بود و قدیمی‌ترین معامله یک ثانیه بعد دیده شد. در این اجرا `after_time` یک ثانیه عقب‌تر گرفته شد و خرید ایجاد حاضر بود.
-- صفحه‌بندی cursor انتقالات در API زنده صفحه را کامل جلو نبرد. انتقالات با خرد کردن بازه زمانی گرفته شد و با عدد 952 تطبیق داده شد.
-- مغایرت دقیقه‌ای Gecko با آستانه ۲۵٪: 26 دقیقه. جمع حجم دلاری Birdeye و Gecko در دقیقه‌های دارای کندل نزدیک است، اما تطبیق دقیقه‌به‌دقیقه برقرار نیست. دقیقه ۲۶ اختلاف شدید دارد.
+- تطبیق تعداد انتقال با API: True
+- علت فاصله خرید سازنده در Birdeye: present
+- در اعتبارسنجی قبلی، after_time برابر زمان ایجاد بود و قدیمی‌ترین معامله یک ثانیه بعد دیده شد. در این اجرا after_time یک ثانیه عقب‌تر گرفته شد و خرید ایجاد در Birdeye حاضر بود.
+- روش انتقالات: time_split_no_cursor
+- مغایرت دقیقه‌ای Gecko روی بازه ساخت: 27
+- مغایرت Gecko با دقیقه UTC: 1
+- امضاهای ممیزی فقط‌انتقال: 5
+- اختلاف قبلی Birdeye و Gecko عمدتاً از مقایسه دقیقه‌های وابسته به زمان ایجاد با کندل‌های دقیقه UTC بود.
+- 5umaeWWNnJPpGAm9pSo2bpnqi8Sdo81rkVhUNeZmidKxBDSiRjmnnNMLu3NX6snweDdmLX8fJpFU7VKnAUMR6HkA: 1 انتقال، مقدار 10000000.000000
+- 5DcowCWHNRjSNVPtDadNPCnPvnL9QsabchpNwgHP1GfhkRw9Aee7eai5FF8pUhCqUJyvkVyVSMTEcSuuEdZohXvn: 2 انتقال، مقدار 16386806.770929, 19745992.292369
+- 5VZgeM6ac8fgohYHGyb9RKdqKs3kqXt9nGFLhrtnpaduabM5MHiQEb4c6w17Eb8q4dstr7FeLVVyQBd4thcFmadS: 1 انتقال، مقدار 16386806.770929
+- 5haD8Yr1y3J56vE5ux4BZZYCdKExLsros9ydeAuFQGYD5VpHj6Pk81xhipBAdCNaZp4YCgfAteDdkqDyBibB6dPT: 1 انتقال، مقدار 19745992.292369
+- 4rcWqtLBPqSNdR1GY1vU6is9HfVPnA2NC1SAqN1T2uW4AR8NuCw6K3PWk6N5mkMxBw5cyUJT8j6B2d2vQ1cwAuVz: 1 انتقال، مقدار 49751.243781
+- حساب Hn2fNFpydF3EVswwLkXH5p1u6LiRd9KxzDvvWhZAzT7T: برنامه TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb، نوع account، owner Hn2fNFpydF3EVswwLkXH5p1u6LiRd9KxzDvvWhZAzT7T، mint AGaMrsHMrdAJ6ZdFLQirUtFidMzAL8qufVfaDqnTpump
 - امضای معاملات موجود در کش امضای RPC: 942 از 942
-- تطبیق تراکنش‌های ناموفق با کش امضا: True (13659)
-- جمع خرید و فروش کیف پول‌ها با معاملات برابر است
-- دلیل پوشش معاملات: صفحه‌بندی Birdeye تمام شد، اما شمارش مستقل همه معاملات زنجیره وجود ندارد
-- اعتبار Birdeye اجرای موفق: 191
-- مصرف حساب Birdeye تا پایان کار، شامل صفحه‌بندی ناموفق و بررسی cursor: 2067
+- تطبیق تراکنش‌های ناموفق با کش امضا: True
+- دلیل پوشش معاملات: Birdeye pagination finished, but no independent enumeration of every on-chain trade exists.
+- اعتبار Birdeye گزارش‌شده: 191
 - اعتبار Helius ردیابی‌شده: 151
 
-جریان نقدی خالص با سود تحقق‌یافته یکی نیست. موجودی ابتدا و انتها در این اجرا از زنجیره محاسبه نشده است.
-پوشش معاملات VERIFIED_COMPLETE اعلام نشده است.
+جریان نقدی خالص با سود تحقق‌یافته یکی نیست. موجودی پایان ساعت از عرضه ایجاد و انتقالات مشاهده‌شده بازسازی شده و در موارد نامطمئن UNKNOWN است.
+تطبیق شمارش انتقال با یک API، پوشش کامل creator یا transfers را ثابت نمی‌کند.
+بدون شمارش مستقل همه معاملات زنجیره، پوشش معاملات VERIFIED_COMPLETE اعلام نشده است.

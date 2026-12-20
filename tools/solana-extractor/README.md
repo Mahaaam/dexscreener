@@ -20,7 +20,7 @@ From this directory:
 python extract.py AGaMrsHMrdAJ6ZdFLQirUtFidMzAL8qufVfaDqnTpump --minutes 60 --migration-signature 67W4bgupMPcN7JLj9mN5V8785dKYUXg8WQmRwdYhxkbBap4K8u45r5vaKpJrqjJwb7NJi8TCtc7YbjePXSujHd1T --out results/Rattle_Client --resume
 ```
 
-`--resume` reuses `.api-cache/` responses and the checkpoint. Amount filters `--min-sol` and `--min-usd` affect analysis counts only. Raw CSV files stay unfiltered.
+`--resume` reuses `.api-cache/` responses and the checkpoint. `--reanalyze` rebuilds order, minute OHLC, new traders, and balances from existing outputs and caches without fetching Birdeye history again. Amount filters `--min-sol` and `--min-usd` affect analysis counts only. Raw CSV files stay unfiltered.
 
 Validate CSV integrity with `python validate.py results/Rattle_Client`. This is not a chain-completeness proof.
 
