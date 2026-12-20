@@ -1,0 +1,96 @@
+{
+  "agent_id": "GROK-01-SixM",
+  "token_name": "SixM",
+  "mint": "HHZ7Mq8rGp8jSeFHqAB7KeC2RY3hzWfjsueGsJ6rpump",
+  "pool_address": "5jUWCq5Z7RZGXuP6xt5cpPvwYB1zXPJPoii5fiNL7Kts",
+  "bonding_curve_address": "HgrfaPJm1Mjp1q4BbhGmC3hNMZXkDp39kDGvq8YaHMya",
+  "phase": "phase-03",
+  "status": "COMPLETED",
+  "started_at_utc": "2026-12-20T22:20:13Z",
+  "completed_at_utc": "2026-12-20T22:32:23Z",
+  "github_repo": "Mahaaam/dexscreener",
+  "github_branch": "phase-03/01-SixM",
+  "github_path": "research/phase-03/01-SixM/",
+  "commit_sha": "0c626a48bf9b63d87af0277ccec8eb898468a4de",
+  "api_usage": {
+    "paid_api_calls": 0,
+    "paid_cost_usd": 0.0,
+    "free_rpc_calls": 146,
+    "free_rest_api_calls": 6,
+    "total_api_calls": 152,
+    "sources_used": [
+      "Existing Phase 01 & Review 04 verified on-chain datasets (/workspace/dexscreener-repo/research/phase-01/review-04-sixm/)",
+      "Existing Phase 02 cross-token dataset (/workspace/dexscreener-repo/research/phase-02/cross_token_wallets.csv)",
+      "Free Public Solana RPC (solana-rpc.publicnode.com)",
+      "Free DexScreener Public API",
+      "Free GeckoTerminal Public API",
+      "Free RugCheck Public API"
+    ]
+  },
+  "data_coverage": {
+    "token_creation_utc": "2026-12-19T18:26:50Z",
+    "migration_utc": "2026-12-19T18:41:06Z",
+    "full_tx_cutoff_utc": "2026-12-19T21:56:00Z",
+    "full_tx_coverage_pct": 100.0,
+    "full_tx_normal_swaps": 26273,
+    "hour_1_normal_swaps": 17360,
+    "post_hour_1_normal_swaps": 8913,
+    "live_snapshot_utc": "2026-12-20T22:20:00Z",
+    "token_age_hours_at_live": 27.9,
+    "right_censored_windows": [
+      "3d",
+      "7d"
+    ],
+    "limitations": [
+      "Transaction-level 100% coverage ends at the Phase 01/Review 04 cutoff (2026-12-19T21:56:00Z, ~3.5h post-launch); post-cutoff 3.5h-28h lifecycle uses GeckoTerminal 15m/1h OHLCV, live DexScreener/RugCheck snapshots, and targeted RPC inspections on creator, fee claimer, escrow, collector, and top-20 holders.",
+      "3d and 7d lifecycle windows have not yet elapsed as of 2026-12-20T22:20:00Z and are marked RIGHT_CENSORED.",
+      "For H1_SYNC_CLIQUE_5, each wallet had >100 signatures so earliest funding source was outside the free 100-sig window; ownership link is conservatively tagged UNKNOWN."
+    ]
+  },
+  "key_metrics": {
+    "live_price_usd": 0.0002194,
+    "live_price_sol": 3.685e-06,
+    "live_sol_usd_rate": 59.54,
+    "ath_price_usd": 0.00047343,
+    "ath_utc": "2026-12-19T23:00:00Z",
+    "live_drawdown_from_ath_pct": -53.66,
+    "live_fdv_usd": 218947.0,
+    "live_liquidity_usd": 34237.04,
+    "live_24h_volume_usd": 912670.66,
+    "cumulative_28h_volume_usd": 2113392.94,
+    "live_total_holders": 5056,
+    "creator_wallet": "FiRXNvGST9SFQKq1KzmXxyYD2BFDj8QyGhazhfvAX7uz",
+    "creator_bundle_network_wallets": 22,
+    "creator_bundle_collector": "AmhNVheFCYMy7yREeXcQT7znvqhwgz6BqtWWjXvt42az",
+    "creator_bundle_final_dest": "DpqgzCvdLvyf6uCTiXf6rVY79W8NvCTHeYcTiyaMk6qk",
+    "creator_bundle_exact_sweep_slot": 483511849,
+    "creator_bundle_swept_sol": 242.767534,
+    "creator_bundle_supply_acquired_pct": 39.64,
+    "creator_bundle_net_cashflow_sol": 212.4446,
+    "creator_bundle_net_cashflow_usd": 12649.69,
+    "creator_fees_35h_total_sol": 157.916517,
+    "creator_fees_28h_claimed_sol": 293.102922,
+    "creator_fees_28h_unclaimed_vault_sol": 1.743289,
+    "creator_fees_28h_total_sol": 294.846211,
+    "creator_escrow_locked_tokens": 9950248.756218,
+    "protocol_boost_sol": 17.58526,
+    "protocol_boost_burned_tokens": 15686676.449562,
+    "cross_token_overlap_wallets": 992,
+    "cross_token_bot_suspected_wallet": "ARu4n5mFdZogZAravu7CcizaojWnS6oqka37gdLT5SZn"
+  },
+  "deliverables": [
+    "01_ownership_network.csv",
+    "02_coordinated_wallets.csv",
+    "03_transaction_patterns.csv",
+    "04_capital_flow.csv",
+    "05_external_traders.csv",
+    "06_token_lifecycle.csv",
+    "07_evidence.csv",
+    "08_FINAL_REPORT.fa.md",
+    "09_RESEARCH_STATUS.json"
+  ],
+  "prior_commits": [
+    "1c8b2727a22dbe1bcd2282c6e0e9a3541c9b2d1b",
+    "0c626a48bf9b63d87af0277ccec8eb898468a4de"
+  ]
+}
