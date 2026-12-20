@@ -111,11 +111,13 @@ CHIPS در ساعت اول علاوه بر Pump.fun و PumpSwap، معامله `
 - شمار تراکنش ناموفق بدون تطبیق مستقل کش RPC جزئی می‌ماند.
 
 ## فایل‌ها و ثبت GitHub
-داده و کد این فاز پس از ثبت GitHub با SHA نهایی به‌روز می‌شود.
-- https://github.com/Mahaaam/dexscreener/tree/main/research/phase-02
-- https://github.com/Mahaaam/dexscreener/blob/main/research/phase-02/token_selection.csv
-- https://github.com/Mahaaam/dexscreener/blob/main/research/phase-02/selection_methodology.fa.md
-- https://github.com/Mahaaam/dexscreener/tree/main/research/phase-02/tokens
-- https://github.com/Mahaaam/dexscreener/tree/main/research/phase-02/comparative
-- https://github.com/Mahaaam/dexscreener/blob/main/research/phase-02/PHASE_02_REPORT.fa.md
-- https://github.com/Mahaaam/dexscreener/blob/main/research/phase-02/credit_ledger.json
+داده و کد این فاز در commit `00eaaabe2b77ff0e5241966b6686910e715f89d0` ثبت شد.
+- https://github.com/Mahaaam/dexscreener/tree/00eaaabe2b77ff0e5241966b6686910e715f89d0/research/phase-02
+- https://github.com/Mahaaam/dexscreener/blob/00eaaabe2b77ff0e5241966b6686910e715f89d0/research/phase-02/token_selection.csv
+- https://github.com/Mahaaam/dexscreener/blob/00eaaabe2b77ff0e5241966b6686910e715f89d0/research/phase-02/selection_methodology.fa.md
+- https://github.com/Mahaaam/dexscreener/tree/00eaaabe2b77ff0e5241966b6686910e715f89d0/research/phase-02/tokens
+- https://github.com/Mahaaam/dexscreener/tree/00eaaabe2b77ff0e5241966b6686910e715f89d0/research/phase-02/comparative
+- https://github.com/Mahaaam/dexscreener/blob/00eaaabe2b77ff0e5241966b6686910e715f89d0/research/phase-02/PHASE_02_REPORT.fa.md
+- https://github.com/Mahaaam/dexscreener/blob/00eaaabe2b77ff0e5241966b6686910e715f89d0/research/phase-02/credit_ledger.json
+- https://github.com/Mahaaam/dexscreener/tree/00eaaabe2b77ff0e5241966b6686910e715f89d0/research/phase-02/tokens/BarkLM
+- https://github.com/Mahaaam/dexscreener/tree/00eaaabe2b77ff0e5241966b6686910e715f89d0/research/phase-02/tokens/RatX
