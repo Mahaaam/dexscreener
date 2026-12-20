@@ -1,0 +1,11 @@
+{
+  "birdeye_baseline_usage": 2068,
+  "birdeye_account_usage": 17069,
+  "birdeye_account_remaining": 12931,
+  "birdeye_phase_used": 15001,
+  "birdeye_phase_cap": 15000,
+  "helius_phase_used": 2448,
+  "helius_phase_cap": 20000,
+  "previous_usage_reset": false,
+  "note": "Phase 02 cumulative usage is preserved. Cap raised from 5000 to 15000. Helius cap remains 20000."
+}

@@ -13,7 +13,9 @@
     "signature": "4GovXCdHJNbfUxxpUMzv9kpU6DcbL1cvzPL9g7d4JmDYv9v1RXqaa62ZxKGydCQcesWQt5mNfocqmwdzPa8U1PRx",
     "slot": 483501240,
     "block_time": 1797704758,
-    "source": "helius"
+    "source": "helius",
+    "create_event_creator": "EArQZbNCTQ8JDHNbCsoFVJK9qESqeiHguGtTSuT8kAXR",
+    "create_user": "EArQZbNCTQ8JDHNbCsoFVJK9qESqeiHguGtTSuT8kAXR"
   },
   "counts": {
     "trades": 1093,

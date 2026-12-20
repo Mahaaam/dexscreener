@@ -13,5 +13,7 @@
   "decimals": 6,
   "window_start_utc": "2026-12-19T19:25:37+00:00",
   "window_end_exclusive_utc": "2026-12-19T20:25:37+00:00",
-  "source": "rpc_cache"
+  "source": "rpc_cache",
+  "create_event_creator": "CznPgJz4AzXm64D3seXvHUHymkFZzK4HkDhNivfbUMRV",
+  "create_user": "CznPgJz4AzXm64D3seXvHUHymkFZzK4HkDhNivfbUMRV"
 }

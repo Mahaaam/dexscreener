@@ -1,0 +1,19 @@
+{
+  "mint": "6NDJtvGXBgsPE5xBDRYjoePkWxNrR5nm36cspjkMpump",
+  "name": "RatX",
+  "symbol": "RatX",
+  "uri": "https://ipfs.io/ipfs/bafkreiazkekijk7kei7zqhpc3t3knpfxareod6fsobabjjk2lfrgsr5ayu",
+  "creator": "CQZrVJJRAYHRwYtELAGtaaoKbbj3GuRS2zYAV6FPzydk",
+  "create_event_creator": "CQZrVJJRAYHRwYtELAGtaaoKbbj3GuRS2zYAV6FPzydk",
+  "create_user": "CQZrVJJRAYHRwYtELAGtaaoKbbj3GuRS2zYAV6FPzydk",
+  "bonding_curve": "2waoMwaCQoA1DoPoww4VAVpgmthVbd7qMdLsyr6CjKE2",
+  "creation_signature": "3XAoe9H1FdusTXgUGzQxmhkiD6NYnTXGWkseAtRQzqMKZmueS54ak54FtzYjJvcwY3TBDzYc2bnSHiqKB1w5mzrC",
+  "creation_slot": 483522488,
+  "creation_block_time": 1797709372,
+  "creation_utc": "2026-12-19T19:42:52+00:00",
+  "creation_tehran": "2026-12-19T23:12:52+03:30",
+  "decimals": 6,
+  "window_start_utc": "2026-12-19T19:42:52+00:00",
+  "window_end_exclusive_utc": "2026-12-19T20:42:52+00:00",
+  "source": "helius"
+}

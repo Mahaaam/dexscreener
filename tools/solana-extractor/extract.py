@@ -252,12 +252,47 @@ class ApiError(RuntimeError):
 
 
 class HttpClient:
-    def __init__(self, cache_dir: Path, secrets: list[str]):
+    def __init__(self, cache_dir: Path, secrets: list[str], ledger_path: Path | None = None):
         self.cache_dir = cache_dir
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.secrets = [s for s in secrets if s]
         self.stats = Counter()
         self.last_ts = {"birdeye": 0.0, "helius": 0.0, "other": 0.0}
+        self.ledger_path = ledger_path
+        self.ledger = None
+        if ledger_path and ledger_path.exists():
+            self.ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+
+    def save_ledger(self):
+        if self.ledger_path and self.ledger is not None:
+            self.ledger_path.parent.mkdir(parents=True, exist_ok=True)
+            self.ledger_path.write_text(json.dumps(self.ledger, indent=2), encoding="utf-8")
+
+    def check_budget(self, service, credit_cost):
+        if not self.ledger or service not in ("birdeye", "helius"):
+            return
+        cost = max(int(credit_cost or 0), 1 if service == "birdeye" else 0)
+        if service == "birdeye":
+            used = int(self.ledger.get("birdeye_phase_used") or 0)
+            cap = int(self.ledger.get("birdeye_phase_cap") or 0)
+            remaining = self.ledger.get("birdeye_account_remaining")
+            if cap and used + cost > cap:
+                raise SystemExit(f"STOP birdeye phase cap: used {used} + {cost} > {cap}")
+            if remaining is not None and int(remaining) <= 0:
+                raise SystemExit("STOP birdeye account remaining is zero")
+        else:
+            used = int(self.ledger.get("helius_phase_used") or 0)
+            cap = int(self.ledger.get("helius_phase_cap") or 0)
+            if cap and used + max(int(credit_cost or 0), 0) > cap:
+                raise SystemExit(f"STOP helius phase cap: used {used} + {credit_cost} > {cap}")
+
+    def add_budget(self, service, credit_cost):
+        if not self.ledger or service not in ("birdeye", "helius"):
+            return
+        key = "birdeye_phase_used" if service == "birdeye" else "helius_phase_used"
+        add = max(int(credit_cost or 0), 1 if service == "birdeye" else 0)
+        self.ledger[key] = int(self.ledger.get(key) or 0) + add
+        self.save_ledger()
 
     def redact(self, text: str) -> str:
         for secret in self.secrets:
@@ -274,6 +309,7 @@ class HttpClient:
             self.stats["cache_hits"] += 1
             self.stats[f"{service}_cache_hits"] += 1
             return json.loads(path.read_text(encoding="utf-8"))
+        self.check_budget(service, credit_cost)
         if min_interval:
             wait = min_interval - (time.time() - self.last_ts.get(service, 0))
             if wait > 0:
@@ -281,6 +317,7 @@ class HttpClient:
         data = None if body is None else json.dumps(body).encode()
         last_err = None
         for attempt in range(5):
+            self.check_budget(service, credit_cost)
             req = Request(url, data=data, headers=headers, method=method)
             try:
                 with urlopen(req, timeout=timeout) as resp:
@@ -289,6 +326,7 @@ class HttpClient:
                 self.stats[f"{service}_requests"] += 1
                 self.last_ts[service] = time.time()
                 self.stats[f"{service}_credits"] += credit_cost
+                self.add_budget(service, credit_cost)
                 if path:
                     path.parent.mkdir(parents=True, exist_ok=True)
                     path.write_text(json.dumps(payload), encoding="utf-8")
@@ -298,6 +336,7 @@ class HttpClient:
                 self.stats["http_attempts"] += 1
                 self.stats[f"{service}_requests"] += 1
                 self.last_ts[service] = time.time()
+                self.add_budget(service, credit_cost)
                 last_err = ApiError(self.redact(f"HTTP {e.code}: {raw[:240]}"), status=e.code, retryable=e.code in (429, 500, 502, 503, 504))
                 if e.code == 429:
                     self.stats["rate_limit"] += 1
@@ -965,6 +1004,37 @@ def supplement_creator_trade(trades, creation, tx, mint, start, source):
     return added
 
 
+def cumulative_runtime(prior_coverage, started):
+    prior = float((prior_coverage or {}).get("runtime_seconds") or 0)
+    return round(prior + (time.time() - started), 3)
+
+
+def cumulative_credits(prior_coverage, credits_before, credits_after, birdeye_used, http):
+    prior = (prior_coverage or {}).get("credits") or {}
+    prior_birdeye = prior.get("birdeye_used_cumulative")
+    if prior_birdeye is None:
+        prior_birdeye = prior.get("birdeye_used_reported") or 0
+    prior_helius = prior.get("helius_used_cumulative")
+    if prior_helius is None:
+        prior_helius = prior.get("helius_tracked_credits_uncached") or 0
+    run_birdeye = birdeye_used if birdeye_used is not None else http.stats["birdeye_credits"]
+    return {
+        "birdeye_before": credits_before,
+        "birdeye_after": credits_after,
+        "birdeye_used_reported": birdeye_used,
+        "birdeye_used_cumulative": int(prior_birdeye or 0) + int(run_birdeye or 0),
+        "birdeye_tracked_cu_uncached": http.stats["birdeye_credits"],
+        "helius_tracked_credits_uncached": http.stats["helius_credits"],
+        "helius_used_cumulative": int(prior_helius or 0) + int(http.stats["helius_credits"] or 0),
+        "birdeye_requests_uncached": http.stats["birdeye_requests"],
+        "helius_requests_uncached": http.stats["helius_requests"],
+        "http_attempts": http.stats["http_attempts"],
+        "cache_hits": http.stats["cache_hits"],
+        "rate_limit_responses": http.stats["rate_limit"],
+        "resume_does_not_reset_counters": True,
+    }
+
+
 def run(args):
     started = time.time()
     load_dotenv()
@@ -978,7 +1048,12 @@ def run(args):
     api_cache = Path(args.api_cache)
     ckpt_path = out / "checkpoint.json"
     checkpoint = load_checkpoint(ckpt_path) if args.resume else {}
-    http = HttpClient(api_cache, [birdeye_key, helius_key])
+    ledger_path = Path(args.phase_ledger) if getattr(args, "phase_ledger", "") else None
+    http = HttpClient(api_cache, [birdeye_key, helius_key], ledger_path)
+    prior_coverage = {}
+    coverage_path = out / "coverage.json"
+    if args.resume and coverage_path.exists():
+        prior_coverage = json.loads(coverage_path.read_text(encoding="utf-8"))
     birdeye = Birdeye(birdeye_key, http)
     helius = Helius(helius_key, http) if helius_key else None
 
@@ -1081,6 +1156,16 @@ def run(args):
         credits_after = birdeye.credits()
     except ApiError as e:
         print(f"Birdeye credits after failed: {e}", file=sys.stderr)
+    if http.ledger and credits_after:
+        usage = (((credits_after.get("data") or {}).get("usage") or {}).get("total"))
+        remaining = (((credits_after.get("data") or {}).get("remaining") or {}).get("total"))
+        baseline = int(http.ledger.get("birdeye_baseline_usage") or 0)
+        if usage is not None:
+            http.ledger["birdeye_account_usage"] = usage
+            http.ledger["birdeye_phase_used"] = max(int(http.ledger.get("birdeye_phase_used") or 0), int(usage) - baseline)
+        if remaining is not None:
+            http.ledger["birdeye_account_remaining"] = remaining
+        http.save_ledger()
 
     # wallets
     wallets = {}
@@ -1423,8 +1508,8 @@ def run(args):
         "symbol": creation.get("symbol"),
         "uri": creation.get("uri"),
         "creator": creator,
-        "create_event_creator": creation.get("creator"),
-        "create_user": creation.get("user"),
+        "create_event_creator": creation.get("creator") or "UNKNOWN",
+        "create_user": creation.get("user") or "UNKNOWN",
         "bonding_curve": curve,
         "creation_signature": creation["signature"],
         "creation_slot": creation["slot"],
@@ -1488,7 +1573,8 @@ def run(args):
         "creation": {
             **{k: creation.get(k) for k in ("name", "symbol", "mint", "bonding_curve", "user", "signature", "slot", "block_time", "source")},
             "creator": creator,
-            "create_event_creator": creation.get("creator"),
+            "create_event_creator": creation.get("creator") or "UNKNOWN",
+            "create_user": creation.get("user") or "UNKNOWN",
         },
         "counts": {
             "trades": len(trades),
@@ -1567,19 +1653,8 @@ def run(args):
             "filtered_trade_count": len(filtered),
             "raw_unfiltered": True,
         },
-        "credits": {
-            "birdeye_before": credits_before,
-            "birdeye_after": credits_after,
-            "birdeye_used_reported": birdeye_used,
-            "birdeye_tracked_cu_uncached": http.stats["birdeye_credits"],
-            "helius_tracked_credits_uncached": http.stats["helius_credits"],
-            "birdeye_requests_uncached": http.stats["birdeye_requests"],
-            "helius_requests_uncached": http.stats["helius_requests"],
-            "http_attempts": http.stats["http_attempts"],
-            "cache_hits": http.stats["cache_hits"],
-            "rate_limit_responses": http.stats["rate_limit"],
-        },
-        "runtime_seconds": round(time.time() - started, 3),
+        "credits": cumulative_credits(prior_coverage, credits_before, credits_after, birdeye_used, http),
+        "runtime_seconds": cumulative_runtime(prior_coverage, started),
         "financial_cost_usd": 0,
         "notes": [
             "Raw trades and transfers are stored without amount filters.",
@@ -1797,6 +1872,7 @@ def parse_args(argv=None):
     parser.add_argument("--min-sol", type=float, default=None)
     parser.add_argument("--min-usd", type=float, default=None)
     parser.add_argument("--reanalyze", action="store_true")
+    parser.add_argument("--phase-ledger", default="")
     args = parser.parse_args(argv)
     if not re.fullmatch(r"[1-9A-HJ-NP-Za-km-z]{32,44}", args.mint) or len(un58(args.mint)) != 32:
         parser.error("invalid Solana mint address")

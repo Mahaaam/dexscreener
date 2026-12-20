@@ -1,0 +1,19 @@
+{
+  "mint": "7Nvx3fLbaJ5VKLFALPBdFxMckN8HmPD393azk87npump",
+  "name": "Astra Dog Translator",
+  "symbol": "BarkLM",
+  "uri": "https://j7m.io/metadata/906d39a3ea754b36.json",
+  "creator": "6jvnxgLCBL35v39CRhPwed3Jvm6cMBRTn7WRLCEHPu5d",
+  "create_event_creator": "6jvnxgLCBL35v39CRhPwed3Jvm6cMBRTn7WRLCEHPu5d",
+  "create_user": "6jvnxgLCBL35v39CRhPwed3Jvm6cMBRTn7WRLCEHPu5d",
+  "bonding_curve": "66jy3o4ZEyRrypCs8ZqC7XzXyYuWwyoVAR3h9AydSmEo",
+  "creation_signature": "5jpNJK15SvpwMhvYhmTAYQsGKn6wHYLTohoam1hV2PbRUw4YUsZezsEmF5dzjY6X6GzhL8vZ1F9FXnWmxfCNTLEr",
+  "creation_slot": 483519238,
+  "creation_block_time": 1797708664,
+  "creation_utc": "2026-12-19T19:31:04+00:00",
+  "creation_tehran": "2026-12-19T23:01:04+03:30",
+  "decimals": 6,
+  "window_start_utc": "2026-12-19T19:31:04+00:00",
+  "window_end_exclusive_utc": "2026-12-19T20:31:04+00:00",
+  "source": "helius"
+}

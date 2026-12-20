@@ -1,0 +1,736 @@
+{
+  "mint": "6NDJtvGXBgsPE5xBDRYjoePkWxNrR5nm36cspjkMpump",
+  "window_seconds": 3600,
+  "start_utc": "2026-12-19T19:42:52+00:00",
+  "end_exclusive_utc": "2026-12-19T20:42:52+00:00",
+  "creation": {
+    "name": "RatX",
+    "symbol": "RatX",
+    "mint": "6NDJtvGXBgsPE5xBDRYjoePkWxNrR5nm36cspjkMpump",
+    "bonding_curve": "2waoMwaCQoA1DoPoww4VAVpgmthVbd7qMdLsyr6CjKE2",
+    "user": "CQZrVJJRAYHRwYtELAGtaaoKbbj3GuRS2zYAV6FPzydk",
+    "signature": "3XAoe9H1FdusTXgUGzQxmhkiD6NYnTXGWkseAtRQzqMKZmueS54ak54FtzYjJvcwY3TBDzYc2bnSHiqKB1w5mzrC",
+    "slot": 483522488,
+    "block_time": 1797709372,
+    "source": "helius",
+    "creator": "CQZrVJJRAYHRwYtELAGtaaoKbbj3GuRS2zYAV6FPzydk",
+    "create_event_creator": "CQZrVJJRAYHRwYtELAGtaaoKbbj3GuRS2zYAV6FPzydk",
+    "create_user": "CQZrVJJRAYHRwYtELAGtaaoKbbj3GuRS2zYAV6FPzydk"
+  },
+  "counts": {
+    "trades": 8687,
+    "buys": 4864,
+    "sells": 3823,
+    "transfers": 8962,
+    "wallets": 1827,
+    "unique_trader_wallets": 1767,
+    "transfer_participant_wallets": 1823,
+    "failed": 38178,
+    "unique_signatures": 46770,
+    "creator_activity": 4,
+    "supplemented_trades": 0,
+    "trade_signatures_in_rpc_sig_cache": 0,
+    "rpc_cache_failed_signatures": 0,
+    "failed_cache_match": false
+  },
+  "volume_sol": "3250.104560276",
+  "volume_usd": "194596.42108143",
+  "coverage": {
+    "token_info": "VERIFIED_COMPLETE",
+    "trades": "VERIFIED_PARTIAL",
+    "transfers": "VERIFIED_PARTIAL",
+    "wallets": "VERIFIED_PARTIAL",
+    "creator": "VERIFIED_PARTIAL",
+    "liquidity": "VERIFIED_PARTIAL",
+    "minute_analysis": "VERIFIED_PARTIAL",
+    "failed_transactions": "VERIFIED_PARTIAL"
+  },
+  "trade_coverage_reason": "Some Birdeye trade signatures are absent from the RPC signature cache.",
+  "trade_fetch": {
+    "pages": 88,
+    "splits": 0,
+    "incomplete": false,
+    "notes": [],
+    "windows": [
+      [
+        1797709372,
+        1797712972
+      ]
+    ]
+  },
+  "transfer_fetch": {
+    "pages": 136,
+    "total_calls": 272,
+    "api_total": 8960,
+    "incomplete": true,
+    "notes": [
+      "dense transfer second 1797710008 birdeye_page=100 helius_decoded=108 meta={'status': 'VERIFIED_PARTIAL', 'pages': 3, 'decoded': 108}",
+      "transfer window 1797710008-1797710008 expected 106, got page 108 unique_added 108",
+      "hour transfer total 8960 != collected 8962"
+    ],
+    "method": "time_split_no_cursor",
+    "cursor_issue": "live cursor pages overlapped the previous page instead of advancing by a full page"
+  },
+  "failed_fetch": {
+    "status": "VERIFIED_PARTIAL",
+    "pages": 46,
+    "count": 38178,
+    "addresses": [
+      "2waoMwaCQoA1DoPoww4VAVpgmthVbd7qMdLsyr6CjKE2",
+      "rkFnvV6vRYJBAJ3S5HRDGhz3znTY6GKfrqZSzYVRAbW",
+      "8gzVbGkgpHAScxvAYecbTcvtLdR6284HCr5jokhfyxNi",
+      "BJjj11YD3s4uYVBJypto8P5C2F2z5ScncyNKcKFoLNaQ",
+      "6eru2eDUK8P9sDFZ31zidNK3GjyNqn9LyPuNkKzMyKXG"
+    ],
+    "reason": "Helius failed-signature paging finished, but no independent RPC signature cache confirmed the set."
+  },
+  "creator_gap": {
+    "creation_signature_in_birdeye_trades": true,
+    "boundary_probe": null,
+    "reason": "present"
+  },
+  "supplemented_creator_trades": [],
+  "transfer_total_match": false,
+  "non_trade_birdeye_events": [
+    {
+      "signature": "4GjMWZRzkggHNcHrYKTDT4hvBXsAok91ZzSc38an2wKd2gAwWwQGFmvtuxc8DKp5sDkc2DcBfbHjTLcFvpoeEfrz",
+      "tx_type": "remove",
+      "owner": "6ZuvRGVurum5Yo85q1dEvsFp6WNd5hXDne6NSpzBs2Z",
+      "block_unix_time": 1797711651
+    },
+    {
+      "signature": "2WA3fTC6na8uy5UVLW41hSeBa4sWSjC14JymUkGy7uuTtjcLYBkqkHw8fvoCywP8JDzNujodKr4ng7QjEuMT5u7Q",
+      "tx_type": "add",
+      "owner": "6ZuvRGVurum5Yo85q1dEvsFp6WNd5hXDne6NSpzBs2Z",
+      "block_unix_time": 1797710265
+    },
+    {
+      "signature": "5sepQ8V4jdJZk7tTu3cuLB3U5x1ZLvApxro5fQh1TdAzAR1H2ds3Cx4bobpwocd4EjobqDgwLa4oH2uRgwS1boxj",
+      "tx_type": "add",
+      "owner": "BBQgou176yb85F41dEQcjuYnRhtVoVi3byDcBUSQRXVa",
+      "block_unix_time": 1797710065
+    },
+    {
+      "signature": "2xsfMV6qrivpiEURMLP7dQu6L784pKrZWZVfp9ZFPyd8t6nWP52woykWjcHySSaM7gSQ3G8E36vLqBnDMmJpjmfT",
+      "tx_type": "add",
+      "owner": "8anubgcz49885zxcYqgMjMJoddhdxy9evySW2UpbQMdW",
+      "block_unix_time": 1797710062
+    },
+    {
+      "signature": "5VLCEPNofCEZFDEFgnx58zWPuvbvXJk8TwEHAjn2ukPeCKMDx79gj9VpaCcBnEknNJsYy8g6TDHgjdX9WfqETsAU",
+      "tx_type": "add",
+      "owner": "HypCtDANUF5XrXH8K1xUvmnR6kEnmDgyUJEQSNDLgw3W",
+      "block_unix_time": 1797710011
+    },
+    {
+      "signature": "43qrufgCpxcSQfSKfE2NopL5rp8GndnanFuKvQBevjuxDyXc49Fw23e1cuqtaJL1pDeJrkBstSj1SMD6q12CVwMt",
+      "tx_type": "add",
+      "owner": "9C4nRvhhVquCKATjDCx5FKvNS9PNgNqgyWy9AcoDjYv5",
+      "block_unix_time": 1797709975
+    },
+    {
+      "signature": "43qrufgCpxcSQfSKfE2NopL5rp8GndnanFuKvQBevjuxDyXc49Fw23e1cuqtaJL1pDeJrkBstSj1SMD6q12CVwMt",
+      "tx_type": "remove",
+      "owner": "9C4nRvhhVquCKATjDCx5FKvNS9PNgNqgyWy9AcoDjYv5",
+      "block_unix_time": 1797709975
+    },
+    {
+      "signature": "3XAoe9H1FdusTXgUGzQxmhkiD6NYnTXGWkseAtRQzqMKZmueS54ak54FtzYjJvcwY3TBDzYc2bnSHiqKB1w5mzrC",
+      "tx_type": "add",
+      "owner": "CQZrVJJRAYHRwYtELAGtaaoKbbj3GuRS2zYAV6FPzydk",
+      "block_unix_time": 1797709372
+    }
+  ],
+  "gecko_error": null,
+  "gecko_legacy_creation_relative": {
+    "mismatch_count": 8,
+    "mismatches": [
+      {
+        "minute": 0,
+        "birdeye_usd": "21261.66676939",
+        "gecko_volume": "5879.92858395108",
+        "rel": "2.615973640806194769679236473"
+      },
+      {
+        "minute": 2,
+        "birdeye_usd": "6816.08494025",
+        "gecko_volume": "16460.306274507475",
+        "rel": "0.5859077694801914750011680026"
+      },
+      {
+        "minute": 5,
+        "birdeye_usd": "7789.72584596",
+        "gecko_volume": "5170.1856534631925",
+        "rel": "0.5066626941611152894580162200"
+      },
+      {
+        "minute": 6,
+        "birdeye_usd": "3776.27351980",
+        "gecko_volume": "8032.032792959678",
+        "rel": "0.5298483438576073733070758946"
+      },
+      {
+        "minute": 7,
+        "birdeye_usd": "7102.47660315",
+        "gecko_volume": "3599.378723176788",
+        "rel": "0.9732507050220602624706241590"
+      },
+      {
+        "minute": 8,
+        "birdeye_usd": "4272.49211519",
+        "gecko_volume": "7363.235792466936",
+        "rel": "0.4197534568211119429931434245"
+      },
+      {
+        "minute": 9,
+        "birdeye_usd": "2819.73218509",
+        "gecko_volume": "4357.066405766453",
+        "rel": "0.3528369957000965254131062338"
+      },
+      {
+        "minute": 10,
+        "birdeye_usd": "47967.36081232",
+        "gecko_volume": "4940.6277232602715",
+        "rel": "8.708758380335284956909627267"
+      }
+    ],
+    "note": "Legacy alignment of creation-relative minutes to floored UTC Gecko candles. Not the primary volume check."
+  },
+  "gecko_minute_mismatches": [
+    {
+      "minute": 0,
+      "birdeye_usd": "21261.66676939",
+      "gecko_volume": "5879.92858395108",
+      "rel": "2.615973640806194769679236473"
+    },
+    {
+      "minute": 2,
+      "birdeye_usd": "6816.08494025",
+      "gecko_volume": "16460.306274507475",
+      "rel": "0.5859077694801914750011680026"
+    },
+    {
+      "minute": 5,
+      "birdeye_usd": "7789.72584596",
+      "gecko_volume": "5170.1856534631925",
+      "rel": "0.5066626941611152894580162200"
+    },
+    {
+      "minute": 6,
+      "birdeye_usd": "3776.27351980",
+      "gecko_volume": "8032.032792959678",
+      "rel": "0.5298483438576073733070758946"
+    },
+    {
+      "minute": 7,
+      "birdeye_usd": "7102.47660315",
+      "gecko_volume": "3599.378723176788",
+      "rel": "0.9732507050220602624706241590"
+    },
+    {
+      "minute": 8,
+      "birdeye_usd": "4272.49211519",
+      "gecko_volume": "7363.235792466936",
+      "rel": "0.4197534568211119429931434245"
+    },
+    {
+      "minute": 9,
+      "birdeye_usd": "2819.73218509",
+      "gecko_volume": "4357.066405766453",
+      "rel": "0.3528369957000965254131062338"
+    },
+    {
+      "minute": 10,
+      "birdeye_usd": "47967.36081232",
+      "gecko_volume": "4940.6277232602715",
+      "rel": "8.708758380335284956909627267"
+    }
+  ],
+  "gecko_mismatch_count": 8,
+  "gecko_creation_relative_mismatch_count": 8,
+  "gecko_utc_comparison": {
+    "error": null,
+    "rows": [
+      {
+        "utc_minute": "2026-12-19T19:42:00+00:00",
+        "birdeye_usd": "5869.76345558",
+        "gecko_volume": "5879.92858395108",
+        "partial_window_minute": true,
+        "rel": "0.001728784325514619571645493848"
+      },
+      {
+        "utc_minute": "2026-12-19T19:43:00+00:00",
+        "birdeye_usd": "16546.86870288",
+        "gecko_volume": "16576.063454658655",
+        "partial_window_minute": false,
+        "rel": "0.001761259653627224677903320985"
+      },
+      {
+        "utc_minute": "2026-12-19T19:44:00+00:00",
+        "birdeye_usd": "16432.33807795",
+        "gecko_volume": "16460.306274507475",
+        "partial_window_minute": false,
+        "rel": "0.001699129778696166082988169016"
+      },
+      {
+        "utc_minute": "2026-12-19T19:45:00+00:00",
+        "birdeye_usd": "6473.17736318",
+        "gecko_volume": "6485.095360143112",
+        "partial_window_minute": false,
+        "rel": "0.001837751999200979464994382045"
+      },
+      {
+        "utc_minute": "2026-12-19T19:46:00+00:00",
+        "birdeye_usd": "5227.31086166",
+        "gecko_volume": "5236.856874751922",
+        "partial_window_minute": false,
+        "rel": "0.001822851630325338877386800726"
+      },
+      {
+        "utc_minute": "2026-12-19T19:47:00+00:00",
+        "birdeye_usd": "5160.50240478",
+        "gecko_volume": "5170.1856534631925",
+        "partial_window_minute": false,
+        "rel": "0.001872901542076401342811079220"
+      },
+      {
+        "utc_minute": "2026-12-19T19:48:00+00:00",
+        "birdeye_usd": "8015.94467477",
+        "gecko_volume": "8032.032792959678",
+        "partial_window_minute": false,
+        "rel": "0.002002994584855246960848723376"
+      },
+      {
+        "utc_minute": "2026-12-19T19:49:00+00:00",
+        "birdeye_usd": "3593.23073528",
+        "gecko_volume": "3599.378723176788",
+        "partial_window_minute": false,
+        "rel": "0.001708069189052111275761924137"
+      },
+      {
+        "utc_minute": "2026-12-19T19:50:00+00:00",
+        "birdeye_usd": "7350.24456397",
+        "gecko_volume": "7363.235792466936",
+        "partial_window_minute": false,
+        "rel": "0.001764336884366362770494516853"
+      },
+      {
+        "utc_minute": "2026-12-19T19:51:00+00:00",
+        "birdeye_usd": "4348.97982455",
+        "gecko_volume": "4357.066405766453",
+        "partial_window_minute": false,
+        "rel": "0.001855969237868543986473380558"
+      },
+      {
+        "utc_minute": "2026-12-19T19:52:00+00:00",
+        "birdeye_usd": "9485.67920084",
+        "gecko_volume": "4940.6277232602715",
+        "partial_window_minute": false,
+        "rel": "0.9199340108508507219690457957"
+      },
+      {
+        "utc_minute": "2026-12-19T19:53:00+00:00",
+        "birdeye_usd": "45531.79495780",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T19:54:00+00:00",
+        "birdeye_usd": "13720.97062053",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T19:55:00+00:00",
+        "birdeye_usd": "10449.73719871",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T19:56:00+00:00",
+        "birdeye_usd": "7071.00663069",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T19:57:00+00:00",
+        "birdeye_usd": "5631.32012076",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T19:58:00+00:00",
+        "birdeye_usd": "3073.42735789",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T19:59:00+00:00",
+        "birdeye_usd": "5831.34420430",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:00:00+00:00",
+        "birdeye_usd": "3716.26497069",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:01:00+00:00",
+        "birdeye_usd": "2833.07621936",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:02:00+00:00",
+        "birdeye_usd": "1536.06698724",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:03:00+00:00",
+        "birdeye_usd": "663.04434317",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:04:00+00:00",
+        "birdeye_usd": "1018.04763837",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:05:00+00:00",
+        "birdeye_usd": "718.83158202",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:06:00+00:00",
+        "birdeye_usd": "1031.34899475",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:07:00+00:00",
+        "birdeye_usd": "671.07908803",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:08:00+00:00",
+        "birdeye_usd": "1587.93743795",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:09:00+00:00",
+        "birdeye_usd": "440.23049777",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:10:00+00:00",
+        "birdeye_usd": "79.55983197",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:11:00+00:00",
+        "birdeye_usd": "139.52590365",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:12:00+00:00",
+        "birdeye_usd": "43.93685118",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:13:00+00:00",
+        "birdeye_usd": "30.92261644",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:14:00+00:00",
+        "birdeye_usd": "7.14962727",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:15:00+00:00",
+        "birdeye_usd": "58.52421822",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:16:00+00:00",
+        "birdeye_usd": "15.86203542",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:17:00+00:00",
+        "birdeye_usd": "14.81111126",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:18:00+00:00",
+        "birdeye_usd": "6.73364610",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:19:00+00:00",
+        "birdeye_usd": "14.13760032",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:20:00+00:00",
+        "birdeye_usd": "23.35651213",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:21:00+00:00",
+        "birdeye_usd": "3.40838401",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:22:00+00:00",
+        "birdeye_usd": "2.64136458",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:23:00+00:00",
+        "birdeye_usd": "3.89595713",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:24:00+00:00",
+        "birdeye_usd": "15.92751534",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:25:00+00:00",
+        "birdeye_usd": "11.75455431",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:26:00+00:00",
+        "birdeye_usd": "13.12810432",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:27:00+00:00",
+        "birdeye_usd": "6.95365436",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:28:00+00:00",
+        "birdeye_usd": "0.02041333",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:29:00+00:00",
+        "birdeye_usd": "11.66276586",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:30:00+00:00",
+        "birdeye_usd": "0.09248095",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:31:00+00:00",
+        "birdeye_usd": "3.23556735",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:32:00+00:00",
+        "birdeye_usd": "0.12557749",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:33:00+00:00",
+        "birdeye_usd": "4.19765174",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:34:00+00:00",
+        "birdeye_usd": "14.63921872",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:36:00+00:00",
+        "birdeye_usd": "17.68893332",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:39:00+00:00",
+        "birdeye_usd": "1.95509035",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      },
+      {
+        "utc_minute": "2026-12-19T20:41:00+00:00",
+        "birdeye_usd": "21.00517884",
+        "gecko_volume": null,
+        "partial_window_minute": false,
+        "rel": null
+      }
+    ],
+    "mismatch_count": 1,
+    "mismatches": [
+      {
+        "utc_minute": "2026-12-19T19:52:00+00:00",
+        "birdeye_usd": "9485.67920084",
+        "gecko_volume": "4940.6277232602715",
+        "partial_window_minute": false,
+        "rel": "0.9199340108508507219690457957"
+      }
+    ],
+    "note": "Primary Gecko comparison uses standard UTC minute boundaries. First-hour analysis remains creation-relative."
+  },
+  "balance_basis": "OBSERVED_RECONSTRUCTED_BALANCE",
+  "wallet_sum_check": {
+    "wallet_buy_count": 4864,
+    "wallet_sell_count": 3823,
+    "trade_buys": 4864,
+    "trade_sells": 3823
+  },
+  "analysis_filter": {
+    "min_sol": null,
+    "min_usd": null,
+    "filtered_trade_count": 8687,
+    "raw_unfiltered": true
+  },
+  "credits": {
+    "birdeye_before": {
+      "data": {
+        "start_time": 1797792634,
+        "end_time": 1800471034,
+        "usage": {
+          "total": 9687,
+          "api": 9687,
+          "ws": 0
+        },
+        "remaining": {
+          "total": 20313
+        },
+        "overage_usage": {
+          "total": 0
+        },
+        "overage_cost": {
+          "total": 0
+        }
+      },
+      "success": true
+    },
+    "birdeye_after": {
+      "data": {
+        "start_time": 1797792634,
+        "end_time": 1800471034,
+        "usage": {
+          "total": 12375,
+          "api": 12375,
+          "ws": 0
+        },
+        "remaining": {
+          "total": 17625
+        },
+        "overage_usage": {
+          "total": 0
+        },
+        "overage_cost": {
+          "total": 0
+        }
+      },
+      "success": true
+    },
+    "birdeye_used_reported": 2688,
+    "birdeye_used_cumulative": 2688,
+    "birdeye_tracked_cu_uncached": 2687,
+    "helius_tracked_credits_uncached": 501,
+    "helius_used_cumulative": 501,
+    "birdeye_requests_uncached": 497,
+    "helius_requests_uncached": 51,
+    "http_attempts": 548,
+    "cache_hits": 1,
+    "rate_limit_responses": 0,
+    "resume_does_not_reset_counters": true
+  },
+  "runtime_seconds": 1002.197,
+  "financial_cost_usd": 0,
+  "notes": [
+    "Raw trades and transfers are stored without amount filters.",
+    "Wallet is Birdeye owner, not fee payer.",
+    "Net cash flow is not realized PnL.",
+    "USD values are Birdeye volume_usd except supplemented chain rows which may lack USD.",
+    "Trade coverage stays partial unless pagination, creator buy, cache signature membership, and independent minute comparison all agree."
+  ]
+}

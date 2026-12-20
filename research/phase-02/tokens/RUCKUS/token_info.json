@@ -13,5 +13,7 @@
   "decimals": 6,
   "window_start_utc": "2026-12-19T18:25:58+00:00",
   "window_end_exclusive_utc": "2026-12-19T19:25:58+00:00",
-  "source": "helius"
+  "source": "helius",
+  "create_event_creator": "EArQZbNCTQ8JDHNbCsoFVJK9qESqeiHguGtTSuT8kAXR",
+  "create_user": "EArQZbNCTQ8JDHNbCsoFVJK9qESqeiHguGtTSuT8kAXR"
 }

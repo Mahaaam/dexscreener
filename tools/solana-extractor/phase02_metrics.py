@@ -26,15 +26,26 @@ FIRST_RUN_COSTS = {
 
 
 def cost_row(token):
-    known = FIRST_RUN_COSTS[token["name"]]
+    if token["name"] in FIRST_RUN_COSTS:
+        known = FIRST_RUN_COSTS[token["name"]]
+        return {
+            "token": token["name"],
+            "extract_status": "EXTRACTED" if token["name"] != "Rattle_Client" else "REUSED_PHASE_01",
+            "runtime_seconds": known["runtime_seconds"],
+            "birdeye_used": known["birdeye"],
+            "helius_used": known["helius"],
+            "financial_cost_usd": 0,
+            "note": known["note"],
+        }
+    credits = token["coverage"].get("credits") or {}
     return {
         "token": token["name"],
-        "extract_status": "EXTRACTED" if token["name"] != "Rattle_Client" else "REUSED_PHASE_01",
-        "runtime_seconds": known["runtime_seconds"],
-        "birdeye_used": known["birdeye"],
-        "helius_used": known["helius"],
+        "extract_status": "EXTRACTED",
+        "runtime_seconds": token["coverage"].get("runtime_seconds"),
+        "birdeye_used": credits.get("birdeye_used_cumulative", credits.get("birdeye_used_reported")),
+        "helius_used": credits.get("helius_used_cumulative", credits.get("helius_tracked_credits_uncached")),
         "financial_cost_usd": 0,
-        "note": known["note"],
+        "note": "cumulative counters; resume does not reset them",
     }
 
 
@@ -119,6 +130,7 @@ def creator_metrics(token):
 
 def wallet_metrics(token):
     traders = [w for w in token["wallets"] if int(w.get("buy_count") or 0) + int(w.get("sell_count") or 0) > 0]
+    transfer_only = [w for w in token["wallets"] if (w.get("wallet_role") or "") == "transfer_only"]
     buyers = [w for w in traders if int(w.get("buy_count") or 0) > 0]
     sellers = [w for w in traders if int(w.get("sell_count") or 0) > 0]
     both = [w for w in traders if int(w.get("buy_count") or 0) > 0 and int(w.get("sell_count") or 0) > 0]
@@ -146,6 +158,7 @@ def wallet_metrics(token):
     return {
         "token": token["name"],
         "unique_traders": len(traders),
+        "transfer_only_wallets": len(transfer_only),
         "unique_buyers": len(buyers),
         "unique_sellers": len(sellers),
         "wallets_bought_and_sold": len(both),
@@ -321,6 +334,8 @@ def main():
             "balanced_buy_sell": str(stats["buy_sol"] > 0 and stats["sell_sol"] > 0 and abs(stats["buy_sol"] - stats["sell_sol"]) <= (stats["buy_sol"] + stats["sell_sol"]) * Decimal("0.1")),
             "transfer_token_count": len(stats["transfer_tokens"]),
             "wallet_roles": "|".join(sorted(stats["roles"])) or "UNKNOWN",
+            "trader_on_any_token": str("trader" in stats["roles"]),
+            "transfer_only_on_all_seen_tokens": str(stats["roles"] == {"transfer_only"}),
             "creator_independent_transfer_tokens": "|".join(sorted(stats["creator_link"])) or "",
             "tag": "CROSS_TOKEN_BOT_SUSPECTED" if wallet == SUSPECT else "",
             "shown_separately": "True" if wallet == SUSPECT else "False",
@@ -350,12 +365,75 @@ def main():
         costs.append({
             "token": name,
             "extract_status": "NOT_EXTRACTED_BIRDEYE_CAP",
-            "runtime_seconds": "UNKNOWN",
+            "runtime_seconds": "818.744",
             "birdeye_used": "UNKNOWN",
             "helius_used": "UNKNOWN",
             "financial_cost_usd": 0,
-            "note": "extraction stopped before this token because phase Birdeye usage reached 5728, above the 5000 cap",
+            "note": "first-hour extract started and stopped at the phase Birdeye cap of 15000 before standard outputs were written; runner elapsed 818.744s; token credit counters were not written",
         })
+        sel = selection.get(name) or {}
+        creators.append({
+            "token": name,
+            "symbol": sel.get("symbol") or name,
+            "creator_wallet": sel.get("creator_wallet") or "UNKNOWN",
+            "create_event_creator": "UNKNOWN",
+            "initial_buy_tokens": "UNKNOWN",
+            "initial_buy_supply_pct": "UNKNOWN",
+            "initial_buy_sol": "UNKNOWN",
+            "later_buy_count": "UNKNOWN",
+            "sell_count": "UNKNOWN",
+            "first_sell_seconds": "UNKNOWN",
+            "sol_paid": "UNKNOWN",
+            "sol_received": "UNKNOWN",
+            "independent_transfer_count": "UNKNOWN",
+            "closing_balance_observed_reconstructed": "UNKNOWN",
+            "balance_basis": "UNKNOWN",
+            "net_cash_flow_sol": "UNKNOWN",
+            "pnl_status": "NOT_EXTRACTED_BIRDEYE_CAP",
+            "suspect_bot_excluded_from_creator_view": "UNKNOWN",
+        })
+        wallets.append({
+            "token": name,
+            "unique_traders": "UNKNOWN",
+            "transfer_only_wallets": "UNKNOWN",
+            "unique_buyers": "UNKNOWN",
+            "unique_sellers": "UNKNOWN",
+            "wallets_bought_and_sold": "UNKNOWN",
+            "repeated_wallets": "UNKNOWN",
+            "repeated_volume_share": "UNKNOWN",
+            "top5_volume_share": "UNKNOWN",
+            "top10_volume_share": "UNKNOWN",
+            "top20_volume_share": "UNKNOWN",
+            "median_first_buy_to_first_sell_seconds": "UNKNOWN",
+            "same_slot_wallets": "UNKNOWN",
+            "transfer_participant_wallets": "UNKNOWN",
+            "suspect_bot_present": "UNKNOWN",
+            "suspect_bot_role": "UNKNOWN",
+            "suspect_bot_trades": "UNKNOWN",
+            "suspect_bot_volume_sol": "UNKNOWN",
+            "suspect_bot_tag": "UNKNOWN",
+            "suspect_bot_shown_separately": "UNKNOWN",
+            "cash_flow_note": "first-hour extract stopped before standard outputs were written",
+            "balance_basis": "UNKNOWN",
+        })
+        for minutes in WINDOWS:
+            windows.append({
+                "token": name,
+                "window_minutes": minutes,
+                "buy_count": "UNKNOWN",
+                "sell_count": "UNKNOWN",
+                "buy_volume_sol": "UNKNOWN",
+                "sell_volume_sol": "UNKNOWN",
+                "net_buy_sell_sol": "UNKNOWN",
+                "net_flow_note": "first-hour extract stopped before standard outputs were written",
+                "new_traders": "UNKNOWN",
+                "unique_traders": "UNKNOWN",
+                "price_change_pct": "UNKNOWN",
+                "creator_trades": "UNKNOWN",
+                "failed_transactions": "UNKNOWN",
+                "top5_volume_share": "UNKNOWN",
+                "repeated_trade_volume_share": "UNKNOWN",
+            })
         coverage_rows.append({
             "token": name,
             "coverage_token_info": "NOT_EXTRACTED_BIRDEYE_CAP",
@@ -367,7 +445,7 @@ def main():
             "coverage_minute_analysis": "NOT_EXTRACTED_BIRDEYE_CAP",
             "coverage_failed_transactions": "NOT_EXTRACTED_BIRDEYE_CAP",
             "transfer_total_match": "UNKNOWN",
-            "trade_coverage_reason": "first-hour extract was not started",
+            "trade_coverage_reason": "first-hour extract stopped at the Birdeye phase cap before standard outputs were written",
             "balance_basis": "UNKNOWN",
             "gecko_utc_mismatch_count": "UNKNOWN",
             "gecko_legacy_creation_relative_mismatch_count": "UNKNOWN",
