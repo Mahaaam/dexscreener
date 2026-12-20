@@ -1,0 +1,68 @@
+{
+  "bot_id": "GROK-07-SANTARALLY",
+  "token": "SANTARALLY",
+  "mint": "HJBYhpWYxmSQHQjySRvZFDwpN98F9RQPn9tdBQmmpump",
+  "branch": "phase-03/07-SANTARALLY",
+  "commit_sha": "a27101484100a208c2fd81187baa15db395e348a",
+  "status": "COMPLETE",
+  "start_time_utc": "2026-12-20T22:20:20Z",
+  "end_time_utc": "2026-12-20T22:35:32Z",
+  "duration_sec": 912,
+  "api_calls": {
+    "solana_public_rpc": 171,
+    "dexscreener_public_api": 1,
+    "geckoterminal_public_api": 1,
+    "total": 173
+  },
+  "credits_used": 0,
+  "cost_usd": 0.0,
+  "coverage_limitations": [
+    "3d and 7d lifecycle windows are RIGHT_CENSORED (only ~27h elapsed since creation at 2026-12-19T19:10:00Z).",
+    "Commercial bot hubs GNsBncjnhR (3,000 SOL treasury) and BLUnpNdvtp exceed 100 txs/day; financial link to Creator Master Hub DjoDYTgj is therefore tagged UNKNOWN rather than assumed.",
+    "Common ownership inside CL-02 (6/6 sampled) and CL-03 (4/6 sampled) is proven via targeted free-RPC sampling; remaining cohort members are explicitly separated as behavioral HIGH_CONFIDENCE.",
+    "Live getTokenLargestAccounts hit public RPC HTTP 429; live supply (962,331,270.823618) was verified via getTokenSupply and top holders cross-verified from Phase 01."
+  ],
+  "key_metrics": {
+    "master_controller_wallet": "DjoDYTgjHnZb8eFu16MqXdAQbk1xvs4BhRXigr5ieYnB",
+    "creator_wallet": "ZXezTa6K1KEtbZwodqu6ScPWraVVdu1Y1AjotR5se5p",
+    "creator_syndicate_wallets": [
+      "ZXezTa6K1KEtbZwodqu6ScPWraVVdu1Y1AjotR5se5p",
+      "AM3yzg4QAfATjKsJHwTCcaVByhvYc2ZgjEA35qeF2Xvs",
+      "CekgnQ8uXndjwpM2RpSitgr46USTieTNJ3Zs6VkEm3qN"
+    ],
+    "syndicate_initial_supply_pct": 78.95,
+    "syndicate_volume_share_pct": 47.77,
+    "syndicate_net_swap_pnl_sol": 72.8049,
+    "syndicate_net_swap_pnl_usd": 4357.61,
+    "creator_fees_sol": 1.0096,
+    "creator_fees_usd": 60.43,
+    "syndicate_total_extracted_sol": 73.8145,
+    "syndicate_total_extracted_usd": 4418.04,
+    "total_executed_swaps": 6304,
+    "total_volume_sol": 839.2726,
+    "total_volume_usd": 50233.25,
+    "total_unique_traders": 2818,
+    "ath_price_usd": 8.890115815533442e-05,
+    "ath_timestamp_utc": "2026-12-19T19:18:52Z",
+    "live_price_usd": 1.175e-06,
+    "drawdown_from_ath_pct": -98.68,
+    "economic_lifespan_minutes": 14.4,
+    "crash_18s_sell_count": 1786,
+    "crash_18s_volume_sol": 140.6461,
+    "post_crash_volume_sol": 1.261,
+    "cross_token_wallets_count": 68,
+    "protocol_boost_sol": 17.584505,
+    "protocol_boost_burned_tokens": 37668512.85
+  },
+  "deliverables": [
+    "01_ownership_network.csv",
+    "02_coordinated_wallets.csv",
+    "03_transaction_patterns.csv",
+    "04_capital_flow.csv",
+    "05_external_traders.csv",
+    "06_token_lifecycle.csv",
+    "07_evidence.csv",
+    "08_FINAL_REPORT.fa.md",
+    "09_RESEARCH_STATUS.json"
+  ]
+}
