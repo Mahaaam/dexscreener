@@ -1,0 +1,42 @@
+signature,slot,block_time_utc,category,error
+4vbnGDRBuXhUrRZpY1MN9XgNWxAYkB7zK6rm9JtAELAtacjk8ucByXZKg4FShKTBwokQEJ1Z7cjonDWkXWHY21fD,483183281,2026-12-18T23:17:15+00:00,trade,null
+4uAcagXQjRWQVdBH8vkr5wpu5cfgyXzrjLcuawspvBEw3DQmiN3dWvAx6tF2te5kJUB7Gwo8jLGKxFyaKFBgsmbZ,483190410,2026-12-18T23:42:59+00:00,non_trade,null
+3miJfHC1DevP6SjCaSQxzuPrhxC1QFVLHqt6r6mN9xxYip1yyZv9qDyXX1UfoKu5GYE8zmTQK8xF7GdxnGYe9QRr,483190467,2026-12-18T23:43:12+00:00,non_trade,null
+gH68dwH9iB7FWoLsuBv6b2LdDhCrdLg4Dd4k7L2y4LjVhPGwQu912CUw7iX5jiHvnM5DBUFn8x1s22qdAYeXzQp,483190785,2026-12-18T23:44:20+00:00,non_trade,null
+4qEtB3M6aur5dnzm8xsuZmYyJX75oSqV7p9Ly7bbYn8MDAsdtwTru6Mw1LoVkZg2wuoZyGWuMovhYZ2DTfNBZhzy,483190896,2026-12-18T23:44:43+00:00,non_trade,null
+41SEv7P2UBcTKqirQNFVSdBCjjBGk8L6tK4SZ7NCUPvk1SRBFsULNFe8KhrXzcsMH6f4Kd9JiWzSwjqoLo5Um2XE,483190903,2026-12-18T23:44:44+00:00,non_trade,null
+2y27rfrmrEnzbchBovoFFhCqe644RA1rsRWP7CBnWYDAsauL4auLDEYdr3DWFdAbCBA6sokPeoJ7Kfp9qrFL55tX,483190912,2026-12-18T23:44:46+00:00,non_trade,null
+g3dppzVFQuFbevSjHQEeVqUDvN28MzJz8ENmU5Q8JD2ZyuBkqwDjYmFbSm5LAmNtYq573HGi65eiTene25D1kgd,483190920,2026-12-18T23:44:48+00:00,non_trade,null
+3YHzoQf6WLQ7wzoaBFxanMEFAXdRoYxyHLqSeyWRQjw1QFH5cUqx59WSBJgg8trGep6fAHqUA38CnLic27VHQ89W,483190929,2026-12-18T23:44:50+00:00,non_trade,null
+28fxahaoUgUkFNpvJpd11DBvbgqPk4HHvmn5s7K5mUXfSkfp2koTuNgPDxUSbowFSyUq1YFYhieBPR3vYwtLLbAm,483198867,2026-12-19T00:13:34+00:00,non_trade,null
+4yC24bGAMSUevamUCdQSzF3yuWFoWhvAzknRk6HRiRpzJ7M7yjwNTUWQrprin5iaAormEDdmzTTLpGjyWbtU76kS,483198871,2026-12-19T00:13:35+00:00,non_trade,null
+36Ss2DNqqaBQn6TrSShJocxR5PdXgw6hAEdHXmEjxLxrGu19ZEmshEYaMbJE2QnzYGPbdTpdgtic3PwwcgNU2feS,483198875,2026-12-19T00:13:36+00:00,non_trade,null
+58Tngp2zzxRpCmW2xYXFimGKCyULuZJzrjVeLaLMsBSimFhMCVACjiFazhgzTxsuytWMh3uiK1saTQYPhSrMePgn,483198879,2026-12-19T00:13:37+00:00,non_trade,null
+3wgZMX45V48PjkvSbBzTjMf1TQ2LWbKo4Xp1DeDzgK2EEdfUABhuGwnCGPNStXb3qAA5xxtjFuPWf9GroPoYoAiP,483198884,2026-12-19T00:13:38+00:00,non_trade,null
+3GEhATAaQLAprv7wNi44ssEZHgiduXPWydGmRMEXa4n9ZmtCULVABLNkP8o8UGbZTKKAN7jYJ37KCva7xzurr29U,483198888,2026-12-19T00:13:39+00:00,non_trade,null
+62JwgAQQkzNF8qb7m2RHnZAe3jeVC74Sut3rBzVgmjUA9fBZiib5PWaWbpco6NDSHdgaNkqb7Q1aSm2JuhS62faX,483198891,2026-12-19T00:13:39+00:00,non_trade,null
+2ZbzzdUaak71bdUgi2d8xrZvoAcUP2k14a1hL3rdDwybD77iTHg8DoW4VpH148xiYtkjTygdoorojEjrK13nMiAG,483198895,2026-12-19T00:13:40+00:00,non_trade,null
+4nrT1w6n668iUGgdPNdf8njj85pSdyqWPuBaLd4Ch5vro1Uvkn13QpG8hbLGJ8PYMPWCLiLKamVPv9ngXzbKycjs,483198899,2026-12-19T00:13:41+00:00,non_trade,null
+2VTKc39TC4JSFhtnLE2dAYjSNPNMG2wDMU3GF2H5aN3FJZkb9f65sQz2AZuQxxaKCf8QFJVwoTHqjVKfZvfLUESV,483198904,2026-12-19T00:13:42+00:00,non_trade,null
+3oEbs8wyaupQrdVvevM78yYMYZZdcR4vG3mJL7fRa8nrYvNraKo18oqfbtceTHAjrwv1L7VXoYZY9eS7gXw9Hg8y,483198908,2026-12-19T00:13:43+00:00,non_trade,null
+4aB32G8V8xHfxLypLZzTvTEFTvSJNei82czL53dpUctd2Rycj6eWygS8fNX9P2yJNhcvoUtFe3kXMsav1q21yMba,483198912,2026-12-19T00:13:44+00:00,non_trade,null
+24LqCdUZLfrffCyfZ6ddCGLhW1RAeConMABfzJjLyaC6j7RtkM8D9L8dtnUVZ8kxn3gG1arRbVMThW2eAtYPNGMS,483198916,2026-12-19T00:13:45+00:00,non_trade,null
+4xFrTPZcTQ1wbHAjqgXnbWJETxeMmcBXuszM6mc2tFqBhGqikVBBG7ibBpShnYm6nV7ZsJrqkb5FrnghsVBQaX5D,483198921,2026-12-19T00:13:46+00:00,non_trade,null
+3hYgmPMwhqxSSEPGwWHZrZqgGFEknyMVGPkjPqjZFhMTLw1aFszEDy4tiEvYV5L8UoEqeuyLvB1srTDCsr3VKvVk,483198924,2026-12-19T00:13:46+00:00,trade,null
+4xZReqoMkLaB92dNvqhMh85utAYSmohbdg7WR5J1F5FrQjUmPiysU5LKui6rszoyDfRWwPGPoPbLZBaMBzfm9weH,483199814,2026-12-19T00:17:01+00:00,trade,null
+22cBSpbcBoPEJAVqZmTAieQ5o3mmj5FXNDxEJ6xbuPpyTcSFNzxy9ZsHJ1pnVkc6p6dARqmPXWxasEwyRifhieks,483199820,2026-12-19T00:17:03+00:00,failed_index_only,"{""InstructionError"": [0, {""Custom"": 1}]}"
+29BzTy8RDyHwpuRxeAW3ZmsC4tghyXr7CH4bWyMYqn2RH9sqMELdoq7aWCQkTPxjxNGy4aig8KRYeEAagNEUiwoD,483199820,2026-12-19T00:17:03+00:00,failed_index_only,"{""InstructionError"": [0, {""Custom"": 1}]}"
+3gPnLEJszon8z76Qkmj6VXAkA3L7Vyo9fydvqLrW4AjSFrT69qZYpLJ1xoBRqQet1UHKyQzABUuXE8bqDuAgJ8ZH,483199820,2026-12-19T00:17:03+00:00,failed_index_only,"{""InstructionError"": [0, {""Custom"": 1}]}"
+4KkNP9V7jXudY9CCurUyUZcwqLnowvFkWUXypLc3x2BHwojoR3gVHqMjWidsPtqDqmGb9YnJXbygFcaCPSxokbJq,483199820,2026-12-19T00:17:03+00:00,failed_index_only,"{""InstructionError"": [0, {""Custom"": 1}]}"
+4NedtYgttm22anStuZi9yjZXKME3PR32P39ffHvvFoCF9DndQbemRXT5xFfdeBfsJRuy2d6J3xQ77KLftyffhMdh,483199820,2026-12-19T00:17:03+00:00,failed_index_only,"{""InstructionError"": [0, {""Custom"": 1}]}"
+4VKXCi2R8TFTE4Pk8ycZXdt93dCtnvxcD8Utrgvyak3ebbrt5YFZLrHpYobU5a5TUmHLBWZcm7zfKyCTCwmfSZ4P,483199820,2026-12-19T00:17:03+00:00,failed_index_only,"{""InstructionError"": [0, {""Custom"": 1}]}"
+4u9wvEQjmXFftnKbogLNAdmHCTbTXA7MMXAe19SR3vApyxiiDJzGBXy9zFHvETkYEfwMF9xpgLeMwzHt3kSXuPeu,483199820,2026-12-19T00:17:03+00:00,failed_index_only,"{""InstructionError"": [0, {""Custom"": 1}]}"
+54EtJTet1Zi2fFuYpyf7nMeZGdRCLzqZSxpFaVDE3DN59982qkgQU3hDkwXxjCgZzBAaqy92NDEuurrinwYUbdt7,483199820,2026-12-19T00:17:03+00:00,failed_index_only,"{""InstructionError"": [0, {""Custom"": 1}]}"
+G1hVnofAdrX4h3jjG9vGNGUwaBrbe7Bfu7JgoJVmziNrprF2SsnX79uKx4XgidmwRrfU4vsYZ8f4t3WQCq7BPtw,483199820,2026-12-19T00:17:03+00:00,failed_index_only,"{""InstructionError"": [0, {""Custom"": 1}]}"
+N4RnSDp75jW5s6qM8YsSP7ydQ5siCNoZqcpBdaqzKDsSq1aAGEHaDvKKG7XEridgUtjrPEn9pjPpUvv2CqJQHuJ,483199820,2026-12-19T00:17:03+00:00,failed_index_only,"{""InstructionError"": [0, {""Custom"": 1}]}"
+qZLTmpvGw6jrDzKvuT7trnpq8uU6d7jvdrVyhExymtqxq13j1bLTf9N5ThjVSWqaVFcdB3Nw15z5HQLkkb8XbjP,483199820,2026-12-19T00:17:03+00:00,failed_index_only,"{""InstructionError"": [0, {""Custom"": 1}]}"
+uSgYxYFDayMzkPkJiPB85oSKMn6rr9xdLNcYtFNEY8nAbnvhs2tTYsBDPPhyCw3Z2xFjVAny3aLfmwiDxCGztwb,483199820,2026-12-19T00:17:03+00:00,failed_index_only,"{""InstructionError"": [0, {""Custom"": 1}]}"
+4Hauz9tRyf1TdLhYFUqW485q6JxXY4GP78ejhu83PpYPS6ro9CpvrButDn6gsAJeYCDkagz661ZRpBWxDbs6J8wV,483199821,2026-12-19T00:17:03+00:00,failed_index_only,"{""InstructionError"": [0, {""Custom"": 102}]}"
+51DSRf7NMN9L9xJ7F3EXeVb3cD3u3HnCeGBTs85zzQfCXHXVrRL5QVWDa6Rm2etYJMyDZ7qa5panLAH7SHD4DEcz,483199821,2026-12-19T00:17:03+00:00,failed_index_only,"{""InstructionError"": [0, {""Custom"": 102}]}"
+ZFvKzVfS9vVfWLtEEoiAEZAmzNwb8PeiK19Zz581j8G47sCBWKVJWUsYG1VA27jD7gTu7yyWShuuYGFRAs8HQ6x,483199821,2026-12-19T00:17:03+00:00,failed_index_only,"{""InstructionError"": [0, {""Custom"": 102}]}"
+o4h7KWiMVkgv9ymkvg8hpSwTAs7fuqKabdfuRWV3vM1YBvG8dTsSqfWW45F6Qkt8BUabFf8uHc4rYKTov1NBR7m,483199821,2026-12-19T00:17:03+00:00,failed_index_only,"{""InstructionError"": [0, {""Custom"": 102}]}"

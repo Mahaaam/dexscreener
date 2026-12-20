@@ -1,0 +1,5 @@
+wallet,creator,buy_events,sell_events,buy_token_raw,sell_token_raw,buy_lamports,sell_lamports,transfer_in_raw,transfer_out_raw
+2hibTZi3xMV8RgdjgSgAQmc1tw6DwvD1RByVcUSySsBR,False,0,0,0,0,0,0,685217446221,12879238138664
+FEoHsKeLZtvCd22eJwEQ9HC7LDgUTWaGyEYo5xYQJcEU,True,1,0,10000000000000,0,282220132,0,10000000000000,0
+FV75yKTHyVjq23xtq89j9o4t8eTRXDp7QHuQuivPM38f,False,1,0,2879238138664,0,342660691,0,2879238138664,0
+FqWC7wevaszHbyUcED5gu6CRXEkRForTjVUPQvqVSFSc,False,0,1,0,685217446221,0,82625383,0,685217446221

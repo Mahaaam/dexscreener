@@ -1,0 +1,16 @@
+{
+  "user": "9C4nRvhhVquCKATjDCx5FKvNS9PNgNqgyWy9AcoDjYv5",
+  "mint": "AGaMrsHMrdAJ6ZdFLQirUtFidMzAL8qufVfaDqnTpump",
+  "mint_amount": 206434466520113,
+  "sol_amount": 85182023902,
+  "pool_migration_fee": 15000001,
+  "bonding_curve": "2hibTZi3xMV8RgdjgSgAQmc1tw6DwvD1RByVcUSySsBR",
+  "timestamp": 1797644253,
+  "pool": "AiGRqBm8zaM3ZKrEdDCg3bsTZYoh2YBvx71hzUSz5AXA",
+  "quote_mint": "11111111111111111111111111111111",
+  "signature": "67W4bgupMPcN7JLj9mN5V8785dKYUXg8WQmRwdYhxkbBap4K8u45r5vaKpJrqjJwb7NJi8TCtc7YbjePXSujHd1T",
+  "slot": 483222067,
+  "block_time_utc": "2026-12-19T01:37:34+00:00",
+  "offset_seconds": 8419,
+  "event": "cpi:2.49"
+}

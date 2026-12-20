@@ -1,0 +1,21 @@
+{
+  "origin": "api.mainnet.solana.com",
+  "snapshot": "2026-12-20",
+  "verified_buy_events": 2,
+  "verified_sell_events": 1,
+  "trader_wallets": 3,
+  "trade_minutes_containing_observations": 3,
+  "trade_minute_indexes": [
+    0,
+    56,
+    59
+  ],
+  "first_trade_utc": "2026-12-18T23:17:15+00:00",
+  "last_trade_utc": "2026-12-19T00:17:01+00:00",
+  "transfer_rows_by_context": {
+    "trade": 3
+  },
+  "sample_buy_sol": "0.624880823",
+  "sample_sell_sol": "0.082625383",
+  "creator_trade_rows": 1
+}
