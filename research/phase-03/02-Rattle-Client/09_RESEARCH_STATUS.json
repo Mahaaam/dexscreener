@@ -1,0 +1,92 @@
+{
+  "bot_id": "GROK-02-Rattle-Client",
+  "token": "Rattle Client",
+  "symbol": "RATTLE",
+  "mint": "AGaMrsHMrdAJ6ZdFLQirUtFidMzAL8qufVfaDqnTpump",
+  "creator": "FEoHsKeLZtvCd22eJwEQ9HC7LDgUTWaGyEYo5xYQJcEU",
+  "branch": "phase-03/02-Rattle-Client",
+  "github_path": "research/phase-03/02-Rattle-Client/",
+  "commit_sha": "c43e741ec0e935f715c2a54770a0e8c3f753809f",
+  "status": "COMPLETED",
+  "start_time_utc": "2026-12-20T22:20:10Z",
+  "end_time_utc": "2026-12-20T22:40:16Z",
+  "duration_sec": 1206,
+  "api_calls": {
+    "solana_rpc_free": 120,
+    "dexscreener_free": 1,
+    "geckoterminal_free": 5,
+    "coinbase_sol_usd_free": 7,
+    "x_public_mcp_free": 3,
+    "total": 136
+  },
+  "credits_used": 0,
+  "cost_usd": 0.0,
+  "coverage_limitations": [
+    "Token age at audit is 47.1 hours; 3-day (72h) and 7-day (168h) lifecycle windows are RIGHT_CENSORED.",
+    "Post-Hour-1 retail swap-level wallet enumeration across PumpSwap ($1.88M vol) and Meteora was analyzed via 1h OHLCV candles, live DexScreener aggregates, 100% of creator post-H1 transactions (57/57 parsed), and live balances of top-30 Hour-1 holders rather than full swap-by-swap post-H1 indexing.",
+    "Funding-source tracing for high-history wallets was capped at the most recent 50 signatures per wallet to stay within free public Solana RPC rate limits (Cluster B common funder not directly observed in last 50 txs, so Cluster B is rated HIGH_PROBABILITY rather than ESTABLISHED)."
+  ],
+  "key_metrics": {
+    "creator_initial_10m_destination": "Hn2fNFpydF3EVswwLkXH5p1u6LiRd9KxzDvvWhZAzT7T (Streamflow Timelock Token-2022 escrow PDA; 9,950,248.756219 RATTLE locked 360 days until 2027-12-13T23:22:03Z; non-cancelable, non-transferable, still 100% locked)",
+    "creator_total_sells_rattle": 0.0,
+    "creator_total_buys_rattle": 11053530.2,
+    "creator_total_buys_sol": 2.316152,
+    "creator_total_buys_usd": 138.27,
+    "creator_fee_claims_count": 33,
+    "creator_fee_claims_sol": 256.497102,
+    "creator_fee_claims_usd": 15398.06,
+    "creator_live_balance_sol": 247.9,
+    "creator_live_balance_usd": 14752.53,
+    "round_trip_operator": "C9PbhC1UEZivqv8WRgBo6o2uMRuCnAycUCwMkhwRiCY3 -> 7ozE5UwM + 55JV6Cfo (36.13M split & returned in 77s in same slot 483189246; net profit +0.2866 SOL / +$16.63; no creator link)",
+    "cluster_a_sync4_h1_supply_pct": 9.46,
+    "cluster_b_early4_h1_supply_pct": 7.16,
+    "top29_non_escrow_h1_holders_sold_all": 25,
+    "h1_external_volume_share_pct": 93.0,
+    "h1_coordinated_volume_share_pct": 7.0,
+    "migration_time_utc": "2026-12-19T01:37:34Z",
+    "post_migration_crash_pct": -94.0,
+    "ath_price_usd": 0.000442,
+    "ath_time_utc": "2026-12-19T12:00:00Z",
+    "total_post_migration_pumpswap_vol_usd": 1878065.03,
+    "current_price_usd": 9.773e-05,
+    "x_account_followers": 7461,
+    "x_top_catalyst_views": 182446
+  },
+  "deliverables": {
+    "01_ownership_network.csv": {
+      "rows": 10,
+      "status": "VERIFIED"
+    },
+    "02_coordinated_wallets.csv": {
+      "rows": 52,
+      "status": "VERIFIED"
+    },
+    "03_transaction_patterns.csv": {
+      "rows": 8,
+      "status": "VERIFIED"
+    },
+    "04_capital_flow.csv": {
+      "rows": 10,
+      "status": "VERIFIED"
+    },
+    "05_external_traders.csv": {
+      "rows": 200,
+      "status": "VERIFIED"
+    },
+    "06_token_lifecycle.csv": {
+      "rows": 50,
+      "status": "VERIFIED"
+    },
+    "07_evidence.csv": {
+      "rows": 15,
+      "status": "VERIFIED"
+    },
+    "08_FINAL_REPORT.fa.md": {
+      "bytes": 21081,
+      "status": "VERIFIED"
+    },
+    "09_RESEARCH_STATUS.json": {
+      "status": "VERIFIED"
+    }
+  }
+}
