@@ -1,0 +1,90 @@
+{
+  "bot_id": "GROK-03-RatX",
+  "token": "RatX",
+  "mint": "6NDJtvGXBgsPE5xBDRYjoePkWxNrR5nm36cspjkMpump",
+  "branch": "phase-03/03-RatX",
+  "commit_sha": "b9d71289bcb40d92afc38a92c5b15890d7cf1413",
+  "status": "COMPLETED",
+  "start_time_utc": "2026-12-20T22:20:13Z",
+  "end_time_utc": "2026-12-20T22:33:15Z",
+  "duration_sec": 782,
+  "api_calls": {
+    "solana_free_public_rpc": 59,
+    "free_market_apis_dexscreener_geckoterminal_coinbase": 1,
+    "total_free_api_calls": 60
+  },
+  "credits_used": 0,
+  "cost_usd": 0.0,
+  "coverage_limitations": [
+    "3d and 7d lifecycle windows are RIGHT_CENSORED (token age ~26.6h at investigation snapshot).",
+    "Free public Solana RPC getTokenLargestAccounts returned HTTP 429; Top 25 non-protocol holders were reconstructed from the 100% complete Hour-1 transfer ledger (8,960 verified transfers) plus live PumpSwap LP pool state from DexScreener.",
+    "Off-chain CEX/KYC identities behind creator funder (6LY1Jz...) and creator cashout wallet (GLY6v7...) are UNKNOWN."
+  ],
+  "key_metrics": {
+    "hour1_trades": 8687,
+    "hour1_volume_sol": 3250.10456,
+    "hour1_volume_usd": 194486.26,
+    "hour1_unique_traders": 1767,
+    "transfers_reconciled_api_vs_clean": "8960 == 8960 (2 Token-2022 initializeAccount3 NaN artifacts removed at t=636s)",
+    "creator_total_net_profit_sol": 27.939246,
+    "creator_total_net_profit_usd": 1671.88,
+    "creator_trade_net_profit_sol": 14.867072,
+    "creator_claimed_fees_sol": 13.072944,
+    "protocol_boost_burned_tokens": 51740503.080339,
+    "protocol_boost_burned_pct": 5.1741,
+    "peak_mcap_usd": 47964.57,
+    "current_mcap_usd": 1289.0,
+    "current_liquidity_usd": 1295.35,
+    "drawdown_from_peak_pct": -97.3147,
+    "independent_volume_share_pct": 81.85,
+    "coordinated_volume_share_pct": 4.05,
+    "bot_arbitrage_volume_share_pct": 12.94
+  },
+  "deliverables": {
+    "01_ownership_network.csv": {
+      "exists": true,
+      "size_bytes": 12102,
+      "rows": 38
+    },
+    "02_coordinated_wallets.csv": {
+      "exists": true,
+      "size_bytes": 452434,
+      "rows": 1801
+    },
+    "03_transaction_patterns.csv": {
+      "exists": true,
+      "size_bytes": 9213,
+      "rows": 54
+    },
+    "04_capital_flow.csv": {
+      "exists": true,
+      "size_bytes": 11115,
+      "rows": 30
+    },
+    "05_external_traders.csv": {
+      "exists": true,
+      "size_bytes": 258794,
+      "rows": 1682
+    },
+    "06_token_lifecycle.csv": {
+      "exists": true,
+      "size_bytes": 2669,
+      "rows": 13
+    },
+    "07_evidence.csv": {
+      "exists": true,
+      "size_bytes": 9970,
+      "rows": 32
+    },
+    "08_FINAL_REPORT.fa.md": {
+      "exists": true,
+      "size_bytes": 27460,
+      "rows": null
+    },
+    "09_RESEARCH_STATUS.json": {
+      "exists": true,
+      "size_bytes": 2798,
+      "rows": null
+    }
+  }
+}
