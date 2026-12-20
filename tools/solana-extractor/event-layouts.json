@@ -173,6 +173,46 @@
         [
           "timestamp",
           "i64"
+        ],
+        [
+          "virtual_sol_reserves",
+          "u64"
+        ],
+        [
+          "virtual_token_reserves",
+          "u64"
+        ],
+        [
+          "real_sol_reserves",
+          "u64"
+        ],
+        [
+          "real_token_reserves",
+          "u64"
+        ],
+        [
+          "fee_recipient",
+          "pubkey"
+        ],
+        [
+          "fee_basis_points",
+          "u64"
+        ],
+        [
+          "fee",
+          "u64"
+        ],
+        [
+          "creator",
+          "pubkey"
+        ],
+        [
+          "creator_fee_basis_points",
+          "u64"
+        ],
+        [
+          "creator_fee",
+          "u64"
         ]
       ]
     ]

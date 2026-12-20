@@ -1,0 +1,8 @@
+.env
+.rpc-cache/
+.api-cache/
+__pycache__/
+*.pyc
+results/**/checkpoint.json
+results/**/fetch_errors.jsonl
+results/**/errors.json

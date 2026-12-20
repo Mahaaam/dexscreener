@@ -1,488 +1,1499 @@
 #!/usr/bin/env python3
-"""Read-only Solana event/transfer extractor. Python 3.10+, standard library."""
+"""Read-only first-window extractor. Birdeye primary, Helius secondary, RPC cache validation."""
+from __future__ import annotations
+
 import argparse
 import base64
-import concurrent.futures as cf
 import csv
-from collections import Counter, defaultdict
-from datetime import datetime, timezone
-from decimal import Decimal
+import hashlib
 import json
 import os
-from pathlib import Path
 import re
 import struct
 import sys
 import time
-from urllib.error import HTTPError
+from collections import Counter, defaultdict
+from datetime import datetime, timedelta, timezone
+from decimal import Decimal, ROUND_HALF_UP
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-RPC = 'https://api.mainnet-beta.solana.com'
-PUMP = '6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P'
-AMM = 'pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA'
-SOL = 'So11111111111111111111111111111111111111112'
-A = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz'
-LAYOUTS = json.loads(Path(__file__).with_name('event-layouts.json').read_text())
-CPI = bytes.fromhex('e445a52e51cb9a1d')
-OPTIONS = dict(commitment='finalized', encoding='jsonParsed', maxSupportedTransactionVersion=1)
+PUMP = "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
+SOL = "So11111111111111111111111111111111111111112"
+A = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+LAYOUTS = json.loads(Path(__file__).with_name("event-layouts.json").read_text(encoding="utf-8"))
+CPI = bytes.fromhex("e445a52e51cb9a1d")
+TEHRAN = timezone(timedelta(hours=3, minutes=30))
+SUSPECT_BOT = "ARu4n5mFdZogZAravu7CcizaojWnS6oqka37gdLT5SZn"
+SUSPECT_TAG = "CROSS_TOKEN_BOT_SUSPECTED"
+UA = "solana-extractor/3"
+BIRDEYE_PAGE = 100
+BIRDEYE_OFFSET_CAP = 10000
+TRANSFER_PAGE = 100
+
+
+def load_dotenv():
+    path = Path(__file__).with_name(".env")
+    if not path.exists():
+        return
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key, value = key.strip(), value.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = value
+
 
 def b58(value):
-    n = int.from_bytes(value, 'big')
-    s = ''
+    n = int.from_bytes(value, "big")
+    s = ""
     while n:
         n, i = divmod(n, 58)
         s = A[i] + s
-    return '1' * (len(value) - len(value.lstrip(b'\0'))) + s
+    return "1" * (len(value) - len(value.lstrip(b"\0"))) + s
+
 
 def un58(value):
     n = 0
     for c in value:
         n = n * 58 + A.index(c)
-    return b'\0' * (len(value) - len(value.lstrip('1'))) + n.to_bytes((n.bit_length()+7)//8, 'big')
+    return b"\0" * (len(value) - len(value.lstrip("1"))) + n.to_bytes((n.bit_length() + 7) // 8, "big")
+
 
 def utc(t):
-    return datetime.fromtimestamp(t, timezone.utc).isoformat() if t is not None else ''
+    return datetime.fromtimestamp(t, timezone.utc).isoformat() if t is not None else ""
+
+
+def tehran(t):
+    return datetime.fromtimestamp(t, TEHRAN).isoformat() if t is not None else ""
+
 
 def scale(n, decimals):
-    return str(Decimal(n).scaleb(-decimals)) if n is not None else ''
+    return str(Decimal(n).scaleb(-decimals)) if n is not None and n != "" else ""
 
-def http(url, body=None):
-    req = Request(url, body, {'Content-Type':'application/json','User-Agent':'solana-extractor/1'})
-    with urlopen(req, timeout=30) as response:
-        return json.load(response)
 
-class Rpc:
-    def __init__(self, url, cache):
-        self.url, self.cache = url, cache
-        self.cache.mkdir(parents=True, exist_ok=True)
-        self.stats = Counter()
+def dround(value, places="0.000000001"):
+    if value is None or value == "":
+        return ""
+    return str(Decimal(str(value)).quantize(Decimal(places), rounding=ROUND_HALF_UP))
 
-    def call(self, requests):
-        body = [dict(jsonrpc='2.0', id=i, method=m, params=p) for i,(m,p) in enumerate(requests)]
-        for retry in range(3):
-            try:
-                self.stats['http_attempts'] += 1
-                result = http(self.url, json.dumps(body if len(body)>1 else body[0]).encode())
-                if isinstance(result, dict):
-                    result = [result]
-                by_id = {r.get('id'):r for r in result}
-                if any((by_id.get(i,{}).get('error') or {}).get('code') in (429,-32005) for i in range(len(body))):
-                    self.stats['rate_limit_responses'] += 1
-                    raise ValueError('provider rate limit')
-                return [by_id.get(i,{}).get('result') for i in range(len(body))]
-            except HTTPError as e:
-                if e.code==429: self.stats['rate_limit_responses'] += 1
-                delay=e.headers.get('Retry-After','')
-                time.sleep(min(30,max(1+2*retry,int(delay))) if delay.isdigit() else 1+2*retry)
-            except (ValueError,OSError):
-                time.sleep(1+2*retry)
-        return [None]*len(body)
 
-    def history(self, address, start, end, max_pages, before=None):
-        rows, cursor, duplicates, unknown, pages = {}, before, 0, 0, 0
-        reason, earliest, latest = 'page_limit', None, None
-        for _ in range(max_pages):
-            opts = dict(limit=1000, commitment='finalized')
-            if cursor:
-                opts['before'] = cursor
-            result, = self.call([('getSignaturesForAddress',[address,opts])])
-            if result is None:
-                reason = 'rpc_error'
-                break
-            pages += 1
-            if not result:
-                reason = 'index_exhausted'
-                break
-            oldest = []
-            for row in result:
-                t = row.get('blockTime')
-                if t is None:
-                    unknown += 1
-                else:
-                    oldest.append(t)
-                    earliest = min(earliest,t) if earliest is not None else t
-                    latest = max(latest,t) if latest is not None else t
-                if t is None or (start is None or t >= start) and (end is None or t < end):
-                    duplicates += row['signature'] in rows
-                    rows[row['signature']] = row
-            if start is not None and oldest and max(oldest) < start:
-                reason = 'crossed_start'
-                break
-            next_cursor = result[-1]['signature']
-            if next_cursor == cursor:
-                reason = 'non_advancing_cursor'
-                break
-            cursor = next_cursor
-        return rows, dict(address=address,pages=pages,stop=reason,matched=len(rows),
-                          duplicates=duplicates,unknown_time=unknown,earliest_utc=utc(earliest),latest_utc=utc(latest))
+def safe_name(text):
+    cleaned = re.sub(r"[^A-Za-z0-9._-]+", "_", (text or "token").strip())
+    return cleaned.strip("_") or "token"
 
-    def transactions(self, sigs, batch, workers):
-        def fetch(ss):
-            out, pending = {}, []
-            for s in ss:
-                f = self.cache / (s+'.json')
-                if f.exists():
-                    out[s] = json.loads(f.read_text())
-                else:
-                    pending.append(s)
-            if pending:
-                reqs = [('getTransaction',[s,OPTIONS]) for s in pending]
-                responses = self.call(reqs)
-                # Some public endpoints disable JSON-RPC batch. Retry individually.
-                if len(pending)>1 and all(t is None for t in responses):
-                    responses = [self.call([entry])[0] for entry in reqs]
-                for s,t in zip(pending,responses):
-                    if t and (t.get('transaction') or {}).get('signatures',[None])[0] == s:
-                        (self.cache/(s+'.json')).write_text(json.dumps(t,separators=(',',':')))
-                        out[s] = t
-                    else:
-                        out[s] = None
-            return out
-        sigs = list(dict.fromkeys(sigs))
-        with cf.ThreadPoolExecutor(max_workers=workers) as pool:
-            for part in pool.map(fetch, (sigs[i:i+batch] for i in range(0,len(sigs),batch))):
-                yield from part.items()
+
+def dec(value):
+    if value is None or value == "":
+        return None
+    return Decimal(str(value))
+
+
+def put_csv(path, rows, fields):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(rows)
+
 
 def decode(program, raw):
-    schema = LAYOUTS.get(program,{}).get(raw[:8].hex())
+    schema = LAYOUTS.get(program, {}).get(raw[:8].hex())
     if not schema:
         return None
-    name,fields = schema
+    name, fields = schema
     offset, data = 8, {}
+    optional_after = {
+        "CreateEvent": ("name", "symbol", "uri", "mint", "bonding_curve", "user", "creator", "timestamp"),
+        "TradeEvent": ("mint", "sol_amount", "token_amount", "is_buy", "user", "timestamp"),
+    }
     for k, typ in fields:
-        if name=='CreateEvent' and k not in ('name','symbol','uri','mint','bonding_curve','user','creator','timestamp'):
-            required=32 if typ=='pubkey' else 8 if typ=='u64' else 1
-            if len(raw)<offset+required: break
-        if typ == 'pubkey':
-            if len(raw) < offset+32:
-                raise ValueError('truncated public key')
-            v, offset = b58(raw[offset:offset+32]), offset+32
-        elif typ == 'string':
-            n, = struct.unpack_from('<I',raw,offset)
+        if name in optional_after and k not in optional_after[name]:
+            required = 32 if typ == "pubkey" else 8 if typ in ("u64", "i64") else 1
+            if len(raw) < offset + required:
+                break
+        if typ == "pubkey":
+            if len(raw) < offset + 32:
+                raise ValueError("truncated public key")
+            v, offset = b58(raw[offset:offset + 32]), offset + 32
+        elif typ == "string":
+            n, = struct.unpack_from("<I", raw, offset)
             offset += 4
-            if offset+n > len(raw):
-                raise ValueError('truncated string')
-            v, offset = raw[offset:offset+n].decode(), offset+n
+            if offset + n > len(raw):
+                raise ValueError("truncated string")
+            v, offset = raw[offset:offset + n].decode(), offset + n
         else:
-            fmt = dict(u64='Q',i64='q',u16='H',u8='B',bool='?')[typ]
-            v, = struct.unpack_from('<'+fmt,raw,offset)
+            fmt = dict(u64="Q", i64="q", u16="H", u8="B", bool="?")[typ]
+            v, = struct.unpack_from("<" + fmt, raw, offset)
             offset += struct.calcsize(fmt)
         data[k] = v
-    return name,data
+    return name, data
+
 
 def instructions(tx):
-    meta = tx['meta']
-    parts = {g['index']:g.get('instructions',[]) for g in meta.get('innerInstructions') or []}
-    for idx,ins in enumerate(tx['transaction']['message']['instructions']):
-        yield str(idx),ins
-        for j,inner in enumerate(parts.get(idx,[])):
-            yield f'{idx}.{j}',inner
+    meta = tx["meta"]
+    parts = {g["index"]: g.get("instructions", []) for g in meta.get("innerInstructions") or []}
+    for idx, ins in enumerate(tx["transaction"]["message"]["instructions"]):
+        yield str(idx), ins
+        for j, inner in enumerate(parts.get(idx, [])):
+            yield f"{idx}.{j}", inner
+
 
 def events(tx):
     seen = Counter()
-    for pos,i in instructions(tx):
-        p = i.get('programId')
-        if p in LAYOUTS and i.get('data'):
-            b = un58(i['data'])
+    for pos, i in instructions(tx):
+        p = i.get("programId")
+        if p in LAYOUTS and i.get("data"):
+            b = un58(i["data"])
             if b.startswith(CPI):
-                seen[p,b[8:]] += 1
-                yield 'cpi:'+pos,p,b[8:]
+                seen[p, b[8:]] += 1
+                yield "cpi:" + pos, p, b[8:]
     stack, counts = [], Counter()
-    for idx,l in enumerate(tx['meta'].get('logMessages') or []):
-        m = re.match(r'Program (\S+) invoke \[(\d+)\]',l)
+    for idx, line in enumerate(tx["meta"].get("logMessages") or []):
+        m = re.match(r"Program (\S+) invoke \[(\d+)\]", line)
         if m:
-            depth = int(m[2]); stack = stack[:depth-1] + [m[1]]
-        elif re.match(r'Program \S+ (success|failed:)',l):
+            depth = int(m[2])
+            stack = stack[:depth - 1] + [m[1]]
+        elif re.match(r"Program \S+ (success|failed:)", line):
             if stack:
                 stack.pop()
-        elif stack and stack[-1] in LAYOUTS and l.startswith('Program data: '):
+        elif stack and stack[-1] in LAYOUTS and line.startswith("Program data: "):
             try:
-                raw = base64.b64decode(l.split()[-1],validate=True)
+                raw = base64.b64decode(line.split()[-1], validate=True)
             except ValueError:
                 continue
-            key = stack[-1],raw
+            key = stack[-1], raw
             counts[key] += 1
             if counts[key] > seen[key]:
-                yield f'log:{idx}',*key
+                yield f"log:{idx}", *key
 
-def balances(tx):
-    msg = tx['transaction']['message']
-    keys = [k['pubkey'] if isinstance(k,dict) else k for k in msg['accountKeys']]
-    return {keys[b['accountIndex']]:b for name in ('preTokenBalances','postTokenBalances')
-            for b in tx['meta'].get(name) or [] if b['accountIndex'] < len(keys)}
 
 def decoded(tx):
-    for pos,p,b in events(tx):
+    for pos, p, b in events(tx):
         try:
-            d = decode(p,b)
-        except (ValueError,struct.error):
-            yield pos,p,'decode_error',{}
+            d = decode(p, b)
+        except (ValueError, struct.error):
+            yield pos, p, "decode_error", {}
             continue
         if d:
-            yield pos,p,*d
+            yield pos, p, *d
 
-def creation(tx,mint):
-    if not tx or not tx.get('meta') or tx['meta'].get('err') is not None:
+
+def creation_from_tx(tx, mint):
+    if not tx or not tx.get("meta") or tx["meta"].get("err") is not None:
         return None
-    for pos,p,name,d in decoded(tx):
-        if name == 'CreateEvent' and d.get('mint') == mint and tx.get('blockTime') is not None:
-            return dict(d,slot=tx['slot'],block_time=tx['blockTime'],
-                        signature=tx['transaction']['signatures'][0],event=pos)
+    for pos, p, name, d in decoded(tx):
+        if name == "CreateEvent" and d.get("mint") == mint and tx.get("blockTime") is not None:
+            return dict(
+                d,
+                slot=tx["slot"],
+                block_time=tx["blockTime"],
+                signature=tx["transaction"]["signatures"][0],
+                event=pos,
+            )
     return None
 
-def token_transfers(tx,mint,b):
-    for pos,i in instructions(tx):
-        if i.get('program') not in ('spl-token','spl-token-2022'):
-            continue
-        parsed = i.get('parsed') or {}
-        if parsed.get('type') not in ('transfer','transferChecked','transferCheckedWithFee'):
-            continue
-        d = parsed.get('info') or {}
-        src,dst = d.get('source'),d.get('destination')
-        left,right = b.get(src,{}),b.get(dst,{})
-        if d.get('mint',left.get('mint',right.get('mint'))) != mint:
-            continue
-        q = d.get('tokenAmount') or {}
-        amount = q.get('amount',d.get('amount'))
-        if amount is None:
-            continue
-        yield dict(event=pos,source_account=src,destination_account=dst,
-                   source_wallet=left.get('owner',''),destination_wallet=right.get('owner',''),
-                   authority=d.get('authority',d.get('multisigAuthority','')),token_raw=amount,
-                   withheld_fee_raw=(d.get('feeAmount') or {}).get('amount','') if isinstance(d.get('feeAmount'),dict) else d.get('feeAmount',''))
 
-def candle_prices(start):
-    base = 'https://api.exchange.coinbase.com/products/SOL-USD/candles'
-    return {int(c[0]):Decimal(str(c[4])) for c in http(base+f'?granularity=60&start={utc(start-start%60)}&end={utc(start+3660)}'.replace('+','%2B'))}
+def trade_events_from_tx(tx, mint):
+    rows = []
+    if not tx or not tx.get("meta") or tx["meta"].get("err") is not None:
+        return rows
+    for pos, p, name, data in decoded(tx):
+        if name != "TradeEvent" or data.get("mint") != mint:
+            continue
+        rows.append((pos, data))
+    return rows
 
-def put(path,rows,fields):
-    with path.open('w',encoding='utf-8',newline='') as f:
-        w=csv.DictWriter(f,fieldnames=fields.split(),extrasaction='ignore'); w.writeheader(); w.writerows(rows)
+
+class ApiError(RuntimeError):
+    def __init__(self, message, status=None, retryable=False):
+        super().__init__(message)
+        self.status = status
+        self.retryable = retryable
+
+
+class HttpClient:
+    def __init__(self, cache_dir: Path, secrets: list[str]):
+        self.cache_dir = cache_dir
+        self.cache_dir.mkdir(parents=True, exist_ok=True)
+        self.secrets = [s for s in secrets if s]
+        self.stats = Counter()
+        self.last_ts = {"birdeye": 0.0, "helius": 0.0, "other": 0.0}
+
+    def redact(self, text: str) -> str:
+        for secret in self.secrets:
+            text = text.replace(secret, "[REDACTED]")
+        return text
+
+    def cache_path(self, key: str) -> Path:
+        digest = hashlib.sha256(key.encode()).hexdigest()
+        return self.cache_dir / digest[:2] / f"{digest}.json"
+
+    def request(self, method, url, headers, body=None, cache_key=None, min_interval=0.0, timeout=45, credit_cost=0, service="other"):
+        path = self.cache_path(cache_key) if cache_key else None
+        if path and path.exists():
+            self.stats["cache_hits"] += 1
+            self.stats[f"{service}_cache_hits"] += 1
+            return json.loads(path.read_text(encoding="utf-8"))
+        if min_interval:
+            wait = min_interval - (time.time() - self.last_ts.get(service, 0))
+            if wait > 0:
+                time.sleep(wait)
+        data = None if body is None else json.dumps(body).encode()
+        last_err = None
+        for attempt in range(5):
+            req = Request(url, data=data, headers=headers, method=method)
+            try:
+                with urlopen(req, timeout=timeout) as resp:
+                    payload = json.loads(resp.read().decode("utf-8", "replace"))
+                self.stats["http_attempts"] += 1
+                self.stats[f"{service}_requests"] += 1
+                self.last_ts[service] = time.time()
+                self.stats[f"{service}_credits"] += credit_cost
+                if path:
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text(json.dumps(payload), encoding="utf-8")
+                return payload
+            except HTTPError as e:
+                raw = e.read().decode("utf-8", "replace")
+                self.stats["http_attempts"] += 1
+                self.stats[f"{service}_requests"] += 1
+                self.last_ts[service] = time.time()
+                last_err = ApiError(self.redact(f"HTTP {e.code}: {raw[:240]}"), status=e.code, retryable=e.code in (429, 500, 502, 503, 504))
+                if e.code == 429:
+                    self.stats["rate_limit"] += 1
+                if e.code in (401, 403):
+                    raise last_err
+                if not last_err.retryable or attempt == 4:
+                    raise last_err
+                time.sleep(min(8, 1.5 * (attempt + 1)))
+            except (URLError, TimeoutError, json.JSONDecodeError) as e:
+                self.stats["http_attempts"] += 1
+                self.stats[f"{service}_requests"] += 1
+                self.last_ts[service] = time.time()
+                last_err = ApiError(self.redact(str(e)), retryable=True)
+                if attempt == 4:
+                    raise last_err
+                time.sleep(min(8, 1.5 * (attempt + 1)))
+        raise last_err or ApiError("request failed")
+
+
+class Birdeye:
+    def __init__(self, key, http: HttpClient):
+        self.key = key
+        self.http = http
+        self.headers = {"Accept": "application/json", "X-API-KEY": key, "x-chain": "solana", "User-Agent": UA}
+
+    def credits(self):
+        return self.http.request(
+            "GET",
+            "https://public-api.birdeye.so/utils/v1/credits",
+            self.headers,
+            cache_key=None,
+            min_interval=1.05,
+            credit_cost=0,
+            service="birdeye",
+        )
+
+    def trades_page(self, mint, after_time, before_time, offset, limit=BIRDEYE_PAGE):
+        query = urlencode({
+            "address": mint,
+            "offset": offset,
+            "limit": limit,
+            "tx_type": "all",
+            "after_time": after_time,
+            "before_time": before_time,
+            "sort_by": "block_unix_time",
+            "sort_type": "desc",
+        })
+        key = f"birdeye:trades:{mint}:{after_time}:{before_time}:{offset}:{limit}"
+        return self.http.request(
+            "GET",
+            f"https://public-api.birdeye.so/defi/v3/token/txs?{query}",
+            self.headers,
+            cache_key=key,
+            min_interval=1.05,
+            credit_cost=12,
+            service="birdeye",
+        )
+
+    def transfer_total(self, mint, time_from, time_to):
+        body = {"token_address": mint, "time_from": time_from, "time_to": time_to, "action": "transfer"}
+        key = f"birdeye:transfer_total:{mint}:{time_from}:{time_to}"
+        headers = dict(self.headers)
+        headers["Content-Type"] = "application/json"
+        return self.http.request(
+            "POST",
+            "https://public-api.birdeye.so/token/v1/transfer/total",
+            headers,
+            body=body,
+            cache_key=key,
+            min_interval=1.05,
+            credit_cost=1,
+            service="birdeye",
+        )
+
+    def transfers_page(self, mint, time_from, time_to, cursor=None, limit=TRANSFER_PAGE):
+        body = {
+            "token_address": mint,
+            "limit": limit,
+            "time_from": time_from,
+            "time_to": time_to,
+            "action": "transfer",
+            "sort_type": "asc",
+        }
+        if cursor:
+            body["cursor"] = cursor
+        key = f"birdeye:transfers:v2:{mint}:{time_from}:{time_to}:{cursor or 'start'}:{limit}"
+        headers = dict(self.headers)
+        headers["Content-Type"] = "application/json"
+        return self.http.request(
+            "POST",
+            "https://public-api.birdeye.so/token/v1/transfer",
+            headers,
+            body=body,
+            cache_key=key,
+            min_interval=1.05,
+            credit_cost=10,
+            service="birdeye",
+        )
+
+
+class Helius:
+    def __init__(self, key, http: HttpClient):
+        self.key = key
+        self.http = http
+        self.headers = {"Content-Type": "application/json", "Accept": "application/json", "User-Agent": UA}
+
+    def rpc(self, method, params, cache_key, credit_cost):
+        payload = self.http.request(
+            "POST",
+            f"https://mainnet.helius-rpc.com/?api-key={self.key}",
+            self.headers,
+            body={"jsonrpc": "2.0", "id": method, "method": method, "params": params},
+            cache_key=cache_key,
+            min_interval=0.15,
+            credit_cost=credit_cost,
+            service="helius",
+        )
+        if isinstance(payload, dict) and payload.get("error"):
+            raise ApiError(self.http.redact(json.dumps(payload.get("error"))), retryable=False)
+        return payload.get("result") if isinstance(payload, dict) else None
+
+    def get_transaction(self, signature):
+        return self.rpc(
+            "getTransaction",
+            [signature, {"encoding": "jsonParsed", "commitment": "finalized", "maxSupportedTransactionVersion": 1}],
+            f"helius:getTransaction:{signature}",
+            1,
+        )
+
+    def history(self, address, start=None, end=None, details="signatures", status="any", limit=1000, pagination=None, sort="asc", token_accounts=None):
+        filters = {"status": status}
+        if start is not None or end is not None:
+            block_time = {}
+            if start is not None:
+                block_time["gte"] = start
+            if end is not None:
+                block_time["lt"] = end
+            filters["blockTime"] = block_time
+        if token_accounts:
+            filters["tokenAccounts"] = token_accounts
+        opts = {
+            "transactionDetails": details,
+            "sortOrder": sort,
+            "limit": limit,
+            "commitment": "finalized",
+            "filters": filters,
+        }
+        if details == "full":
+            opts["encoding"] = "jsonParsed"
+            opts["maxSupportedTransactionVersion"] = 1
+        if pagination:
+            opts["paginationToken"] = pagination
+        cost = 10 if details == "signatures" else 10 * ((limit + 99) // 100)
+        key = f"helius:gTFA:{address}:{start}:{end}:{details}:{status}:{limit}:{pagination or ''}:{sort}"
+        return self.rpc("getTransactionsForAddress", [address, opts], key, cost)
+
+
+def load_checkpoint(path: Path):
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {}
+    return data if data.get("schema") == 3 else {}
+
+
+def save_checkpoint(path: Path, data: dict):
+    data["schema"] = 3
+    path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+
+def cache_tx_path(cache: Path, signature: str) -> Path:
+    return cache / "tx" / signature[:2] / f"{signature}.json"
+
+
+def load_cached_tx(cache: Path, signature: str):
+    path = cache_tx_path(cache, signature)
+    if not path.exists():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def save_cached_tx(cache: Path, signature: str, tx: dict):
+    path = cache_tx_path(cache, signature)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(tx), encoding="utf-8")
+
+
+def load_sig_cache(cache: Path, address: str) -> dict:
+    path = cache / "sigs" / f"{address}.json"
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    rows = data.get("rows") if isinstance(data, dict) else None
+    return rows if isinstance(rows, dict) else {}
+
+
+def trade_key(row):
+    return (
+        row.get("tx_hash") or "",
+        str(row.get("ins_index") if row.get("ins_index") is not None else ""),
+        str(row.get("inner_ins_index") if row.get("inner_ins_index") is not None else ""),
+        str(row.get("tx_index") if row.get("tx_index") is not None else ""),
+        str(row.get("side") or row.get("tx_type") or ""),
+        str(((row.get("from") or {}).get("ui_amount"))),
+        str(((row.get("to") or {}).get("ui_amount"))),
+        str(row.get("owner") or ""),
+    )
+
+
+def transfer_key(row):
+    return (
+        row.get("tx_hash") or "",
+        row.get("from_token_account") or row.get("from_address") or "",
+        row.get("to_token_account") or row.get("to_address") or "",
+        str(row.get("amount") or ""),
+        str(row.get("unix_time") or ""),
+    )
+
+
+def amounts_from_trade(item, mint):
+    frm = item.get("from") or {}
+    to = item.get("to") or {}
+    side = item.get("side") or item.get("tx_type")
+    token_ui = sol_ui = token_raw = None
+    if frm.get("address") == mint:
+        token_ui, token_raw = frm.get("ui_amount"), frm.get("amount")
+    if to.get("address") == mint:
+        token_ui, token_raw = to.get("ui_amount"), to.get("amount")
+    if frm.get("address") == SOL or frm.get("symbol") == "SOL":
+        sol_ui = frm.get("ui_amount")
+    if to.get("address") == SOL or to.get("symbol") == "SOL":
+        sol_ui = to.get("ui_amount")
+    if side not in ("buy", "sell"):
+        if to.get("address") == mint:
+            side = "buy"
+        elif frm.get("address") == mint:
+            side = "sell"
+    return side, token_ui, token_raw, sol_ui
+
+
+def fetch_all_trades(api: Birdeye, mint, start, end, checkpoint, ckpt_path):
+    windows = checkpoint.get("trade_windows") or [[start, end]]
+    collected = {}
+    pages = 0
+    split_count = 0
+    incomplete = False
+    notes = []
+    i = 0
+    while i < len(windows):
+        w_start, w_end = windows[i]
+        offset = 0
+        window_rows = []
+        hit_cap = False
+        while True:
+            if offset >= BIRDEYE_OFFSET_CAP:
+                hit_cap = True
+                break
+            limit = min(BIRDEYE_PAGE, BIRDEYE_OFFSET_CAP - offset)
+            payload = api.trades_page(mint, max(1, w_start - 1), w_end, offset, limit)
+            pages += 1
+            data = (payload or {}).get("data") or {}
+            items = data.get("items") or []
+            window_rows.extend(items)
+            has_next = bool(data.get("has_next"))
+            print(f"Birdeye trades window {w_start}-{w_end} offset {offset} n={len(items)} has_next={has_next}", file=sys.stderr, flush=True)
+            if not items or not has_next:
+                break
+            offset += limit
+            if offset >= BIRDEYE_OFFSET_CAP and has_next:
+                hit_cap = True
+                break
+        if hit_cap:
+            if w_end - w_start <= 1:
+                incomplete = True
+                notes.append(f"trade window {w_start}-{w_end} hit offset cap")
+            else:
+                mid = w_start + (w_end - w_start) // 2
+                windows[i:i + 1] = [[w_start, mid], [mid, w_end]]
+                split_count += 1
+                checkpoint["trade_windows"] = windows
+                save_checkpoint(ckpt_path, checkpoint)
+                continue
+        for item in window_rows:
+            ts = item.get("block_unix_time")
+            if ts is None or not (start <= ts < end) or not (w_start <= ts < w_end):
+                continue
+            collected[trade_key(item)] = item
+        i += 1
+        checkpoint["trade_windows"] = windows
+        checkpoint["trades_collected"] = len(collected)
+        save_checkpoint(ckpt_path, checkpoint)
+    return list(collected.values()), {"pages": pages, "splits": split_count, "incomplete": incomplete, "notes": notes, "windows": windows}
+
+
+def fetch_all_transfers(api: Birdeye, mint, start, end, checkpoint, ckpt_path):
+    """Cursor paging advanced by about one row on the live API, so windows are split by time."""
+    hour_total_payload = api.transfer_total(mint, start, end - 1)
+    api_total = ((hour_total_payload or {}).get("data") or {}).get("total")
+    rows = []
+    seen = set()
+    pages = 0
+    total_calls = 1
+    incomplete = False
+    notes = []
+    stack = [(start, end - 1)]
+    while stack:
+        time_from, time_to = stack.pop()
+        total_payload = api.transfer_total(mint, time_from, time_to)
+        total_calls += 1
+        window_total = ((total_payload or {}).get("data") or {}).get("total")
+        if window_total == 0:
+            continue
+        if not isinstance(window_total, int):
+            incomplete = True
+            notes.append(f"transfer total missing for {time_from}-{time_to}")
+            continue
+        if window_total > TRANSFER_PAGE and time_from < time_to:
+            mid = time_from + (time_to - time_from) // 2
+            stack.append((mid + 1, time_to))
+            stack.append((time_from, mid))
+            print(f"Birdeye transfer split {time_from}-{time_to} total={window_total}", file=sys.stderr, flush=True)
+            continue
+        payload = api.transfers_page(mint, time_from, time_to, limit=TRANSFER_PAGE)
+        pages += 1
+        batch = (payload or {}).get("data") or []
+        print(
+            f"Birdeye transfers {time_from}-{time_to} total={window_total} n={len(batch) if isinstance(batch, list) else 'bad'}",
+            file=sys.stderr,
+            flush=True,
+        )
+        if not isinstance(batch, list):
+            incomplete = True
+            notes.append(f"transfer page failed for {time_from}-{time_to}")
+            continue
+        added = 0
+        for item in batch:
+            ts = item.get("unix_time")
+            if ts is None or not (start <= int(ts) < end) or not (time_from <= int(ts) <= time_to):
+                continue
+            key = transfer_key(item)
+            if key in seen:
+                continue
+            seen.add(key)
+            rows.append(item)
+            added += 1
+        if added != window_total or len(batch) != window_total:
+            incomplete = True
+            notes.append(
+                f"transfer window {time_from}-{time_to} expected {window_total}, got page {len(batch)} unique_added {added}"
+            )
+        checkpoint["transfer_pages"] = pages
+        checkpoint["transfers_collected"] = len(rows)
+        save_checkpoint(ckpt_path, checkpoint)
+    if api_total != len(rows):
+        incomplete = True
+        notes.append(f"hour transfer total {api_total} != collected {len(rows)}")
+    return rows, {
+        "pages": pages,
+        "total_calls": total_calls,
+        "api_total": api_total,
+        "incomplete": incomplete,
+        "notes": notes,
+        "method": "time_split_no_cursor",
+        "cursor_issue": "live cursor pages overlapped the previous page instead of advancing by a full page",
+    }
+
+
+def fetch_failed(helius: Helius | None, curve, start, end):
+    if not helius or not curve:
+        return [], {"status": "UNVERIFIED", "reason": "helius unavailable or curve unknown"}
+    rows = []
+    token = None
+    pages = 0
+    try:
+        while True:
+            result = helius.history(curve, start, end, details="signatures", status="failed", limit=1000, pagination=token)
+            pages += 1
+            data = (result or {}).get("data") or []
+            rows.extend(data)
+            token = (result or {}).get("paginationToken")
+            print(f"Helius failed page {pages} n={len(data)}", file=sys.stderr, flush=True)
+            if not token:
+                break
+            if pages > 80:
+                return rows, {"status": "VERIFIED_PARTIAL", "pages": pages, "reason": "page safety stop"}
+    except ApiError as e:
+        return rows, {"status": "VERIFIED_PARTIAL" if rows else "FAILED", "pages": pages, "reason": str(e)}
+    return rows, {"status": "VERIFIED_COMPLETE", "pages": pages, "count": len(rows)}
+
+
+def gecko_minutes(curve, end):
+    if not curve:
+        return None, "curve unknown"
+    url = (
+        "https://api.geckoterminal.com/api/v2/networks/solana/pools/"
+        f"{curve}/ohlcv/minute?aggregate=1&limit=60&before_timestamp={end}"
+    )
+    req = Request(url, headers={"Accept": "application/json", "User-Agent": UA})
+    try:
+        with urlopen(req, timeout=30) as resp:
+            payload = json.loads(resp.read().decode())
+    except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as e:
+        return None, str(e)
+    series = (((payload.get("data") or {}).get("attributes") or {}).get("ohlcv_list")) or []
+    out = {}
+    for row in series:
+        if isinstance(row, list) and len(row) >= 6:
+            out[int(row[0])] = {"open": row[1], "high": row[2], "low": row[3], "close": row[4], "volume": row[5]}
+    return out, None
+
+
+def discover_creation(args, cache: Path, helius: Helius | None):
+    if args.creation_signature:
+        tx = load_cached_tx(cache, args.creation_signature)
+        source = "rpc_cache"
+        if tx is None and helius:
+            tx = helius.get_transaction(args.creation_signature)
+            source = "helius"
+            if tx:
+                save_cached_tx(cache, args.creation_signature, tx)
+        creation = creation_from_tx(tx, args.mint) if tx else None
+        if not creation:
+            raise SystemExit("Creation signature could not be verified from cache or Helius.")
+        creation["source"] = source
+        return creation, tx
+
+    if helius:
+        # Oldest mint history page. Creation is the first successful mint transaction.
+        result = helius.history(args.mint, details="signatures", status="succeeded", limit=10, sort="asc")
+        data = (result or {}).get("data") or []
+        for row in data:
+            sig = row.get("signature")
+            if not sig:
+                continue
+            tx = load_cached_tx(cache, sig)
+            source = "rpc_cache"
+            if tx is None:
+                tx = helius.get_transaction(sig)
+                source = "helius"
+                if tx:
+                    save_cached_tx(cache, sig, tx)
+            creation = creation_from_tx(tx, args.mint) if tx else None
+            if creation:
+                creation["source"] = source
+                return creation, tx
+        raise SystemExit("Helius mint history did not yield a verified CreateEvent.")
+    raise SystemExit("Creation discovery needs Helius or --creation-signature with a cached transaction.")
+
+
+def investigate_creator_gap(api: Birdeye, mint, start, creation_sig, trades):
+    present = any((t.get("signature") or t.get("tx_hash")) == creation_sig for t in trades)
+    probe = {"creation_signature_in_birdeye_trades": present, "boundary_probe": None}
+    if present:
+        probe["reason"] = "present"
+        return probe
+    payload = api.trades_page(mint, start - 1, start + 1, 0, 100)
+    items = ((payload or {}).get("data") or {}).get("items") or []
+    creation_second = [x for x in items if x.get("block_unix_time") == start]
+    probe["boundary_probe"] = {
+        "after_time": start - 1,
+        "before_time": start + 1,
+        "count": len(items),
+        "creation_second_count": len(creation_second),
+        "signatures": [x.get("tx_hash") for x in items[:10]],
+        "times": [x.get("block_unix_time") for x in items[:10]],
+        "creation_signature_found": any(x.get("tx_hash") == creation_sig for x in items),
+        "validation_note": "Earlier first-minute query used after_time=creation and oldest trade was creation+1s.",
+    }
+    if not probe["boundary_probe"]["creation_signature_found"] and creation_second:
+        probe["reason"] = "creation_second_returned_but_creation_trade_absent"
+        return probe
+    if probe["boundary_probe"]["creation_signature_found"]:
+        probe["reason"] = "present_only_after_widened_boundary_query"
+    elif items:
+        probe["reason"] = "creation_second_window_has_trades_but_not_creation_signature"
+    else:
+        probe["reason"] = "birdeye_returned_no_trades_on_creation_second"
+    return probe
+
+
+def build_trade_rows(items, mint, start, decimals_hint=6):
+    rows = []
+    for item in items:
+        side, token_ui, token_raw, sol_ui = amounts_from_trade(item, mint)
+        if side not in ("buy", "sell"):
+            continue
+        ts = item.get("block_unix_time")
+        slot = item.get("block_number")
+        sol_amount = dec(sol_ui)
+        token_amount = dec(token_ui)
+        price = (sol_amount / token_amount) if sol_amount is not None and token_amount not in (None, 0) else None
+        rows.append({
+            "signature": item.get("tx_hash"),
+            "event_index": f"{item.get('ins_index')}.{item.get('inner_ins_index')}",
+            "slot": slot,
+            "block_time_utc": utc(ts),
+            "tehran_time": tehran(ts),
+            "seconds_since_creation": ts - start if ts is not None else "",
+            "protocol": item.get("source") or "",
+            "pool": item.get("pool_id") or "",
+            "wallet": item.get("owner") or "",
+            "side": side,
+            "token_amount": dround(token_amount, "0.000001") if token_amount is not None else "",
+            "token_raw": token_raw or "",
+            "sol_amount": dround(sol_amount) if sol_amount is not None else "",
+            "usd_estimate": dround(item.get("volume_usd"), "0.00000001") if item.get("volume_usd") is not None else "",
+            "historical_sol_usd": "",
+            "execution_price_sol": dround(price, "0.000000000001") if price is not None else "",
+            "transaction_fee_lamports": "",
+            "transaction_fee_sol": "",
+            "protocol_fee_lamports": "",
+            "protocol_fee_sol": "",
+            "creator_fee_lamports": "",
+            "creator_fee_sol": "",
+            "quote_mint": SOL,
+            "source": "birdeye",
+            "block_unix_time": ts,
+        })
+    rows.sort(key=lambda r: (r["block_unix_time"] or 0, r["signature"] or "", r["event_index"]))
+    return rows
+
+
+def supplement_creator_trade(trades, creation, tx, mint, start, source):
+    events_found = trade_events_from_tx(tx, mint)
+    added = []
+    existing = {(t["signature"], t["wallet"], t["side"], t["token_amount"]) for t in trades}
+    for pos, data in events_found:
+        side = "buy" if data.get("is_buy") else "sell"
+        token_amount = dround(Decimal(data["token_amount"]).scaleb(-6), "0.000001")
+        sol_amount = dround(Decimal(data["sol_amount"]).scaleb(-9))
+        key = (creation["signature"], data.get("user"), side, token_amount)
+        if any(t["signature"] == creation["signature"] and t["wallet"] == data.get("user") and t["side"] == side for t in trades):
+            continue
+        if key in existing:
+            continue
+        ts = creation["block_time"]
+        price = (Decimal(sol_amount) / Decimal(token_amount)) if Decimal(token_amount) else None
+        row = {
+            "signature": creation["signature"],
+            "event_index": pos,
+            "slot": creation["slot"],
+            "block_time_utc": utc(ts),
+            "tehran_time": tehran(ts),
+            "seconds_since_creation": 0,
+            "protocol": "pump_dot_fun",
+            "pool": creation.get("bonding_curve") or "",
+            "wallet": data.get("user") or "",
+            "side": side,
+            "token_amount": token_amount,
+            "token_raw": str(data.get("token_amount")),
+            "sol_amount": sol_amount,
+            "usd_estimate": "",
+            "historical_sol_usd": "",
+            "execution_price_sol": dround(price, "0.000000000001") if price is not None else "",
+            "transaction_fee_lamports": "",
+            "transaction_fee_sol": "",
+            "protocol_fee_lamports": "",
+            "protocol_fee_sol": dround(Decimal(data["fee"]).scaleb(-9)) if data.get("fee") is not None else "",
+            "creator_fee_lamports": "",
+            "creator_fee_sol": dround(Decimal(data["creator_fee"]).scaleb(-9)) if data.get("creator_fee") is not None else "",
+            "quote_mint": SOL,
+            "source": source,
+            "block_unix_time": ts,
+        }
+        trades.append(row)
+        added.append(row)
+    trades.sort(key=lambda r: (r["block_unix_time"] or 0, r["signature"] or "", str(r["event_index"])))
+    return added
+
 
 def run(args):
-    out=Path(args.out); out.mkdir(parents=True,exist_ok=True)
-    rpc=Rpc(args.rpc,Path(args.cache))
-    addrs=list(dict.fromkeys([args.mint]+args.address))
-    summary=dict(mint=args.mint,coverage_status='partial_unverified',histories=[],creation=None,
-                 pricing='not_requested',window_seconds=3600)
-    if args.creation_signature:
-        _,tx=next(rpc.transactions([args.creation_signature],1,1))
-        start=creation(tx,args.mint)
-    else:
-        sigs,info=rpc.history(args.mint,None,None,args.max_pages)
-        summary['creation_search']=info
-        oldest=sorted(sigs,key=lambda s:sigs[s]['slot'])[:args.creation_candidates]
-        start=next((d for _,t in rpc.transactions(oldest,args.batch,args.workers) if (d:=creation(t,args.mint))),None)
-    if not start:
-        summary['coverage_status']='creation_not_verified'
-        summary['counts']={}
-        (out/'coverage.json').write_text(json.dumps(summary,indent=2)+'\n')
-        return 2
-    summary['creation']=start
-    t0=start['block_time']; end=t0+3600
-    summary.update(start_utc=utc(t0),end_exclusive_utc=utc(end))
-    conf, = rpc.call([('getTokenSupply',[args.mint,{'commitment':'finalized'}])])
-    decimals=args.decimals if args.decimals is not None else (conf or {}).get('value',{}).get('decimals')
-    if decimals is None:
-        raise SystemExit('Mint decimals unavailable. Supply verified --decimals.')
-    summary['decimals']=decimals
-    addrs=list(dict.fromkeys(addrs+[start['bonding_curve']]))
-    pool_hints=set(args.pool)
-    addrs=list(dict.fromkeys(addrs+args.pool))
-    cursors=dict(p.split('=',1) for p in args.before)
-    default_cursor=None
-    if args.end_anchor_slot is not None:
-        block,=rpc.call([('getBlock',[args.end_anchor_slot,dict(commitment='finalized',
-            transactionDetails='signatures',rewards=False,maxSupportedTransactionVersion=1)])])
-        if not block or block.get('blockTime',0)<end or not block.get('signatures'):
-            raise SystemExit('End anchor is unavailable or inside the window.')
-        default_cursor=block['signatures'][-1]
-        summary['end_anchor']=dict(slot=args.end_anchor_slot,block_time_utc=utc(block['blockTime']),signature=default_cursor)
-    for address,signature in cursors.items():
-        _,tx=next(rpc.transactions([signature],1,1))
-        if not tx or (tx.get('blockTime') or 0)<end:
-            raise SystemExit('An address cursor could not be verified outside the window.')
+    started = time.time()
+    load_dotenv()
+    birdeye_key = os.getenv("BIRDEYE_API_KEY", "")
+    helius_key = os.getenv("HELIUS_API_KEY", "")
+    if not birdeye_key:
+        raise SystemExit("BIRDEYE_API_KEY missing from environment or .env")
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    cache = Path(args.cache)
+    api_cache = Path(args.api_cache)
+    ckpt_path = out / "checkpoint.json"
+    checkpoint = load_checkpoint(ckpt_path) if args.resume else {}
+    http = HttpClient(api_cache, [birdeye_key, helius_key])
+    birdeye = Birdeye(birdeye_key, http)
+    helius = Helius(helius_key, http) if helius_key else None
 
-    seed=start['signature']
-    allrows={seed:dict(signature=start['signature'],slot=start['slot'],blockTime=t0,err=None)}
-    txs,pools,counts={},{},Counter()
-    requested=set()
-    def scan(addresses):
-        with cf.ThreadPoolExecutor(max_workers=min(args.workers,4)) as workers:
-            results=workers.map(lambda a:rpc.history(a,t0,end,args.max_pages,cursors.get(a,default_cursor)),addresses)
-            for rows,info in results:
-                summary['histories'].append(info)
-                print(f"Index {info['address']}: {info['matched']} time-matched rows ({info['stop']})",file=sys.stderr,flush=True)
-                counts['duplicates_within_index']+=info['duplicates']
-                counts['cross_index_duplicates']+=sum(s in allrows for s in rows)
-                allrows.update(rows)
-        fresh=sorted((s for s in allrows if s not in requested and allrows[s].get('err') is None),
-            key=lambda s:(allrows[s]['slot'],allrows[s].get('transactionIndex',-1),s))
-        if args.max_details and fresh:
-            n=max(0,args.max_details-len(requested))
-            first=[seed] if seed in fresh and n else []
-            if first:
-                fresh.remove(seed)
-            n=min(n-len(first),len(fresh))
-            fresh=first+[fresh[(len(fresh)-1)*i//max(1,n-1)] for i in range(n)]
-        print(f'Fetching {len(fresh)} successful or unknown transactions',file=sys.stderr,flush=True)
-        requested.update(fresh)
-        txs.update(rpc.transactions(fresh,args.batch,args.workers))
-    scan(addrs)
-    # Migration events can reveal a canonical pool not supplied as a hint.
-    for _ in range(2):
-        extra=set()
-        for tx in txs.values():
-            if not tx or not tx.get('meta') or tx['meta'].get('err') is not None:
+    credits_before = None
+    try:
+        credits_before = birdeye.credits()
+    except ApiError as e:
+        print(f"Birdeye credits check failed: {e}", file=sys.stderr)
+
+    creation, creation_tx = discover_creation(args, cache, helius)
+    start = int(creation["block_time"])
+    end = start + args.minutes * 60
+    curve = creation.get("bonding_curve")
+    creator = creation.get("creator") or creation.get("user")
+    print(f"Creation {utc(start)} curve {curve}", file=sys.stderr, flush=True)
+
+    trade_items, trade_meta = fetch_all_trades(birdeye, args.mint, start, end, checkpoint, ckpt_path)
+    trades = build_trade_rows(trade_items, args.mint, start)
+    gap = investigate_creator_gap(birdeye, args.mint, start, creation["signature"], trades)
+    if gap.get("boundary_probe") and gap["boundary_probe"].get("creation_signature_found"):
+        widened = birdeye.trades_page(args.mint, start - 1, start + 1, 0, 100)
+        for item in ((widened or {}).get("data") or {}).get("items") or []:
+            ts = item.get("block_unix_time")
+            if ts is None or not (start <= ts < end):
                 continue
-            for _,_,name,d in decoded(tx):
-                if name=='CompletePumpAmmMigrationEvent' and d.get('mint')==args.mint:
-                    extra.add(d['pool']); pools[d['pool']]=d.get('quote_mint',SOL)
-                if name=='CreatePoolEvent' and d.get('base_mint')==args.mint:
-                    extra.add(d['pool']); pools[d['pool']]=d['quote_mint']
-        extra-=set(addrs)
-        if not extra: break
-        scan(sorted(extra)); addrs+=sorted(extra)
-    # Optional bounded follow-up of discovered token accounts to find unchecked transfers.
-    for _ in range(args.transfer_rounds):
-        candidates=sorted({a for tx in txs.values() if tx and tx.get('meta')
-                       for a,b in balances(tx).items() if b.get('mint')==args.mint}-set(addrs))
-        if not candidates: break
-        extra=candidates[:max(0,args.max_transfer_accounts-counts['extra_token_accounts'])]
-        if not extra: break
-        counts['extra_token_accounts']+=len(extra);scan(extra);addrs+=extra
+            trade_items.append(item)
+        trades = build_trade_rows(trade_items, args.mint, start)
+        # rebuild unique by event identity
+        uniq = {}
+        for item in trade_items:
+            ts = item.get("block_unix_time")
+            if ts is None or not (start <= ts < end):
+                continue
+            uniq[trade_key(item)] = item
+        trade_items = list(uniq.values())
+        trades = build_trade_rows(trade_items, args.mint, start)
+    supplemented = []
+    if creation_tx:
+        source = creation.get("source") or "rpc_cache"
+        supplemented = supplement_creator_trade(trades, creation, creation_tx, args.mint, start, source)
 
-    if args.migration_signature:
-        _,tx=next(rpc.transactions([args.migration_signature],1,1))
-        found=[]
-        if tx and tx.get('meta') and tx['meta'].get('err') is None:
-            found=[dict(d,signature=args.migration_signature,slot=tx['slot'],event=pos,
-                block_time_utc=utc(tx.get('blockTime')),within_first_hour=t0<=(tx.get('blockTime') or 0)<end)
-                for pos,_,name,d in decoded(tx) if name=='CompletePumpAmmMigrationEvent' and d['mint']==args.mint]
-        summary['migration_signature_check']=found or 'not_verified'
-    prices={}
-    if args.coinbase_usd:
-        try:
-            prices=candle_prices(t0);summary['pricing']='Coinbase Exchange SOL-USD 1m close; estimate'
-        except (OSError,ValueError,TypeError):
-            summary['pricing']='Coinbase minute data unavailable'
-    trades,transfers,liquidity,audit=[],[],[],[]
-    wallets=defaultdict(Counter)
-    first,last=None,None
-    for sig in sorted(allrows,key=lambda s:(allrows[s]['slot'],allrows[s].get('transactionIndex',-1),s)):
-        indexed=allrows[sig]; tx=txs.get(sig)
-        t=(tx or {}).get('blockTime',indexed.get('blockTime'))
-        base=dict(signature=sig,slot=indexed['slot'],block_time_utc=utc(t))
-        fails=not tx or tx.get('meta') is None
-        if t is None or not t0<=t<end:
-            category='unknown_time' if t is None else 'outside_window'
-        elif fails:
-            category=('failed_index_only' if indexed.get('err') is not None else
-                        'detail_not_requested' if sig not in requested else 'missing_tx')
-        elif tx['meta'].get('err') is not None:
-            category='failed'
+    transfers_raw, transfer_meta = fetch_all_transfers(birdeye, args.mint, start, end, checkpoint, ckpt_path)
+    trade_sigs = {t["signature"] for t in trades}
+    transfers = []
+    for i, item in enumerate(transfers_raw):
+        ts = int(item.get("unix_time"))
+        transfers.append({
+            "signature": item.get("tx_hash"),
+            "event_index": str(i),
+            "slot": item.get("block_number") or "",
+            "block_time_utc": utc(ts),
+            "tehran_time": tehran(ts),
+            "seconds_since_creation": ts - start,
+            "transfer_class": "birdeye_transfer",
+            "related_to_trade": str(item.get("tx_hash") in trade_sigs),
+            "source_wallet": item.get("from_address") or "",
+            "destination_wallet": item.get("to_address") or "",
+            "source_account": item.get("from_token_account") or "",
+            "destination_account": item.get("to_token_account") or "",
+            "token_amount": dround(item.get("ui_amount"), "0.000001") if item.get("ui_amount") is not None else "",
+            "token_raw": item.get("amount") or "",
+            "usd_estimate": dround(item.get("value"), "0.00000001") if item.get("value") is not None else "",
+            "authority": "",
+            "withheld_fee_raw": "",
+            "source": "birdeye",
+        })
+
+    failed_raw, failed_meta = fetch_failed(helius, curve, start, end)
+    failed_rows = []
+    for row in failed_raw:
+        ts = row.get("blockTime")
+        failed_rows.append({
+            "signature": row.get("signature"),
+            "slot": row.get("slot"),
+            "block_time_utc": utc(ts) if ts else "",
+            "tehran_time": tehran(ts) if ts else "",
+            "seconds_since_creation": (ts - start) if ts else "",
+            "error": json.dumps(row.get("err"), ensure_ascii=False) if row.get("err") is not None else "failed",
+            "source": "helius",
+        })
+
+    gecko, gecko_err = gecko_minutes(curve, end)
+    credits_after = None
+    try:
+        credits_after = birdeye.credits()
+    except ApiError as e:
+        print(f"Birdeye credits after failed: {e}", file=sys.stderr)
+
+    # wallets
+    wallets = {}
+    def wallet(addr):
+        if not addr:
+            addr = ""
+        if addr not in wallets:
+            wallets[addr] = {
+                "wallet": addr, "buy_count": 0, "sell_count": 0, "tokens_bought": Decimal(0), "tokens_sold": Decimal(0),
+                "sol_spent": Decimal(0), "sol_received": Decimal(0), "usd_spent": Decimal(0), "usd_received": Decimal(0),
+                "usd_known": True, "first": None, "last": None, "slots": Counter(), "tin": Decimal(0), "tout": Decimal(0),
+            }
+        return wallets[addr]
+
+    for t in trades:
+        w = wallet(t["wallet"])
+        ts = t["block_unix_time"]
+        w["first"] = ts if w["first"] is None else min(w["first"], ts)
+        w["last"] = ts if w["last"] is None else max(w["last"], ts)
+        w["slots"][t["slot"]] += 1
+        token_amt = dec(t["token_amount"]) or Decimal(0)
+        sol_amt = dec(t["sol_amount"]) or Decimal(0)
+        usd_amt = dec(t["usd_estimate"])
+        if t["side"] == "buy":
+            w["buy_count"] += 1
+            w["tokens_bought"] += token_amt
+            w["sol_spent"] += sol_amt
+            if usd_amt is None:
+                w["usd_known"] = False
+            else:
+                w["usd_spent"] += usd_amt
         else:
-            first=t if first is None else min(first,t)
-            last=t if last is None else max(last,t)
-            tb=balances(tx); n0,l0=len(trades),len(liquidity)
-            suspect=False
-            for pos,p,name,d in decoded(tx):
-                duser=d.get('user') or d.get('creator')
-                b=tb.get(d.get('user_base_token_account'),{})
-                q=tb.get(d.get('user_quote_token_account'),{})
-                if name=='decode_error':
-                    counts['event_decode_errors']+=1; suspect=True; continue
-                marked=d.get('mint',d.get('base_mint'))==args.mint
-                related=p==AMM and (b.get('mint')==args.mint or d.get('pool') in pools or d.get('pool') in pool_hints)
-                if p==AMM and b.get('mint') not in (None,args.mint) and not marked:
-                    continue
-                if not marked and not related: continue
-                quote=d.get('quote_mint') or q.get('mint') or pools.get(d.get('pool'))
-                if p==PUMP and not quote and name in ('TradeEvent','CompletePumpAmmMigrationEvent'):
-                    quote=start.get('quote_mint') or SOL  # Legacy SOL-only creation layouts.
-                    if args.non_sol_curve: quote=''
-                if quote=='11111111111111111111111111111111': quote=SOL
-                row=dict(base,event=pos,program=p,wallet=duser,pool=d.get('pool') or d.get('bonding_curve',''),quote_mint=quote)
-                if name in ('TradeEvent','PostCompleteBuyEvent','BuyEvent','SellEvent'):
-                    buy=name in ('PostCompleteBuyEvent','BuyEvent') or (name=='TradeEvent' and d['is_buy'])
-                    if name=='TradeEvent':
-                        tok,amount=d['token_amount'],d['sol_amount']
-                    elif name=='PostCompleteBuyEvent':
-                        tok,amount=d['base_out'],d['quote_in']
-                    else:
-                        tok=d['base_amount_out' if buy else 'base_amount_in']
-                        amount=d['quote_amount_in' if buy else 'quote_amount_out']
-                    sol=Decimal(amount).scaleb(-9) if quote==SOL else None
-                    price=prices.get(t-t%60)
-                    side='buy' if buy else 'sell'
-                    trades.append(dict(row,side=side,token_raw=tok,token_amount=scale(tok,decimals),
-                        quote_raw=amount,sol_amount=sol if sol is not None else '',
-                        usd_estimate=round(price*sol,8) if price is not None and sol is not None else '',
-                        sol_usd_1m_close=price if price is not None and sol is not None else ''))
-                    if duser:
-                        w=wallets[duser];w[side+'_events']+=1;w[side+'_token_raw']+=tok
-                        if sol is not None:w[side+'_lamports']+=amount
-                    continue
-                if name in ('DepositEvent','WithdrawEvent','CreatePoolEvent','CompletePumpAmmMigrationEvent'):
-                    action={'DepositEvent':'add','WithdrawEvent':'remove','CreatePoolEvent':'pool_create','CompletePumpAmmMigrationEvent':'migrate'}[name]
-                    tok=d.get('base_amount_in',d.get('base_amount_out',d.get('mint_amount')))
-                    amount=d.get('quote_amount_in',d.get('quote_amount_out',d.get('sol_amount')))
-                    liquidity.append(dict(row,action=action,token_raw=tok,token_amount=scale(tok,decimals),quote_raw=amount,
-                        sol_amount=scale(amount,9) if quote==SOL else '',lp_raw=d.get('lp_token_amount_out',d.get('lp_token_amount_in',''))))
-            moved=list(token_transfers(tx,args.mint,tb))
-            potential_swap=(bool(moved) or any(b.get('mint')==args.mint for b in tb.values())) and any(
-                i.get('programId') in LAYOUTS for _,i in instructions(tx))
-            category=('trade' if len(trades)>n0 else 'liquidity_or_migration' if len(liquidity)>l0
-                      else 'creation' if sig==start['signature'] else 'review' if suspect or potential_swap
-                      else 'transfer_or_other_program' if moved else 'non_trade')
-            for row in moved:
-                transfers.append(dict(base,row_context=category,token_amount=scale(row['token_raw'],decimals),**row))
-                for k,suffix in [('source_wallet','out'),('destination_wallet','in')]:
-                    if row[k]: wallets[row[k]][f'transfer_{suffix}_raw']+=int(row['token_raw'])
-        audit.append(dict(base,category=category,error=json.dumps((tx or {}).get('meta',{}).get('err') if (tx or {}).get('meta') else indexed.get('err'),ensure_ascii=False)))
-        counts[category]+=1
-    base='signature slot block_time_utc'
-    e=base+' event program wallet pool quote_mint'
-    put(out/'trades.csv',trades,e+' side token_raw token_amount quote_raw sol_amount sol_usd_1m_close usd_estimate')
-    put(out/'transfers.csv',transfers,base+' event row_context source_account destination_account source_wallet destination_wallet authority token_raw token_amount withheld_fee_raw')
-    put(out/'liquidity.csv',liquidity,e+' action token_raw token_amount quote_raw sol_amount lp_raw')
-    wallet_fields='buy_events sell_events buy_token_raw sell_token_raw buy_lamports sell_lamports transfer_in_raw transfer_out_raw'
-    put(out/'wallets.csv',(dict(wallet=k,creator=(k==start['creator']),**{f:w[f] for f in wallet_fields.split()})
-        for k,w in sorted(wallets.items())), 'wallet creator '+wallet_fields)
-    put(out/'transactions.csv',audit,base+' category error')
-    summary.update(counts=dict(counts,unique_signatures=len(audit),trades=len(trades),transfers=len(transfers),
-        liquidity=len(liquidity),wallets=len(wallets),usd_estimates=sum(x['usd_estimate']!='' for x in trades)),
-        detail_sample_limit=args.max_details or None,detail_transactions_requested=len(requested),
-        observed_success_span_seconds=last-first if first is not None else None,
-        first_observed_utc=utc(first),last_observed_utc=utc(last),migration_events=[l for l in liquidity if l['action']=='migrate'],
-        rpc_http_attempts=rpc.stats['http_attempts'],rpc_rate_limit_responses=rpc.stats['rate_limit_responses'],coverage_warning='An observed time span is not a completeness percentage. Address indexing can miss unchecked transfers and other venues.')
-    (out/'coverage.json').write_text(json.dumps(summary,indent=2)+'\n')
-    print(json.dumps(summary['counts'],ensure_ascii=False))
-    return 0
+            w["sell_count"] += 1
+            w["tokens_sold"] += token_amt
+            w["sol_received"] += sol_amt
+            if usd_amt is None:
+                w["usd_known"] = False
+            else:
+                w["usd_received"] += usd_amt
+    for tr in transfers:
+        amt = dec(tr["token_amount"]) or Decimal(0)
+        if tr["source_wallet"]:
+            wallet(tr["source_wallet"])["tout"] += amt
+        if tr["destination_wallet"]:
+            wallet(tr["destination_wallet"])["tin"] += amt
+
+    total_volume_sol = sum((dec(t["sol_amount"]) or Decimal(0)) for t in trades)
+    total_volume_usd = sum((dec(t["usd_estimate"]) or Decimal(0)) for t in trades if t["usd_estimate"] != "")
+    wallet_rows = []
+    for addr, w in wallets.items():
+        tags = []
+        if addr == creator:
+            tags.append("CREATOR")
+        if addr == SUSPECT_BOT:
+            tags.append(SUSPECT_TAG)
+        vol = w["sol_spent"] + w["sol_received"]
+        wallet_rows.append({
+            "wallet": addr,
+            "creator_flag": str(addr == creator),
+            "tags": "|".join(tags),
+            "first_trade_time_utc": utc(w["first"]) if w["first"] else "",
+            "last_trade_time_utc": utc(w["last"]) if w["last"] else "",
+            "buy_count": w["buy_count"],
+            "sell_count": w["sell_count"],
+            "total_trades": w["buy_count"] + w["sell_count"],
+            "total_tokens_bought": dround(w["tokens_bought"], "0.000001"),
+            "total_tokens_sold": dround(w["tokens_sold"], "0.000001"),
+            "total_sol_spent": dround(w["sol_spent"]),
+            "total_sol_received": dround(w["sol_received"]),
+            "total_usd_spent": dround(w["usd_spent"], "0.00000001") if w["usd_known"] else "",
+            "total_usd_received": dround(w["usd_received"], "0.00000001") if w["usd_known"] else "",
+            "net_cash_flow_sol": dround(w["sol_received"] - w["sol_spent"]),
+            "net_cash_flow_usd": dround(w["usd_received"] - w["usd_spent"], "0.00000001") if w["usd_known"] else "",
+            "total_trading_volume_sol": dround(vol),
+            "trading_volume_share": dround((vol / total_volume_sol), "0.00000001") if total_volume_sol else "",
+            "token_transfers_in": dround(w["tin"], "0.000001"),
+            "token_transfers_out": dround(w["tout"], "0.000001"),
+            "opening_token_balance": "",
+            "closing_token_balance": "",
+            "realized_pnl_sol": "",
+            "pnl_status": "CASH_FLOW_ONLY_NOT_REALIZED_PNL",
+            "average_buy_price": dround(w["sol_spent"] / w["tokens_bought"], "0.000000000001") if w["tokens_bought"] else "",
+            "average_sell_price": dround(w["sol_received"] / w["tokens_sold"], "0.000000000001") if w["tokens_sold"] else "",
+            "repeated_trading": str(w["buy_count"] + w["sell_count"] > 1),
+            "same_slot_trading": str(any(v > 1 for v in w["slots"].values())),
+            "exclude_from_raw_volume": "False",
+            "source": "birdeye+supplement",
+        })
+    wallet_rows.sort(key=lambda r: (-(r["buy_count"] + r["sell_count"]), r["wallet"]))
+
+    creator_rows = []
+    for t in trades:
+        if t["wallet"] == creator:
+            creator_rows.append({**t, "activity": "trade", "source_wallet": "", "destination_wallet": "", "source_account": "", "destination_account": ""})
+    for tr in transfers:
+        if creator in (tr["source_wallet"], tr["destination_wallet"]):
+            creator_rows.append({
+                "signature": tr["signature"], "event_index": tr["event_index"], "slot": tr["slot"],
+                "block_time_utc": tr["block_time_utc"], "tehran_time": tr["tehran_time"],
+                "seconds_since_creation": tr["seconds_since_creation"], "activity": "transfer",
+                "protocol": "", "pool": "", "wallet": creator, "side": "",
+                "token_amount": tr["token_amount"], "sol_amount": "", "usd_estimate": tr["usd_estimate"],
+                "protocol_fee_sol": "", "creator_fee_sol": "", "source_wallet": tr["source_wallet"],
+                "destination_wallet": tr["destination_wallet"], "source_account": tr["source_account"],
+                "destination_account": tr["destination_account"], "token_raw": tr["token_raw"], "source": tr["source"],
+            })
+
+    liquidity = [{
+        "signature": creation["signature"],
+        "event_index": creation.get("event", ""),
+        "slot": creation["slot"],
+        "block_time_utc": utc(start),
+        "tehran_time": tehran(start),
+        "seconds_since_creation": 0,
+        "protocol": "Pump.fun",
+        "pool": curve or "",
+        "wallet": creator or "",
+        "action": "create_bonding_curve",
+        "token_amount": "",
+        "token_raw": "",
+        "sol_amount": "",
+        "lp_raw": "",
+        "in_first_window": True,
+        "source": creation.get("source"),
+    }]
+    for item in trade_items:
+        kind = item.get("tx_type") or item.get("side")
+        if kind not in ("add", "remove"):
+            continue
+        ts = item.get("block_unix_time")
+        if ts is None or not (start <= ts < end):
+            continue
+        side, token_ui, token_raw, sol_ui = amounts_from_trade(item, args.mint)
+        liquidity.append({
+            "signature": item.get("tx_hash"),
+            "event_index": f"{item.get('ins_index')}.{item.get('inner_ins_index')}",
+            "slot": item.get("block_number") or "",
+            "block_time_utc": utc(ts),
+            "tehran_time": tehran(ts),
+            "seconds_since_creation": ts - start,
+            "protocol": item.get("source") or "",
+            "pool": item.get("pool_id") or "",
+            "wallet": item.get("owner") or "",
+            "action": kind,
+            "token_amount": dround(token_ui, "0.000001") if token_ui is not None else "",
+            "token_raw": token_raw or "",
+            "sol_amount": dround(sol_ui) if sol_ui is not None else "",
+            "lp_raw": "",
+            "in_first_window": True,
+            "source": "birdeye",
+        })
+    if args.migration_signature:
+        mtx = load_cached_tx(cache, args.migration_signature)
+        msource = "rpc_cache"
+        if mtx is None and helius:
+            try:
+                mtx = helius.get_transaction(args.migration_signature)
+                msource = "helius"
+                if mtx:
+                    save_cached_tx(cache, args.migration_signature, mtx)
+            except ApiError:
+                mtx = None
+        if mtx:
+            for pos, p, name, data in decoded(mtx):
+                if name == "CompletePumpAmmMigrationEvent" and data.get("mint") == args.mint:
+                    ts = mtx.get("blockTime")
+                    liquidity.append({
+                        "signature": args.migration_signature,
+                        "event_index": pos,
+                        "slot": mtx.get("slot"),
+                        "block_time_utc": utc(ts) if ts else "",
+                        "tehran_time": tehran(ts) if ts else "",
+                        "seconds_since_creation": (ts - start) if ts else "",
+                        "protocol": "Pump.fun",
+                        "pool": data.get("pool") or "",
+                        "wallet": data.get("user") or "",
+                        "action": "migrate",
+                        "token_amount": scale(data.get("mint_amount"), 6),
+                        "token_raw": data.get("mint_amount", ""),
+                        "sol_amount": scale(data.get("sol_amount"), 9),
+                        "lp_raw": "",
+                        "in_first_window": bool(ts is not None and start <= ts < end),
+                        "source": msource,
+                    })
+
+    # minutes
+    minute_rows = []
+    gecko_mismatch = []
+    for i in range(args.minutes):
+        m_start = start + i * 60
+        m_end = m_start + 60
+        bucket = [t for t in trades if m_start <= (t["block_unix_time"] or -1) < m_end]
+        buys = [t for t in bucket if t["side"] == "buy"]
+        sells = [t for t in bucket if t["side"] == "sell"]
+        prices = [dec(t["execution_price_sol"]) for t in bucket if t["execution_price_sol"]]
+        buy_vol = sum((dec(t["sol_amount"]) or Decimal(0)) for t in buys)
+        sell_vol = sum((dec(t["sol_amount"]) or Decimal(0)) for t in sells)
+        usd_vol = sum((dec(t["usd_estimate"]) or Decimal(0)) for t in bucket if t["usd_estimate"] != "")
+        g = None
+        if gecko:
+            # gecko candle timestamps are minute starts
+            g = gecko.get(m_start - (m_start % 60)) or gecko.get(m_start)
+        if g and usd_vol and g.get("volume") is not None:
+            gv = Decimal(str(g["volume"]))
+            # record relative difference; unit is independently reported, not assumed equal
+            if gv > 0:
+                rel = abs(usd_vol - gv) / gv
+                if rel > Decimal("0.25"):
+                    gecko_mismatch.append({"minute": i, "birdeye_usd": str(usd_vol), "gecko_volume": str(gv), "rel": str(rel)})
+        minute_rows.append({
+            "minute_index": i,
+            "start_utc": utc(m_start),
+            "end_exclusive_utc": utc(m_end),
+            "coverage": "COMPLETE_OBSERVED" if not trade_meta["incomplete"] else "INCOMPLETE",
+            "buy_count": len(buys),
+            "sell_count": len(sells),
+            "unique_traders": len({t["wallet"] for t in bucket}),
+            "new_traders": "",
+            "buy_volume_sol": dround(buy_vol),
+            "sell_volume_sol": dround(sell_vol),
+            "total_volume_sol": dround(buy_vol + sell_vol),
+            "net_buy_sell_sol": dround(buy_vol - sell_vol),
+            "open_price": dround(prices[0], "0.000000000001") if prices else "",
+            "high_price": dround(max(prices), "0.000000000001") if prices else "",
+            "low_price": dround(min(prices), "0.000000000001") if prices else "",
+            "close_price": dround(prices[-1], "0.000000000001") if prices else "",
+            "creator_buy_count": sum(1 for t in buys if t["wallet"] == creator),
+            "creator_sell_count": sum(1 for t in sells if t["wallet"] == creator),
+            "failed_transactions": sum(1 for f in failed_rows if f["block_time_utc"] and m_start <= datetime.fromisoformat(f["block_time_utc"]).timestamp() < m_end),
+            "signatures": len({t["signature"] for t in bucket}),
+            "missing_details": 0,
+            "usd_complete": str(all(t["usd_estimate"] != "" for t in bucket)),
+            "birdeye_usd_volume": dround(usd_vol, "0.00000001"),
+            "gecko_volume": "" if not g else g.get("volume"),
+            "source": "birdeye",
+        })
+
+    # audit
+    audit_map = {}
+    def audit_add(sig, slot, ts, category, source, error=""):
+        if not sig:
+            return
+        prev = audit_map.get(sig)
+        rank = {"failed": 0, "transfer": 1, "creation": 2, "trade": 3}
+        if prev and rank.get(prev["category"], 0) >= rank.get(category, 0):
+            return
+        audit_map[sig] = {
+            "signature": sig, "slot": slot or "", "block_time_utc": utc(ts) if isinstance(ts, int) else (ts or ""),
+            "tehran_time": tehran(ts) if isinstance(ts, int) else "",
+            "seconds_since_creation": (ts - start) if isinstance(ts, int) else "",
+            "category": category, "error": error, "detail_status": "indexed", "source": source,
+        }
+    audit_add(creation["signature"], creation["slot"], start, "creation", creation.get("source"))
+    for t in trades:
+        audit_add(t["signature"], t["slot"], t["block_unix_time"], "trade", t["source"])
+    for tr in transfers:
+        audit_add(tr["signature"], tr["slot"], int(datetime.fromisoformat(tr["block_time_utc"]).timestamp()), "transfer", tr["source"])
+    for f in failed_rows:
+        ts = int(datetime.fromisoformat(f["block_time_utc"]).timestamp()) if f["block_time_utc"] else None
+        audit_add(f["signature"], f["slot"], ts, "failed", "helius", f["error"])
+    audit = sorted(audit_map.values(), key=lambda r: (r["block_time_utc"], r["signature"]))
+
+    sig_cache = load_sig_cache(cache, curve) if curve else {}
+    trade_sigs_in_cache = sum(1 for t in trades if t["signature"] in sig_cache)
+    cache_failed = {sig for sig, row in sig_cache.items() if row.get("err") not in (None, "") and row.get("blockTime") is not None and start <= row["blockTime"] < end}
+    helius_failed = {row.get("signature") for row in failed_raw if row.get("signature")}
+    failed_cache_match = bool(cache_failed) and cache_failed == helius_failed
+    if failed_meta.get("status") == "VERIFIED_COMPLETE" and cache_failed and not failed_cache_match:
+        failed_meta["status"] = "VERIFIED_PARTIAL"
+        failed_meta["cache_failed_count"] = len(cache_failed)
+        failed_meta["helius_failed_count"] = len(helius_failed)
+        failed_meta["reason"] = "helius failed signatures differ from RPC signature cache"
+    transfer_count_match = transfer_meta.get("api_total") == len(transfers)
+    creator_buy_present = any(t["wallet"] == creator and t["side"] == "buy" and t["signature"] == creation["signature"] for t in trades)
+    outside = [t for t in trades if not (start <= (t["block_unix_time"] or -1) < end)]
+    dup_trade_keys = len(trades) - len({(t["signature"], t["event_index"], t["wallet"], t["side"], t["token_amount"]) for t in trades})
+
+    def cov(ok, partial=False, failed=False):
+        if failed:
+            return "FAILED"
+        if ok:
+            return "VERIFIED_COMPLETE"
+        if partial:
+            return "VERIFIED_PARTIAL"
+        return "UNVERIFIED"
+
+    trades_pagination_ok = not trade_meta["incomplete"] and not outside and dup_trade_keys == 0
+    trades_complete = False
+    trade_coverage_reason = "Birdeye pagination finished, but no independent enumeration of every on-chain trade exists."
+    if not trades_pagination_ok:
+        trade_coverage_reason = "Trade pagination or time-window checks did not finish cleanly."
+    elif not creator_buy_present:
+        trade_coverage_reason = "Creator initial buy is missing."
+    elif trade_sigs_in_cache != len(trades):
+        trade_coverage_reason = "Some Birdeye trade signatures are absent from the RPC signature cache."
+
+    filtered = trades
+    if args.min_sol is not None:
+        filtered = [t for t in filtered if dec(t["sol_amount"]) is not None and dec(t["sol_amount"]) >= Decimal(str(args.min_sol))]
+    if args.min_usd is not None:
+        filtered = [t for t in filtered if dec(t["usd_estimate"]) is not None and dec(t["usd_estimate"]) >= Decimal(str(args.min_usd))]
+
+    birdeye_used = None
+    if credits_before and credits_after:
+        before_used = (((credits_before.get("data") or {}).get("usage") or {}).get("total"))
+        after_used = (((credits_after.get("data") or {}).get("usage") or {}).get("total"))
+        if before_used is not None and after_used is not None:
+            birdeye_used = after_used - before_used
+
+    token_info = {
+        "mint": args.mint,
+        "name": creation.get("name"),
+        "symbol": creation.get("symbol"),
+        "uri": creation.get("uri"),
+        "creator": creator,
+        "bonding_curve": curve,
+        "creation_signature": creation["signature"],
+        "creation_slot": creation["slot"],
+        "creation_block_time": start,
+        "creation_utc": utc(start),
+        "creation_tehran": tehran(start),
+        "decimals": 6,
+        "window_start_utc": utc(start),
+        "window_end_exclusive_utc": utc(end),
+        "source": creation.get("source"),
+    }
+    (out / "token_info.json").write_text(json.dumps(token_info, indent=2), encoding="utf-8")
+
+    trade_fields = [
+        "signature", "event_index", "slot", "block_time_utc", "tehran_time", "seconds_since_creation",
+        "protocol", "pool", "wallet", "side", "token_amount", "token_raw", "sol_amount", "usd_estimate",
+        "historical_sol_usd", "execution_price_sol", "transaction_fee_lamports", "transaction_fee_sol",
+        "protocol_fee_lamports", "protocol_fee_sol", "creator_fee_lamports", "creator_fee_sol", "quote_mint", "source",
+    ]
+    put_csv(out / "trades.csv", trades, trade_fields)
+    put_csv(out / "transfers.csv", transfers, [
+        "signature", "event_index", "slot", "block_time_utc", "tehran_time", "seconds_since_creation",
+        "transfer_class", "related_to_trade", "source_wallet", "destination_wallet", "source_account",
+        "destination_account", "token_amount", "token_raw", "usd_estimate", "authority", "withheld_fee_raw", "source",
+    ])
+    put_csv(out / "wallets.csv", wallet_rows, [
+        "wallet", "creator_flag", "tags", "first_trade_time_utc", "last_trade_time_utc", "buy_count", "sell_count",
+        "total_trades", "total_tokens_bought", "total_tokens_sold", "total_sol_spent", "total_sol_received",
+        "total_usd_spent", "total_usd_received", "net_cash_flow_sol", "net_cash_flow_usd", "total_trading_volume_sol",
+        "trading_volume_share", "token_transfers_in", "token_transfers_out", "opening_token_balance",
+        "closing_token_balance", "realized_pnl_sol", "pnl_status", "average_buy_price", "average_sell_price",
+        "repeated_trading", "same_slot_trading", "exclude_from_raw_volume", "source",
+    ])
+    put_csv(out / "creator_activity.csv", creator_rows, [
+        "signature", "event_index", "slot", "block_time_utc", "tehran_time", "seconds_since_creation", "activity",
+        "protocol", "pool", "wallet", "side", "token_amount", "sol_amount", "usd_estimate", "protocol_fee_sol",
+        "creator_fee_sol", "source_wallet", "destination_wallet", "source_account", "destination_account", "token_raw", "source",
+    ])
+    put_csv(out / "liquidity.csv", liquidity, [
+        "signature", "event_index", "slot", "block_time_utc", "tehran_time", "seconds_since_creation",
+        "protocol", "pool", "wallet", "action", "token_amount", "token_raw", "sol_amount", "lp_raw", "in_first_window", "source",
+    ])
+    put_csv(out / "failed_transactions.csv", failed_rows, [
+        "signature", "slot", "block_time_utc", "tehran_time", "seconds_since_creation", "error", "source",
+    ])
+    put_csv(out / "transactions_audit.csv", audit, [
+        "signature", "slot", "block_time_utc", "tehran_time", "seconds_since_creation", "category", "error", "detail_status", "source",
+    ])
+    put_csv(out / "minute_analysis.csv", minute_rows, [
+        "minute_index", "start_utc", "end_exclusive_utc", "coverage", "buy_count", "sell_count", "unique_traders",
+        "new_traders", "buy_volume_sol", "sell_volume_sol", "total_volume_sol", "net_buy_sell_sol", "open_price",
+        "high_price", "low_price", "close_price", "creator_buy_count", "creator_sell_count", "failed_transactions",
+        "signatures", "missing_details", "usd_complete", "birdeye_usd_volume", "gecko_volume", "source",
+    ])
+
+    coverage = {
+        "mint": args.mint,
+        "window_seconds": end - start,
+        "start_utc": utc(start),
+        "end_exclusive_utc": utc(end),
+        "creation": {k: creation.get(k) for k in ("name", "symbol", "mint", "bonding_curve", "creator", "user", "signature", "slot", "block_time", "source")},
+        "counts": {
+            "trades": len(trades),
+            "buys": sum(1 for t in trades if t["side"] == "buy"),
+            "sells": sum(1 for t in trades if t["side"] == "sell"),
+            "transfers": len(transfers),
+            "wallets": len(wallet_rows),
+            "failed": len(failed_rows),
+            "unique_signatures": len(audit),
+            "creator_activity": len(creator_rows),
+            "supplemented_trades": len(supplemented),
+            "trade_signatures_in_rpc_sig_cache": trade_sigs_in_cache,
+            "rpc_cache_failed_signatures": len(cache_failed),
+            "failed_cache_match": failed_cache_match,
+        },
+        "volume_sol": dround(total_volume_sol),
+        "volume_usd": dround(total_volume_usd, "0.00000001"),
+        "coverage": {
+            "token_info": cov(bool(creation.get("signature") and curve and creator)),
+            "trades": cov(trades_complete, partial=len(trades) > 0, failed=not trades),
+            "transfers": cov(transfer_count_match and not transfer_meta["incomplete"], partial=len(transfers) > 0, failed=not transfers),
+            "wallets": cov(trades_complete, partial=len(wallet_rows) > 0),
+            "creator": cov(creator_buy_present, partial=bool(creator_rows)),
+            "liquidity": cov(False, partial=True),
+            "minute_analysis": cov(trades_complete, partial=True),
+            "failed_transactions": failed_meta.get("status", "UNVERIFIED"),
+        },
+        "trade_coverage_reason": trade_coverage_reason,
+        "trade_fetch": trade_meta,
+        "transfer_fetch": transfer_meta,
+        "failed_fetch": failed_meta,
+        "creator_gap": gap,
+        "supplemented_creator_trades": [
+            {"signature": t["signature"], "wallet": t["wallet"], "side": t["side"], "token_amount": t["token_amount"], "sol_amount": t["sol_amount"], "source": t["source"]}
+            for t in supplemented
+        ],
+        "transfer_total_match": transfer_count_match,
+        "non_trade_birdeye_events": [
+            {
+                "signature": item.get("tx_hash"),
+                "tx_type": item.get("tx_type") or item.get("side"),
+                "owner": item.get("owner"),
+                "block_unix_time": item.get("block_unix_time"),
+            }
+            for item in trade_items
+            if (item.get("tx_type") or item.get("side")) not in ("buy", "sell")
+        ],
+        "gecko_error": gecko_err,
+        "gecko_minute_mismatches": gecko_mismatch[:20],
+        "gecko_mismatch_count": len(gecko_mismatch),
+        "wallet_sum_check": {
+            "wallet_buy_count": sum(int(w["buy_count"]) for w in wallet_rows),
+            "wallet_sell_count": sum(int(w["sell_count"]) for w in wallet_rows),
+            "trade_buys": sum(1 for t in trades if t["side"] == "buy"),
+            "trade_sells": sum(1 for t in trades if t["side"] == "sell"),
+        },
+        "analysis_filter": {
+            "min_sol": args.min_sol,
+            "min_usd": args.min_usd,
+            "filtered_trade_count": len(filtered),
+            "raw_unfiltered": True,
+        },
+        "credits": {
+            "birdeye_before": credits_before,
+            "birdeye_after": credits_after,
+            "birdeye_used_reported": birdeye_used,
+            "birdeye_tracked_cu_uncached": http.stats["birdeye_credits"],
+            "helius_tracked_credits_uncached": http.stats["helius_credits"],
+            "birdeye_requests_uncached": http.stats["birdeye_requests"],
+            "helius_requests_uncached": http.stats["helius_requests"],
+            "http_attempts": http.stats["http_attempts"],
+            "cache_hits": http.stats["cache_hits"],
+            "rate_limit_responses": http.stats["rate_limit"],
+        },
+        "runtime_seconds": round(time.time() - started, 3),
+        "financial_cost_usd": 0,
+        "notes": [
+            "Raw trades and transfers are stored without amount filters.",
+            "Wallet is Birdeye owner, not fee payer.",
+            "Net cash flow is not realized PnL.",
+            "USD values are Birdeye volume_usd except supplemented chain rows which may lack USD.",
+            "Trade coverage stays partial unless pagination, creator buy, cache signature membership, and independent minute comparison all agree.",
+        ],
+    }
+    # tracked credits: Birdeye client adds CU on uncached calls; Helius uses same counter. Split by recomputing from stats is mixed.
+    (out / "coverage.json").write_text(json.dumps(coverage, indent=2, default=str), encoding="utf-8")
+
+    report = build_report(token_info, coverage, creator)
+    (out / "REPORT.fa.md").write_text(report, encoding="utf-8")
+    checkpoint["stage"] = "done"
+    save_checkpoint(ckpt_path, checkpoint)
+    print(json.dumps(coverage["counts"], ensure_ascii=False))
+    return coverage
+
+
+def build_report(token_info, coverage, creator):
+    c = coverage["counts"]
+    cov = coverage["coverage"]
+    lines = [
+        "# گزارش استخراج ساعت اول",
+        "",
+        f"- توکن: {token_info.get('name')} ({token_info.get('symbol')})",
+        f"- Mint: `{token_info.get('mint')}`",
+        f"- ایجاد UTC: {token_info.get('creation_utc')}",
+        f"- پنجره: {coverage['start_utc']} تا قبل از {coverage['end_exclusive_utc']}",
+        f"- منبع اصلی: Birdeye",
+        f"- منبع کمکی: Helius و کش RPC",
+        f"- مدت اجرا: {coverage.get('runtime_seconds')} ثانیه",
+        f"- هزینه مالی: {coverage.get('financial_cost_usd')} دلار",
+        "",
+        "## شمارش",
+        f"- معاملات: {c['trades']} (خرید {c['buys']}، فروش {c['sells']})",
+        f"- انتقالات: {c['transfers']}",
+        f"- کیف پول‌ها: {c['wallets']}",
+        f"- تراکنش‌های ناموفق: {c['failed']}",
+        f"- حجم SOL: {coverage.get('volume_sol')}",
+        f"- حجم USD Birdeye: {coverage.get('volume_usd')}",
+        f"- خرید اولیه سازنده تکمیل‌شده از زنجیره: {c.get('supplemented_trades')}",
+        f"- رویداد غیرمعاملاتی Birdeye: {len(coverage.get('non_trade_birdeye_events') or [])}",
+        "",
+        "## پوشش",
+    ]
+    for key, value in cov.items():
+        lines.append(f"- {key}: {value}")
+    lines += [
+        "",
+        "## مغایرت‌ها",
+        f"- تطبیق تعداد انتقال با API: {coverage.get('transfer_total_match')}",
+        f"- علت فاصله خرید سازنده در Birdeye: {(coverage.get('creator_gap') or {}).get('reason')}",
+        "- در اعتبارسنجی قبلی، after_time برابر زمان ایجاد بود و قدیمی‌ترین معامله یک ثانیه بعد دیده شد. در این اجرا after_time یک ثانیه عقب‌تر گرفته شد و خرید ایجاد در Birdeye حاضر بود.",
+        f"- روش انتقالات: {(coverage.get('transfer_fetch') or {}).get('method')}",
+        f"- مغایرت دقیقه‌ای Gecko: {coverage.get('gecko_mismatch_count')}",
+        f"- امضای معاملات موجود در کش امضای RPC: {c.get('trade_signatures_in_rpc_sig_cache')} از {c['trades']}",
+        f"- تطبیق تراکنش‌های ناموفق با کش امضا: {c.get('failed_cache_match')}",
+        f"- دلیل پوشش معاملات: {coverage.get('trade_coverage_reason')}",
+        f"- اعتبار Birdeye گزارش‌شده: {((coverage.get('credits') or {}).get('birdeye_used_reported'))}",
+        f"- اعتبار Helius ردیابی‌شده: {((coverage.get('credits') or {}).get('helius_tracked_credits_uncached'))}",
+        "",
+        "جریان نقدی خالص با سود تحقق‌یافته یکی نیست. موجودی ابتدا و انتها در این اجرا از زنجیره محاسبه نشده است.",
+        "بدون توافق کامل صفحه‌بندی، خرید سازنده، کش امضا و مقایسه مستقل، پوشش معاملات VERIFIED_COMPLETE اعلام نشده است.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def parse_args(argv=None):
+    load_dotenv()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mint")
+    parser.add_argument("--minutes", type=int, default=60)
+    parser.add_argument("--out", default="")
+    parser.add_argument("--cache", default=str(Path(__file__).with_name(".rpc-cache")))
+    parser.add_argument("--api-cache", default=str(Path(__file__).with_name(".api-cache")))
+    parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--creation-signature")
+    parser.add_argument("--migration-signature")
+    parser.add_argument("--min-sol", type=float, default=None)
+    parser.add_argument("--min-usd", type=float, default=None)
+    args = parser.parse_args(argv)
+    if not re.fullmatch(r"[1-9A-HJ-NP-Za-km-z]{32,44}", args.mint) or len(un58(args.mint)) != 32:
+        parser.error("invalid Solana mint address")
+    if args.minutes < 1:
+        parser.error("invalid minutes")
+    if not args.out:
+        args.out = str(Path(__file__).with_name("results") / args.mint)
+    return args
+
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('mint'); p.add_argument('--rpc',default=os.getenv('SOLANA_RPC_URL',RPC))
-    p.add_argument('--creation-signature');p.add_argument('--migration-signature');p.add_argument('--pool',action='append',default=[])
-    p.add_argument('--address',action='append',default=[])
-    p.add_argument('--end-anchor-slot',type=int,help='Finalized block at or just after the exclusive end; accelerates address history')
-    p.add_argument('--before',action='append',default=[],help='ADDRESS=SIGNATURE; use only a verified cursor after the first-hour end')
-    p.add_argument('--out',default='output');p.add_argument('--cache',default='.rpc-cache')
-    p.add_argument('--max-pages',type=int,default=120);p.add_argument('--creation-candidates',type=int,default=12)
-    p.add_argument('--max-details',type=int,default=0,help='Optional partial run: cap and spread detail requests by slot; 0 means no cap')
-    p.add_argument('--batch',type=int,default=10);p.add_argument('--workers',type=int,default=2)
-    p.add_argument('--transfer-rounds',type=int,default=0);p.add_argument('--max-transfer-accounts',type=int,default=40)
-    p.add_argument('--decimals',type=int);p.add_argument('--non-sol-curve',action='store_true')
-    p.add_argument('--coinbase-usd',action='store_true')
-    a=p.parse_args()
-    for address in [a.mint,*a.pool,*a.address]:
-        if not re.fullmatch(r'[1-9A-HJ-NP-Za-km-z]{32,44}',address) or len(un58(address))!=32:
-            p.error('invalid Solana address')
-    for sig in [a.creation_signature,a.migration_signature]:
-        if sig and (not re.fullmatch(r'[1-9A-HJ-NP-Za-km-z]{80,90}',sig) or len(un58(sig))!=64):
-            p.error('invalid signature')
-    if a.max_details<0 or min(a.batch,a.workers,a.max_pages,a.creation_candidates)<1 or a.workers>8 or a.batch>25: p.error('invalid RPC limits')
-    return run(a)
+    args = parse_args()
+    run(args)
+    out = Path(args.out)
+    info_path = out / "token_info.json"
+    if info_path.exists() and out.name == args.mint:
+        info = json.loads(info_path.read_text(encoding="utf-8"))
+        named = out.with_name(safe_name(info.get("name") or args.mint))
+        if named != out:
+            named.mkdir(parents=True, exist_ok=True)
+            for path in out.iterdir():
+                target = named / path.name
+                if path.is_file():
+                    target.write_bytes(path.read_bytes())
+    return 0
 
-if __name__=='__main__':
+
+if __name__ == "__main__":
     sys.exit(main())

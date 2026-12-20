@@ -1,0 +1,283 @@
+{
+  "mint": "AGaMrsHMrdAJ6ZdFLQirUtFidMzAL8qufVfaDqnTpump",
+  "window_seconds": 3600,
+  "start_utc": "2026-12-18T23:17:15+00:00",
+  "end_exclusive_utc": "2026-12-19T00:17:15+00:00",
+  "creation": {
+    "name": "Rattle Client",
+    "symbol": "RATTLE",
+    "mint": "AGaMrsHMrdAJ6ZdFLQirUtFidMzAL8qufVfaDqnTpump",
+    "bonding_curve": "2hibTZi3xMV8RgdjgSgAQmc1tw6DwvD1RByVcUSySsBR",
+    "creator": "FEoHsKeLZtvCd22eJwEQ9HC7LDgUTWaGyEYo5xYQJcEU",
+    "user": "FEoHsKeLZtvCd22eJwEQ9HC7LDgUTWaGyEYo5xYQJcEU",
+    "signature": "4vbnGDRBuXhUrRZpY1MN9XgNWxAYkB7zK6rm9JtAELAtacjk8ucByXZKg4FShKTBwokQEJ1Z7cjonDWkXWHY21fD",
+    "slot": 483183281,
+    "block_time": 1797635835,
+    "source": "rpc_cache"
+  },
+  "counts": {
+    "trades": 942,
+    "buys": 555,
+    "sells": 387,
+    "transfers": 952,
+    "wallets": 204,
+    "failed": 13659,
+    "unique_signatures": 14606,
+    "creator_activity": 5,
+    "supplemented_trades": 0,
+    "trade_signatures_in_rpc_sig_cache": 942,
+    "rpc_cache_failed_signatures": 13659,
+    "failed_cache_match": true
+  },
+  "volume_sol": "517.325700262",
+  "volume_usd": "29854.35659383",
+  "coverage": {
+    "token_info": "VERIFIED_COMPLETE",
+    "trades": "VERIFIED_PARTIAL",
+    "transfers": "VERIFIED_COMPLETE",
+    "wallets": "VERIFIED_PARTIAL",
+    "creator": "VERIFIED_COMPLETE",
+    "liquidity": "VERIFIED_PARTIAL",
+    "minute_analysis": "VERIFIED_PARTIAL",
+    "failed_transactions": "VERIFIED_COMPLETE"
+  },
+  "trade_coverage_reason": "Birdeye pagination finished, but no independent enumeration of every on-chain trade exists.",
+  "trade_fetch": {
+    "pages": 10,
+    "splits": 0,
+    "incomplete": false,
+    "notes": [],
+    "windows": [
+      [
+        1797635835,
+        1797639435
+      ]
+    ]
+  },
+  "transfer_fetch": {
+    "pages": 16,
+    "total_calls": 32,
+    "api_total": 952,
+    "incomplete": false,
+    "notes": [],
+    "method": "time_split_no_cursor",
+    "cursor_issue": "live cursor pages overlapped the previous page instead of advancing by a full page"
+  },
+  "failed_fetch": {
+    "status": "VERIFIED_COMPLETE",
+    "pages": 15,
+    "count": 13659
+  },
+  "creator_gap": {
+    "creation_signature_in_birdeye_trades": true,
+    "boundary_probe": null,
+    "reason": "present"
+  },
+  "supplemented_creator_trades": [],
+  "transfer_total_match": true,
+  "non_trade_birdeye_events": [
+    {
+      "signature": "4vbnGDRBuXhUrRZpY1MN9XgNWxAYkB7zK6rm9JtAELAtacjk8ucByXZKg4FShKTBwokQEJ1Z7cjonDWkXWHY21fD",
+      "tx_type": "add",
+      "owner": "FEoHsKeLZtvCd22eJwEQ9HC7LDgUTWaGyEYo5xYQJcEU",
+      "block_unix_time": 1797635835
+    }
+  ],
+  "gecko_error": null,
+  "gecko_minute_mismatches": [
+    {
+      "minute": 3,
+      "birdeye_usd": "990.79913295",
+      "gecko_volume": "722.8860452689073",
+      "rel": "0.3706159351595054923757482533"
+    },
+    {
+      "minute": 4,
+      "birdeye_usd": "315.84436652",
+      "gecko_volume": "661.2019593851596",
+      "rel": "0.5223178606220431082085740240"
+    },
+    {
+      "minute": 7,
+      "birdeye_usd": "1070.56607563",
+      "gecko_volume": "710.4871440274923",
+      "rel": "0.5068056961050015083185973412"
+    },
+    {
+      "minute": 8,
+      "birdeye_usd": "210.78217727",
+      "gecko_volume": "510.86074410337227",
+      "rel": "0.5873979754699092868295849335"
+    },
+    {
+      "minute": 11,
+      "birdeye_usd": "241.53894203",
+      "gecko_volume": "366.1732574576296",
+      "rel": "0.3403697918656749646149825524"
+    },
+    {
+      "minute": 13,
+      "birdeye_usd": "1061.86337836",
+      "gecko_volume": "817.5447421399962",
+      "rel": "0.2988443612033734112623040945"
+    },
+    {
+      "minute": 14,
+      "birdeye_usd": "598.93466202",
+      "gecko_volume": "305.4653390502578",
+      "rel": "0.9607287160048560806984753975"
+    },
+    {
+      "minute": 15,
+      "birdeye_usd": "242.65973115",
+      "gecko_volume": "784.5776164936625",
+      "rel": "0.6907129058378380248383587406"
+    },
+    {
+      "minute": 19,
+      "birdeye_usd": "439.17121033",
+      "gecko_volume": "323.3915405136163",
+      "rel": "0.3580170020294913468686291656"
+    },
+    {
+      "minute": 26,
+      "birdeye_usd": "601.07404369",
+      "gecko_volume": "4.925193736817389",
+      "rel": "121.0406903380836432878229724"
+    },
+    {
+      "minute": 27,
+      "birdeye_usd": "774.39305875",
+      "gecko_volume": "1153.739792660653",
+      "rel": "0.3287974778401609986877041992"
+    },
+    {
+      "minute": 28,
+      "birdeye_usd": "287.02729154",
+      "gecko_volume": "504.1395132515312",
+      "rel": "0.4306590060977962332530241407"
+    },
+    {
+      "minute": 29,
+      "birdeye_usd": "719.13156588",
+      "gecko_volume": "340.51488375289006",
+      "rel": "1.111894663617318306746308657"
+    },
+    {
+      "minute": 32,
+      "birdeye_usd": "39.17664115",
+      "gecko_volume": "315.1668893303918",
+      "rel": "0.8756955680425844639485210717"
+    },
+    {
+      "minute": 35,
+      "birdeye_usd": "378.22939481",
+      "gecko_volume": "202.9170607645459",
+      "rel": "0.8639605432136490097196944682"
+    },
+    {
+      "minute": 36,
+      "birdeye_usd": "210.27815347",
+      "gecko_volume": "303.70703684244313",
+      "rel": "0.3076283129419621716256645427"
+    },
+    {
+      "minute": 37,
+      "birdeye_usd": "26.63375436",
+      "gecko_volume": "83.00806620043411",
+      "rel": "0.6791425751843293443292711087"
+    },
+    {
+      "minute": 45,
+      "birdeye_usd": "274.97965703",
+      "gecko_volume": "31.202262191898058",
+      "rel": "7.812811562791139167424314755"
+    },
+    {
+      "minute": 46,
+      "birdeye_usd": "73.26421013",
+      "gecko_volume": "244.45469139881368",
+      "rel": "0.7002953401680735932398971708"
+    },
+    {
+      "minute": 48,
+      "birdeye_usd": "8.90627224",
+      "gecko_volume": "61.80144890269403",
+      "rel": "0.8558889411472720264310990085"
+    }
+  ],
+  "gecko_mismatch_count": 26,
+  "wallet_sum_check": {
+    "wallet_buy_count": 555,
+    "wallet_sell_count": 387,
+    "trade_buys": 555,
+    "trade_sells": 387
+  },
+  "analysis_filter": {
+    "min_sol": null,
+    "min_usd": null,
+    "filtered_trade_count": 942,
+    "raw_unfiltered": true
+  },
+  "credits": {
+    "birdeye_before": {
+      "data": {
+        "start_time": 1797792634,
+        "end_time": 1800471034,
+        "usage": {
+          "total": 1876,
+          "api": 1876,
+          "ws": 0
+        },
+        "remaining": {
+          "total": 28124
+        },
+        "overage_usage": {
+          "total": 0
+        },
+        "overage_cost": {
+          "total": 0
+        }
+      },
+      "success": true
+    },
+    "birdeye_after": {
+      "data": {
+        "start_time": 1797792634,
+        "end_time": 1800471034,
+        "usage": {
+          "total": 2067,
+          "api": 2067,
+          "ws": 0
+        },
+        "remaining": {
+          "total": 27933
+        },
+        "overage_usage": {
+          "total": 0
+        },
+        "overage_cost": {
+          "total": 0
+        }
+      },
+      "success": true
+    },
+    "birdeye_used_reported": 191,
+    "birdeye_tracked_cu_uncached": 190,
+    "helius_tracked_credits_uncached": 151,
+    "birdeye_requests_uncached": 48,
+    "helius_requests_uncached": 16,
+    "http_attempts": 64,
+    "cache_hits": 13,
+    "rate_limit_responses": 0
+  },
+  "runtime_seconds": 113.034,
+  "financial_cost_usd": 0,
+  "notes": [
+    "Raw trades and transfers are stored without amount filters.",
+    "Wallet is Birdeye owner, not fee payer.",
+    "Net cash flow is not realized PnL.",
+    "USD values are Birdeye volume_usd except supplemented chain rows which may lack USD.",
+    "Trade coverage stays partial unless pagination, creator buy, cache signature membership, and independent minute comparison all agree."
+  ]
+}

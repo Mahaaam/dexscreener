@@ -1,0 +1,17 @@
+{
+  "mint": "AGaMrsHMrdAJ6ZdFLQirUtFidMzAL8qufVfaDqnTpump",
+  "name": "Rattle Client",
+  "symbol": "RATTLE",
+  "uri": "https://ipfs.io/ipfs/bafkreib3llb3s4mdha5x5nwmxtxvq3noui5hc333ap37serukfj5s4z2ke",
+  "creator": "FEoHsKeLZtvCd22eJwEQ9HC7LDgUTWaGyEYo5xYQJcEU",
+  "bonding_curve": "2hibTZi3xMV8RgdjgSgAQmc1tw6DwvD1RByVcUSySsBR",
+  "creation_signature": "4vbnGDRBuXhUrRZpY1MN9XgNWxAYkB7zK6rm9JtAELAtacjk8ucByXZKg4FShKTBwokQEJ1Z7cjonDWkXWHY21fD",
+  "creation_slot": 483183281,
+  "creation_block_time": 1797635835,
+  "creation_utc": "2026-12-18T23:17:15+00:00",
+  "creation_tehran": "2026-12-19T02:47:15+03:30",
+  "decimals": 6,
+  "window_start_utc": "2026-12-18T23:17:15+00:00",
+  "window_end_exclusive_utc": "2026-12-19T00:17:15+00:00",
+  "source": "rpc_cache"
+}
