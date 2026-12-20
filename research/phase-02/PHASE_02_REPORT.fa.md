@@ -90,9 +90,11 @@ CHIPS در ساعت اول علاوه بر Pump.fun و PumpSwap، معامله `
 - مقایسه UTC Gecko برای بعضی دقیقه‌ها اختلاف دارد و جدا از شاخص قدیمی creation-relative نگه داشته شد.
 - شمار تراکنش ناموفق Rae ۳۹۷۰۲ است و بدون تطبیق مستقل کش RPC جزئی می‌ماند.
 
-## فایل‌ها
-- `research/phase-02/token_selection.csv`
-- `research/phase-02/selection_methodology.fa.md`
-- `research/phase-02/tokens/`
-- `research/phase-02/comparative/`
-- `research/phase-02/PHASE_02_REPORT.fa.md`
+## فایل‌ها و ثبت GitHub
+داده و کد این فاز در commit `dbefef15f52ac47ce0e3de5af1a2652a6f65e283` ثبت شد.
+- https://github.com/Mahaaam/dexscreener/tree/dbefef15f52ac47ce0e3de5af1a2652a6f65e283/research/phase-02
+- https://github.com/Mahaaam/dexscreener/blob/dbefef15f52ac47ce0e3de5af1a2652a6f65e283/research/phase-02/token_selection.csv
+- https://github.com/Mahaaam/dexscreener/blob/dbefef15f52ac47ce0e3de5af1a2652a6f65e283/research/phase-02/selection_methodology.fa.md
+- https://github.com/Mahaaam/dexscreener/tree/dbefef15f52ac47ce0e3de5af1a2652a6f65e283/research/phase-02/tokens
+- https://github.com/Mahaaam/dexscreener/tree/dbefef15f52ac47ce0e3de5af1a2652a6f65e283/research/phase-02/comparative
+- https://github.com/Mahaaam/dexscreener/blob/dbefef15f52ac47ce0e3de5af1a2652a6f65e283/research/phase-02/PHASE_02_REPORT.fa.md
