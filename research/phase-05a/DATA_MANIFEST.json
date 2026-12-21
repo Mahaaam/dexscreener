@@ -1,0 +1,71 @@
+{
+  "phase": "PHASE_05A",
+  "generated_at_utc": "2026-12-21T22:55:28Z",
+  "generated_at_tehran": "2026-12-22T02:25:28+03:30",
+  "repository": "Mahaaam/dexscreener",
+  "baseline_sha": "228bbe18cfbdee007d47ed4d3b9d0fe43005d7dd",
+  "prior_phases_modified": false,
+  "fixed_universe_mints": 34407,
+  "confirmed_paid_mints": 92,
+  "total_new_api_requests": 293,
+  "total_cost_usd": 0.0,
+  "deliverables_count": 11,
+  "files": [
+    {
+      "file": "research/phase-05a/ADVERTISED_TOKENS.csv",
+      "bytes": 38701,
+      "sha256": "7e85fa5204258f8f4f40a4a700501755c204d6c236f07a8a42c7b2b41d3e4deb",
+      "data_rows": 92
+    },
+    {
+      "file": "research/phase-05a/ADVERTISING_ORDERS.csv",
+      "bytes": 62188,
+      "sha256": "18ccc0c5f036273db00de49019c7ba883c2d40cfa2db993f3f21dc38fd3fbea9",
+      "data_rows": 106
+    },
+    {
+      "file": "research/phase-05a/TOKEN_AD_STATUS.csv",
+      "bytes": 4092157,
+      "sha256": "a168f48178b8f93722d38ba676fbd60b41746952a195e574dcd8502374334afa",
+      "data_rows": 34407
+    },
+    {
+      "file": "research/phase-05a/ADVERTISING_PERFORMANCE.csv",
+      "bytes": 62562,
+      "sha256": "1f0b2763c33327f4879eb0fb220a4b01dafd4262e46aca68cf8bd27f31c6df58",
+      "data_rows": 92
+    },
+    {
+      "file": "research/phase-05a/GROUP_COMPARISON.csv",
+      "bytes": 3841,
+      "sha256": "594df482ab81f05d3c4c3d4a7d2b9873d8c513376a29fc747bd2954715b48e17",
+      "data_rows": 12
+    },
+    {
+      "file": "research/phase-05a/ECONOMIC_ANALYSIS.csv",
+      "bytes": 51887,
+      "sha256": "fc340c5870aca814acab1e689f7a9b319bafef5a48225ec3d548c64b88a36f53",
+      "data_rows": 92
+    },
+    {
+      "file": "research/phase-05a/ADVERTISING_REPORT.xlsx",
+      "bytes": 46569,
+      "sha256": "8e0cd435c5daff3f3c99424ba05c8cb9eebeb3f4f2060198663c4883b5e35b32"
+    },
+    {
+      "file": "research/phase-05a/DATA_COVERAGE.json",
+      "bytes": 3719,
+      "sha256": "58feb88949ada2c7e344dd65fd96e4349233d514bad6792171f51a62e8448d66"
+    },
+    {
+      "file": "research/phase-05a/API_USAGE.json",
+      "bytes": 1086,
+      "sha256": "52430372ca72ad4336ff3ee7fe9fc3060f17ed9ccecb077ac4fa31d217620dc7"
+    },
+    {
+      "file": "research/phase-05a/FINAL_REPORT.fa.md",
+      "bytes": 24213,
+      "sha256": "89a69560d2e83ff1abd1742fae45e483994c510a20baace7bf5e30120bbcd3cb"
+    }
+  ]
+}
