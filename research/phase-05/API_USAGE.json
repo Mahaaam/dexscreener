@@ -1,0 +1,30 @@
+{
+  "exported_at_utc": "2026-12-21T16:04:47.362277+00:00",
+  "by_service": [
+    {
+      "service": "dexscreener",
+      "requests": 1147,
+      "credits": 0.0,
+      "cache_hits": 0
+    },
+    {
+      "service": "helius",
+      "requests": 2,
+      "credits": 2.0,
+      "cache_hits": 0
+    },
+    {
+      "service": "pumpdata",
+      "requests": 74,
+      "credits": 0.0,
+      "cache_hits": 0
+    },
+    {
+      "service": "pumpfun",
+      "requests": 1107,
+      "credits": 0.0,
+      "cache_hits": 58
+    }
+  ],
+  "financial_cost_usd": 0
+}

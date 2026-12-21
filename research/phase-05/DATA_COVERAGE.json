@@ -1,0 +1,101 @@
+{
+  "phase_status": "PHASE_05_PARTIAL",
+  "census_start_tehran": "2026-12-21T00:00:00+03:30",
+  "census_end_tehran": "2026-12-21T17:49:00+03:30",
+  "exported_at_utc": "2026-12-21T16:04:47.362277+00:00",
+  "population": {
+    "all_solana_new_mints": "UNAVAILABLE",
+    "non_pump_launchpads": "UNAVAILABLE",
+    "nft_and_non_fungible": "UNAVAILABLE",
+    "pumpfun_launches_identified": 34407,
+    "pumpfun_list_coverage": "VERIFIED_PARTIAL"
+  },
+  "fields": {
+    "mint_created_creator": "VERIFIED_PARTIAL",
+    "creation_slot": "UNAVAILABLE",
+    "creation_signature": "VERIFIED_PARTIAL",
+    "name_symbol": "VERIFIED_PARTIAL",
+    "no_trade_status": "VERIFIED_PARTIAL",
+    "independent_trader_wallets": "UNAVAILABLE",
+    "historical_horizon_trades": "UNAVAILABLE",
+    "historical_horizon_price": "UNAVAILABLE",
+    "snapshot_market_cap": "VERIFIED_PARTIAL",
+    "snapshot_liquidity": "VERIFIED_PARTIAL",
+    "real_fee_revenue": "UNAVAILABLE",
+    "mint_freeze_authority": "UNAVAILABLE",
+    "horizons_not_yet_elapsed": "NOT_ELAPSED"
+  },
+  "counts": {
+    "tokens": 34407,
+    "pumpfun_snapshots": 967,
+    "dex_snapshots": 34407,
+    "no_trade_confirmed": 58,
+    "traded_classified": 33052,
+    "migrated": 455,
+    "trade_classes": {
+      "TRADED_NOT_MIGRATED_INDEPENDENCE_UNVERIFIED": 32597,
+      "NO_TRADE_CONFIRMED": 58,
+      "MIGRATED_LOW_OR_INACTIVE": 455,
+      "INSUFFICIENT_INFO": 1297
+    },
+    "snapshot_volume_buckets": {
+      "100-1000": 13783,
+      "<100": 12570,
+      "1000-10000": 4307,
+      "10000-50000": 693,
+      "0": 2826,
+      "UNKNOWN": 2,
+      "50000-100000": 135,
+      "100000-500000": 75,
+      "500000-1000000": 8,
+      ">1000000": 8
+    },
+    "snapshot_market_cap_buckets": {
+      "100-1000": 7748,
+      "1000-10000": 19551,
+      "<100": 4120,
+      "10000-50000": 378,
+      "UNKNOWN": 2565,
+      "100000-500000": 11,
+      "50000-100000": 15,
+      ">1000000": 16,
+      "500000-1000000": 3
+    },
+    "snapshot_price_change_h24_buckets": {
+      "down_50_90": 6756,
+      "down_lt_50": 11466,
+      "up_lt_100": 5034,
+      "down_gt_90": 5364,
+      "up_500_1000": 276,
+      "up_100_500": 2003,
+      "UNKNOWN": 3399,
+      "up_gt_1000": 109
+    },
+    "snapshot_liquidity_buckets": {
+      "UNKNOWN": 33975,
+      "<100": 209,
+      "1000-10000": 181,
+      "100000-500000": 8,
+      "10000-50000": 17,
+      "100-1000": 4,
+      "50000-100000": 6,
+      "500000-1000000": 5,
+      ">1000000": 2
+    },
+    "named_tokens": 967,
+    "creation_signatures": 967,
+    "last_trade_known": 909
+  },
+  "qc": {
+    "n": 28,
+    "found": 28,
+    "creator_match": 28
+  },
+  "notes": [
+    "Pump.fun search pagination cannot enumerate the historical window.",
+    "PumpData daily and since feeds were the census list and were sample-checked against Pump.fun.",
+    "Zero first-10s buyers is not treated as confirmed no-trade unless the Pump.fun snapshot also has no last trade.",
+    "Current 24h volume is not creation-horizon volume.",
+    "Missing values are UNKNOWN or UNAVAILABLE, not zero."
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "exported_at_utc": "2026-12-21T16:04:47.362277+00:00",
+  "files": [
+    {
+      "path": "research/phase-05/ALL_TOKENS.csv",
+      "bytes": 17442765,
+      "sha256": "2e4e0acdc748c2da667f0e637424c1ec799331ae03361e7906c9d5fc8e5125ec",
+      "records": 34407,
+      "local_only": false
+    },
+    {
+      "path": "research/phase-05/API_USAGE.json",
+      "bytes": 573,
+      "sha256": "08256b4d87dbe0ea0f16a43e75bd2264c9849694fb4ab5a9ea0a0da2bef8bd2c",
+      "records": null,
+      "local_only": false
+    },
+    {
+      "path": "research/phase-05/CREATOR_ANALYSIS.csv",
+      "bytes": 1142167,
+      "sha256": "574ced6e46fec1ef7d1943caa11ecf62d2dbb9d37712ac2982f0047da2b0098c",
+      "records": 6445,
+      "local_only": false
+    },
+    {
+      "path": "research/phase-05/DATA_COVERAGE.json",
+      "bytes": 3147,
+      "sha256": "d5d9fb30ba875a6ccd12bd2238e16c49dca6254738d89ab10bc70e40d9a995c9",
+      "records": null,
+      "local_only": false
+    },
+    {
+      "path": "research/phase-05/DATA_MANIFEST.json",
+      "bytes": 3227,
+      "sha256": "af221da766f9ee8a5ba0bf074f78758a91d2262cb1470b20d597b4cd2a96e67e",
+      "records": null,
+      "local_only": false
+    },
+    {
+      "path": "research/phase-05/FEE_REVENUE.csv",
+      "bytes": 7908515,
+      "sha256": "a76679fe0e31b1c9aa6396d12a4cba1f4d96f6312385bbe623afbfb807dd9aed",
+      "records": 34407,
+      "local_only": false
+    },
+    {
+      "path": "research/phase-05/FINAL_REPORT.fa.md",
+      "bytes": 9909,
+      "sha256": "929317ec56bb6fb7dcbf13308e0b4cdbc518ca8152613df983203c8d5fc48d88",
+      "records": null,
+      "local_only": false
+    },
+    {
+      "path": "research/phase-05/LIQUIDITY_ANALYSIS.csv",
+      "bytes": 6498297,
+      "sha256": "d2aa0e52e31ec53e7119fad27008978ada5bde6610ccb6382b2dee50bb23b81a",
+      "records": 34407,
+      "local_only": false
+    },
+    {
+      "path": "research/phase-05/MARKET_CENSUS.sqlite",
+      "bytes": 51130368,
+      "sha256": "f5cef16e399a0cd56377858a13c8d6f5714b17007a0518961efe2a4791869b15",
+      "records": null,
+      "local_only": false
+    },
+    {
+      "path": "research/phase-05/MARKET_REPORT.xlsx",
+      "bytes": 11217,
+      "sha256": "462d2732d35a52c536c00c638d44eab35c43096c47ce704128dd0e0cd8604d3a",
+      "records": null,
+      "local_only": false
+    },
+    {
+      "path": "research/phase-05/README.md",
+      "bytes": 2440,
+      "sha256": "639a0fdffb8f1403e8712c8054c769ed8c757f97b9d92b53dad4ed8f47c7a592",
+      "records": null,
+      "local_only": false
+    },
+    {
+      "path": "research/phase-05/TOKEN_LIFECYCLE.csv",
+      "bytes": 9166423,
+      "sha256": "783948ed8985fb67e2d491cc1843422291c24f0a477c5cc1cf6e179868d9732b",
+      "records": 34407,
+      "local_only": false
+    },
+    {
+      "path": "research/phase-05/TOKEN_PERFORMANCE.csv",
+      "bytes": 203925976,
+      "sha256": "d898fbe46cd6a24e6320bc4b372df417eea9b63df00449561fcde4c71f05d356",
+      "records": 688140,
+      "local_only": true
+    }
+  ],
+  "raw_cache_bytes": 44818343,
+  "raw_cache_path": "research/phase-05/raw",
+  "note": "Raw API cache stays local. Large files are listed with size and hash."
+}
