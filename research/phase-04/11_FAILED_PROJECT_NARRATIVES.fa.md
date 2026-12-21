@@ -1,0 +1,10 @@
+# فاز ۴ — مقایسه روایت پروژه‌های ناموفق
+جستجوی عمومی بر اساس mint دقیق هشت توکن در 2026-12-21.
+CHIPS: https://dexdata.org/token/EyrxoJbqA8CB9mpMFJCG7jPPo3zwTTiXBSueZa8bpump و https://sagax.fun/coin/sol/EyrxoJbqA8CB9mpMFJCG7jPPo3zwTTiXBSueZa8bpump : وب‌سایت weshipchips.fun، حساب WeShipChips، روایت ارسال چیپس خوراکی به شرکت‌های AI از محل کارمزد، اعلام سفارش 40 بسته برای Nvidia؛ اجرای سفارش تایید نشده. ضدنمونه فرضیه کافی بودن وب‌سایت و تبلیغات.
+RatX: https://dexdata.org/token/6NDJtvGXBgsPE5xBDRYjoePkWxNrR5nm36cspjkMpump : متادیتا به RatXspace در X پیوند دارد؛ محصول قابل استفاده تایید نشده.
+BarkLM: https://dextrading.com/tokens/solana/7Nvx3fLbaJ5VKLFALPBdFxMckN8HmPD393azk87npump : سابقه 46 عرضه در 30 روز طبق سرویس ثالث؛ محصول تایید نشده.
+CATILITY: https://www.solanaterminal.com/solana/token/catility/Ry9DXCANFh5kkdw2jTWg9fKngqYan1jLjQvqkAbpump : توضیح طنز درباره بی‌کاربرد بودن؛ https://pumpdata.fun/check/Ry9DXCANFh5kkdw2jTWg9fKngqYan1jLjQvqkAbpump : گزارش عرضه‌های تکراری و فروش همزمان 78.1% عرضه؛ منبع درباره مهاجرت تناقض دارد، برای آن استفاده نشود.
+SANTARALLY: https://pumpdata.fun/check/HJBYhpWYxmSQHQjySRvZFDwpN98F9RQPn9tdBQmmpump : نام تکراری و سابقه عرضه‌های متعدد؛ https://www.solanaterminal.com/solana/token/santarally/HJBYhpWYxmSQHQjySRvZFDwpN98F9RQPn9tdBQmmpump : روایت فصلی از نام، محصول تایید نشده.
+RUCKUS: https://www.solanaterminal.com/solana/token/ruckus/9uNx3spzxySEvdqaBcVjuB46weTAruskQUKVkxyXpump : داده بازار، شواهد محصول ناکافی.
+AppuBot: https://pumpscan.io/token/BeqyLFDFbW9yxUig6NwHfdzaXux44wHMupuqgFZopump : داده بازار، شواهد محصول ناکافی. Rae: نتیجه مرتبط کافی پیدا نشد.
+نتیجه: وجود وب‌سایت و روایت رسانه‌ای کافی نیست. کیفیت محصول، شواهد استفاده مستقل، تداوم جامعه و ریسک تمرکز مالکیت باید جدا سنجیده شوند. نبود نتیجه جستجو به معنی نبود محصول نیست. نمونه انتخابی ده توکن و پنجره کوتاه برای استنتاج علی کافی نیست. بدون استخراج جدید بلاکچین یا Grok/Cursor.
