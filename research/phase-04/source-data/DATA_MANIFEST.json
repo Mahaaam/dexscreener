@@ -1,0 +1,212 @@
+{
+  "phase": "PHASE_04_EXISTING_DATA_RECOVERY",
+  "repository": "https://github.com/Mahaaam/dexscreener",
+  "created_at_utc": "2026-12-21T00:10:33Z",
+  "recovery_policy": {
+    "no_new_extraction": true,
+    "no_api_calls": true,
+    "no_content_modification": true,
+    "no_duplication_of_existing_plain_github_csvs": true
+  },
+  "tokens": [
+    {
+      "token": "SixM",
+      "mint": "HHZ7Mq8rGp8jSeFHqAB7KeC2RY3hzWfjsueGsJ6rpump",
+      "primary_file_path": [
+        "research/phase-04/source-data/01_SixM_transactions_26273_part1.csv",
+        "research/phase-04/source-data/01_SixM_transactions_26273_part2.csv",
+        "research/phase-04/source-data/01_SixM_transactions_26273_part3.csv"
+      ],
+      "origin_note": "Recovered unmodified from /workspace/phase03/01-SixM/cache/r04_transactions.csv (extracted from Review-04 SixM_Complete_Transactions.xlsx, previously stored in GitHub only as 12 base64 split chunks under research/phase-01/review-04-sixm/).",
+      "legacy_github_paths": [
+        "research/phase-01/review-04-sixm/SixM_Complete_Transactions.xlsx.b64.part_001..part_012",
+        "research/phase-01/01-SixM/processed/transactions_all.csv (691 rows subset only)"
+      ],
+      "trade_count": 26273,
+      "time_range_utc": "2026-12-19T18:26:50Z -> 2026-12-19T21:55:51Z",
+      "file_size_bytes": 8220697,
+      "completeness_status": "COMPLETE_EXTENDED_3H29M_RECOVERED",
+      "usable_for_sequential_trade_order_analysis": true,
+      "required_fields_coverage": {
+        "timestamp": "utc_timestamp",
+        "slot_and_order": "slot, ord",
+        "signature": "signature",
+        "trader_wallet": "wallet (plus fee_payer)",
+        "side": "side",
+        "token_amount": "token_amount",
+        "sol_amount": "sol_amount",
+        "price": "derivable_from_sol_amount_and_token_amount_or_usd_value (no standalone price column; original untouched)",
+        "fees": "swap_fee_sol, network_fee_sol",
+        "venue": "venue (BONDING_CURVE / PUMPSWAP)"
+      },
+      "part_details": [
+        {
+          "path": "research/phase-04/source-data/01_SixM_transactions_26273_part1.csv",
+          "rows": 9000,
+          "size_bytes": 2819382
+        },
+        {
+          "path": "research/phase-04/source-data/01_SixM_transactions_26273_part2.csv",
+          "rows": 9000,
+          "size_bytes": 2811955
+        },
+        {
+          "path": "research/phase-04/source-data/01_SixM_transactions_26273_part3.csv",
+          "rows": 8273,
+          "size_bytes": 2589714
+        }
+      ],
+      "split_note": "Losslessly split by row range (9,000 rows/part, identical header on each part, 100% unmodified rows) to stay under GitHub API transport size limit. Concatenating data rows of part1+part2+part3 reproduces all 26,273 rows byte-for-byte."
+    },
+    {
+      "token": "Rattle Client",
+      "mint": "AGaMrsHMrdAJ6ZdFLQirUtFidMzAL8qufVfaDqnTpump",
+      "primary_file_path": "research/phase-02/tokens/Rattle_Client/trades.csv",
+      "already_in_github": true,
+      "trade_count": 942,
+      "time_range_utc": "2026-12-18T23:17:15+00:00 -> 2026-12-19T00:17:01+00:00",
+      "file_size_bytes": 369775,
+      "completeness_status": "COMPLETE_FIRST_HOUR_PHASE02",
+      "usable_for_sequential_trade_order_analysis": true,
+      "required_fields_coverage": "ALL_10_FIELDS_PRESENT (block_time_utc, slot, transaction_index, event_index, signature, wallet, side, token_amount, sol_amount, execution_price_sol, transaction/protocol/creator_fee_sol, protocol)"
+    },
+    {
+      "token": "RatX",
+      "mint": "6NDJtvGXBgsPE5xBDRYjoePkWxNrR5nm36cspjkMpump",
+      "primary_file_path": "research/phase-02/tokens/RatX/trades.csv",
+      "already_in_github": true,
+      "trade_count": 8687,
+      "time_range_utc": "2026-12-19T19:42:52+00:00 -> 2026-12-19T20:41:46+00:00",
+      "file_size_bytes": 3368917,
+      "completeness_status": "COMPLETE_FIRST_HOUR_PHASE02",
+      "usable_for_sequential_trade_order_analysis": true,
+      "required_fields_coverage": "ALL_10_FIELDS_PRESENT"
+    },
+    {
+      "token": "BarkLM",
+      "mint": "7Nvx3fLbaJ5VKLFALPBdFxMckN8HmPD393azk87npump",
+      "primary_file_path": "research/phase-02/tokens/BarkLM/trades.csv",
+      "already_in_github": true,
+      "trade_count": 6143,
+      "time_range_utc": "2026-12-19T19:31:04+00:00 -> 2026-12-19T20:29:47+00:00",
+      "file_size_bytes": 2386732,
+      "completeness_status": "COMPLETE_FIRST_HOUR_PHASE02",
+      "usable_for_sequential_trade_order_analysis": true,
+      "required_fields_coverage": "ALL_10_FIELDS_PRESENT"
+    },
+    {
+      "token": "CHIPS",
+      "mint": "EyrxoJbqA8CB9mpMFJCG7jPPo3zwTTiXBSueZa8bpump",
+      "primary_file_path": [
+        "research/phase-04/source-data/05_CHIPS_phase01_swaps_5721_part1.csv",
+        "research/phase-04/source-data/05_CHIPS_phase01_swaps_5721_part2.csv"
+      ],
+      "secondary_existing_github_paths": [
+        "research/phase-02/tokens/CHIPS/trades.csv",
+        "research/phase-01/02-CHIPS/processed/swaps_all.csv.gz.b64"
+      ],
+      "origin_note": "Plain-CSV decoded unmodified from Phase-01 swaps_all.csv.gz.b64 (5,721 rows, 2h37m window) for direct access; Phase-02 1-hour standardized trades.csv (5,467 rows) already exists on GitHub.",
+      "trade_count": 5721,
+      "phase02_trade_count": 5467,
+      "time_range_utc": "2026-12-19T19:10:44Z -> 2026-12-19T21:48:02Z",
+      "phase02_time_range_utc": "2026-12-19T19:10:44+00:00 -> 2026-12-19T20:10:22+00:00",
+      "file_size_bytes": 5763837,
+      "phase02_file_size_bytes": 2120102,
+      "completeness_status": "COMPLETE_EXTENDED_2H37M_RECOVERED_PLUS_PHASE02_H1",
+      "usable_for_sequential_trade_order_analysis": true,
+      "required_fields_coverage": "ALL_10_FIELDS_PRESENT",
+      "part_details": [
+        {
+          "path": "research/phase-04/source-data/05_CHIPS_phase01_swaps_5721_part1.csv",
+          "rows": 2900,
+          "size_bytes": 2895463
+        },
+        {
+          "path": "research/phase-04/source-data/05_CHIPS_phase01_swaps_5721_part2.csv",
+          "rows": 2821,
+          "size_bytes": 2869065
+        }
+      ],
+      "split_note": "Losslessly split by row range (2,900 rows/part, identical header on each part, 100% unmodified rows) from decoded Phase-01 swaps_all.csv.gz.b64; Phase-02 1-hour trades.csv (5,467 rows) is also directly available as a single file."
+    },
+    {
+      "token": "RUCKUS",
+      "mint": "9uNx3spzxySEvdqaBcVjuB46weTAruskQUKVkxyXpump",
+      "primary_file_path": "research/phase-01/04-RUCKUS/processed/all_events.csv",
+      "secondary_existing_github_paths": [
+        "research/phase-02/tokens/RUCKUS/trades.csv",
+        "research/phase-01/04-RUCKUS/processed/pumpswap_swaps.csv"
+      ],
+      "already_in_github": true,
+      "trade_count": 2130,
+      "phase02_trade_count": 1093,
+      "time_range_utc": "2026-12-19T18:25:58Z -> 2026-12-19T21:54:47Z",
+      "phase02_time_range_utc": "2026-12-19T18:25:58+00:00 -> 2026-12-19T19:25:42+00:00",
+      "file_size_bytes": 2098898,
+      "phase02_file_size_bytes": 429038,
+      "completeness_status": "COMPLETE_EXTENDED_PHASE01_PLUS_PHASE02_H1",
+      "usable_for_sequential_trade_order_analysis": true,
+      "required_fields_coverage": "ALL_10_FIELDS_PRESENT"
+    },
+    {
+      "token": "SANTARALLY",
+      "mint": "HJBYhpWYxmSQHQjySRvZFDwpN98F9RQPn9tdBQmmpump",
+      "primary_file_path": "research/phase-01/03-SANTARALLY/processed/txs_all.csv",
+      "secondary_existing_github_paths": [
+        "research/phase-02/tokens/SANTARALLY/trades.csv"
+      ],
+      "already_in_github": true,
+      "trade_count": 8482,
+      "phase02_trade_count": 6283,
+      "time_range_utc": "2026-12-19T19:10:00Z -> 2026-12-19T21:17:41Z",
+      "phase02_time_range_utc": "2026-12-19T19:10:00+00:00 -> 2026-12-19T20:00:37+00:00",
+      "file_size_bytes": 4152404,
+      "phase02_file_size_bytes": 2421701,
+      "completeness_status": "COMPLETE_EXTENDED_PHASE01_PLUS_PHASE02_H1",
+      "usable_for_sequential_trade_order_analysis": true,
+      "required_fields_coverage": "ALL_10_FIELDS_PRESENT"
+    },
+    {
+      "token": "CATILITY",
+      "mint": "Ry9DXCANFh5kkdw2jTWg9fKngqYan1jLjQvqkAbpump",
+      "primary_file_path": "research/phase-01/05-CATILITY/processed/transactions.csv",
+      "secondary_existing_github_paths": [
+        "research/phase-02/tokens/CATILITY/trades.csv"
+      ],
+      "already_in_github": true,
+      "trade_count": 1573,
+      "phase02_trade_count": 1502,
+      "time_range_utc": "2026-12-19T19:25:37Z -> 2026-12-19T21:29:58Z",
+      "phase02_time_range_utc": "2026-12-19T19:25:37+00:00 -> 2026-12-19T20:12:18+00:00",
+      "file_size_bytes": 1729167,
+      "phase02_file_size_bytes": 579258,
+      "completeness_status": "COMPLETE_EXTENDED_2H04M_PHASE01_PLUS_PHASE02_H1",
+      "usable_for_sequential_trade_order_analysis": true,
+      "required_fields_coverage": "ALL_10_FIELDS_PRESENT"
+    },
+    {
+      "token": "Rae",
+      "mint": "3Nyqcq8BUQ4qLp4aHG1b7b7qtHpfHrnpsSG3jmgKpump",
+      "primary_file_path": "research/phase-02/tokens/Rae/trades.csv",
+      "already_in_github": true,
+      "trade_count": 3267,
+      "time_range_utc": "2026-12-19T19:45:45+00:00 -> 2026-12-19T20:43:19+00:00",
+      "file_size_bytes": 1278153,
+      "completeness_status": "COMPLETE_FIRST_HOUR_PHASE02",
+      "usable_for_sequential_trade_order_analysis": true,
+      "required_fields_coverage": "ALL_10_FIELDS_PRESENT"
+    },
+    {
+      "token": "AppuBot",
+      "mint": "BeqyLFDFbW9yxUig6NwHfdzaXux44wHMupuqgFZopump",
+      "primary_file_path": "research/phase-02/tokens/AppuBot/trades.csv",
+      "already_in_github": true,
+      "trade_count": 722,
+      "time_range_utc": "2026-12-19T19:27:34+00:00 -> 2026-12-19T20:27:33+00:00",
+      "file_size_bytes": 283148,
+      "completeness_status": "COMPLETE_FIRST_HOUR_PHASE02",
+      "usable_for_sequential_trade_order_analysis": true,
+      "required_fields_coverage": "ALL_10_FIELDS_PRESENT"
+    }
+  ]
+}
