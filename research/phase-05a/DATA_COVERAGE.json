@@ -1,0 +1,67 @@
+{
+  "phase": "PHASE_05A",
+  "generated_at_utc": "2026-12-21T22:55:28Z",
+  "generated_at_tehran": "2026-12-22T02:25:28+03:30",
+  "baseline_sha": "228bbe18cfbdee007d47ed4d3b9d0fe43005d7dd",
+  "fixed_statistical_universe": {
+    "total_tokens": 34407,
+    "unique_mints": 34407,
+    "unique_creators": 6445,
+    "creation_window_tehran": {
+      "start": "2026-12-21T00:00:00+03:30",
+      "end": "2026-12-21T17:49:00+03:30"
+    },
+    "creation_window_utc": {
+      "start": "2026-12-20T20:30:00Z",
+      "end": "2026-12-21T14:19:00Z"
+    },
+    "phase05_snapshot_utc": "2026-12-21T14:43:00Z to 2026-12-21T15:03:18Z",
+    "phase05a_live_audit_utc": "2026-12-21T22:44:00Z to 2026-12-21T22:52:00Z",
+    "phase05a_live_audit_tehran": "2026-12-22T02:14:00+03:30 to 2026-12-22T02:22:00+03:30",
+    "tokens_added_outside_universe": 0
+  },
+  "category_counts_section7": {
+    "تبلیغات رسمی تأییدشده": 0,
+    "تبلیغات نوار ترندینگ تأییدشده": 0,
+    "بوست تأییدشده": 0,
+    "اطلاعات تکمیلی پولی تأییدشده": 80,
+    "استفاده از چند سرویس": 12,
+    "بدون سفارش پولی ثبت‌شده در منبع دارای پوشش معتبر": 158,
+    "وضعیت تبلیغات نامشخص": 34157
+  },
+  "service_totals_non_mutually_exclusive": {
+    "confirmed_paid_mints_any_service": 92,
+    "confirmed_enhanced_token_info_mints": 92,
+    "confirmed_dexscreener_boost_mints": 12,
+    "confirmed_dexscreener_boost_orders": 14,
+    "confirmed_dexscreener_boost_total_units": 570,
+    "confirmed_token_ad_mints": 0,
+    "confirmed_trending_bar_ad_mints": 0,
+    "post_window_orders_total": 3,
+    "post_window_mints_count": 2,
+    "profile_listed_without_verified_order_excluded": 2
+  },
+  "endpoint_historical_coverage": {
+    "ads_latest_v1": {
+      "hard_cap_records": 30,
+      "pagination_supported": false,
+      "observed_span_utc": "2026-12-17T06:54:33Z to 2026-12-21T18:18:29Z (4.47 days)",
+      "envelops_entire_phase05_window": true,
+      "assessment": "VERIFIED_COMPLETE_FOR_APPROVED_GLOBAL_ADS_DURING_WINDOW (0 matches in 34,407 universe); NOT a general historical archive."
+    },
+    "orders_v1_solana_mint": {
+      "direct_checked_unique_mints_union": 252,
+      "checked_with_confirmed_paid_orders": 92,
+      "checked_verified_empty_orders": 160,
+      "checked_unverified_profile_listing": 2,
+      "unchecked_mints_status_unknown": 34155,
+      "coverage_strata": "100% of all 91 local snapshot info/boost mints + 100% of live feed matches + 100% of remaining 396 migrated tokens live-screened via /tokens/v1/solana/{30} + top 300 non-migrated live-screened + 160+ top unsignaled migrated & stratified control mints directly verified on /orders/v1 (0/160 had orders)."
+    }
+  },
+  "explicit_limitations": [
+    "Actual USD paid per order is NOT exposed by DEX Screener public API (actual_paid_cost_usd = UNKNOWN); only official Marketplace reference list prices are used as lower-bound benchmarks.",
+    "Actual creator fee revenue is UNAVAILABLE in Phase 05 local data and free public APIs; economic ROI uses clearly labeled hypothetical Pump.fun/PumpSwap creator fee sensitivity tiers (0.30% base and 0.95% peak).",
+    "Free APIs do not provide historical pre-order vs post-order OHLCV candles, and 91 of 92 first paid orders occurred before the Phase 05 snapshot; therefore causal attribution between paid services and token growth cannot be claimed.",
+    "34,155 low-activity mints were not individually queried on /orders/v1/solana/{mint} (per 500-call cap and no-per-token-spam rule) and are explicitly labeled 'وضعیت تبلیغات نامشخص' rather than assumed to have zero orders."
+  ]
+}

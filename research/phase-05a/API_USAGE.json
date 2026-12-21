@@ -1,0 +1,44 @@
+{
+  "phase": "PHASE_05A",
+  "generated_at_utc": "2026-12-21T22:55:28Z",
+  "generated_at_tehran": "2026-12-22T02:25:28+03:30",
+  "global_budget_cap": 500,
+  "total_new_api_requests": 293,
+  "budget_remaining": 207,
+  "total_cache_hits_saved": 139,
+  "paid_services_used": 0,
+  "total_financial_cost_usd": 0.0,
+  "by_agent": {
+    "AGENT_01_LocalBaseline": {
+      "budget": 0,
+      "new_requests": 0,
+      "cache_hits": 0
+    },
+    "AGENT_02_OfficialAds": {
+      "budget": 100,
+      "new_requests": 78,
+      "cache_hits": 80
+    },
+    "AGENT_03_BoostsOrders": {
+      "budget": 250,
+      "new_requests": 205,
+      "cache_hits": 49
+    },
+    "AGENT_04_PerfEconomics": {
+      "budget": 150,
+      "new_requests": 10,
+      "cache_hits": 10
+    }
+  },
+  "new_requests_by_endpoint_group": {
+    "/ads/latest/v1": 2,
+    "/token-boosts/*": 2,
+    "/token-profiles/latest/v1": 1,
+    "/orders/v1/solana/{mint}": 253,
+    "/tokens/v1/solana/{batch}": 35
+  },
+  "http_status_counts": {
+    "200": 293
+  },
+  "shared_cache_log_source": "/workspace/phase05a/cache/api_usage_log.jsonl"
+}
