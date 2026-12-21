@@ -1,0 +1,6 @@
+# Phase 04 — bounded side study: short-term trading
+User directed this to remain a side study, then return to creator operational mechanisms.
+Source a87d72569d6d7f64cdfb7ec0f9fba2e8bbf2bc68, all 26273 SixM rows. Equal-quantity adjacent pairs. Prior 10s price proxy = last/first observed execution price of other wallets in earlier slots; not reserve midprice. Signed SOL flow = buys minus sells. No same-slot lookahead.
+nnnBBfA: 63 entries, 29 after rising price,34 falling; positive flow32 negative31. Median prior trades147. Duration bins 0-2,3-10,11-30,31-60,>60 seconds: counts19,20,20,2,2; wins16,9,8,0,1; median gross returns percent 3.3191,-0.2965,-1.8459,-2.3805,2.4716.
+kEFiAX3:67 entries,25 rising,42 falling; positive flow28 negative39. Median prior trades27. Same bins counts4,13,22,12,16; wins3,7,16,5,8; median gross returns percent .8028,.7514,3.9210,-.2618,.8533.
+Observed duration is outcome-dependent, not a causal exit rule. Entry distributions lack non-entry controls, execution prices reflect trade size/impact, and exact triggers cannot be inferred. Cross-token recurrence documented in checkpoint05, not cross-token trigger validation. No strategy superiority proven. Side study preliminary findings saved; return to main creator/volume/external demand research rather than expand scope without user authorization. No new extraction or Grok/Cursor tasks.
