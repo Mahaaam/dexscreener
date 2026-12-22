@@ -1,0 +1,53 @@
+{
+  "phase": "05B",
+  "generated_at_utc": "2026-12-22T00:12:00Z",
+  "generated_at_tehran": "2026-12-22 03:42:00 IRST (UTC+3:30)",
+  "request_cap": 500,
+  "total_new_requests": 151,
+  "cap_utilization_pct": 30.2,
+  "total_cache_hits": 2,
+  "total_logged_operations_including_cache_hits": 153,
+  "financial_cost_usd": 0.0,
+  "paid_services_used": 0,
+  "breakdown": {
+    "shared_http_cache": {
+      "total_new_http_requests": 138,
+      "total_cache_hits": 2,
+      "total_log_lines": 140,
+      "by_agent": {
+        "AGENT_01": {
+          "new_http_requests": 30,
+          "cache_hits": 2,
+          "total_logged_http": 32
+        },
+        "AGENT_02": {
+          "new_http_requests": 29,
+          "cache_hits": 0,
+          "total_logged_http": 29
+        },
+        "AGENT_03": {
+          "new_http_requests": 47,
+          "cache_hits": 0,
+          "total_logged_http": 47
+        },
+        "AGENT_04": {
+          "new_http_requests": 32,
+          "cache_hits": 0,
+          "total_logged_http": 32
+        }
+      },
+      "log_file": "/workspace/phase05b/cache/api_usage_log.jsonl"
+    },
+    "free_grok_bot_public_x_mcp": {
+      "total_calls": 13,
+      "by_actor": {
+        "MASTER": 4,
+        "AGENT_01": 2,
+        "AGENT_02": 2,
+        "AGENT_03": 3,
+        "AGENT_04": 2
+      },
+      "note": "Zero x.com HTML scraping; all X user profiles and linked status posts resolved via built-in free public X MCP read endpoints."
+    }
+  }
+}

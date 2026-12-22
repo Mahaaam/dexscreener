@@ -1,0 +1,80 @@
+{
+  "phase": "05B",
+  "generated_at_utc": "2026-12-22T00:12:00Z",
+  "generated_at_tehran": "2026-12-22 03:42:00 IRST (UTC+3:30)",
+  "universe": {
+    "target_tokens": 92,
+    "analyzed_tokens": 92,
+    "exact_mint_match_with_phase05a": true,
+    "agent_split": {
+      "AGENT_01": 27,
+      "AGENT_02": 27,
+      "AGENT_03": 26,
+      "AGENT_04": 12
+    },
+    "service_tier_split": {
+      "PROFILE_ONLY": 80,
+      "PROFILE_AND_BOOST": 12
+    }
+  },
+  "section7_group_counts": {
+    "D": 45,
+    "A": 2,
+    "B": 28,
+    "F": 14,
+    "UNKNOWN": 2,
+    "E": 1
+  },
+  "historical_vs_current_profile_coverage": {
+    "counts": {
+      "OBSERVED_IN_P05_SNAPSHOT": 89,
+      "CURRENT_ONLY": 1,
+      "UNKNOWN": 2
+    },
+    "present_at_p05_snapshot_yes": 89,
+    "present_at_p05_snapshot_no": 3,
+    "strict_purchase_time_archive_available": false,
+    "explanation": "DEX Screener free API exposes no historical revision log at the exact timestamp of Enhanced Token Info purchase. 89/92 profiles were already observed in the Phase 05 snapshot (OBSERVED_IN_P05_SNAPSHOT), 1/92 (EMBERVANE) was purchased/observed only after the snapshot (CURRENT_ONLY), and 2/92 (clog, PRETRAIN) have approved tokenProfile orders on /orders/v1 while /tokens/v1 still returns empty info (UNKNOWN)."
+  },
+  "website_coverage": {
+    "tokens_with_raw_website_field": 66,
+    "tokens_with_real_website_non_x_non_pumpfun": 60,
+    "tokens_with_active_dedicated_website": 39,
+    "total_website_analysis_rows": 68,
+    "non_x_non_pumpfun_website_rows": 62,
+    "rdap_domain_created_date_resolved_rows": 47,
+    "rdap_domain_created_date_unknown_rows": 21
+  },
+  "social_media_coverage": {
+    "total_social_rows": 97,
+    "rows_by_platform": {
+      "x": 89,
+      "instagram": 4,
+      "telegram": 2,
+      "x_community": 1,
+      "x_status_in_website": 1
+    },
+    "tokens_with_x": 88,
+    "tokens_with_telegram": 2,
+    "tokens_with_discord": 0,
+    "tokens_with_github": 0,
+    "tokens_with_instagram_other": 4,
+    "tokens_with_pre_launch_social_evidence": 73,
+    "x_api_lookup_coverage": "100% of X handles and linked status posts resolved via free Grok Bot public X MCP without x.com HTML scraping."
+  },
+  "boosted_12_coverage": {
+    "tokens_analyzed": 12,
+    "total_boost_orders": 14,
+    "total_boost_units": 570,
+    "pre_post_boost_history_unavailable_free_api": 11,
+    "pre_post_boost_history_partial_aggregate_post_window": 1,
+    "fresh_orders_check_new_token_ad_or_trending_bar_found": 0
+  },
+  "explicit_limitations": [
+    "No historical archive of profile metadata at exact purchase timestamp; OBSERVED_IN_P05_SNAPSHOT is the earliest verified observation.",
+    "DEX Screener /tokens/v1 feed does not expose a free-text project description field (0/92 has_description).",
+    "No historical OHLCV or pre/post-boost minute candles on free DEX Screener API (11/12 boosted tokens UNAVAILABLE_FREE_API; ORBITAS has partial aggregate post-window only).",
+    "Actual paid USD cost is UNKNOWN (only DEX Screener public reference minimum pricing is observable).",
+    "Observational cross-sectional design: associations between profile completeness, websites, boosts, and trading performance are non-causal and subject to survivorship/selection bias."
+  ]
+}
