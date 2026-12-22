@@ -1,0 +1,82 @@
+{
+  "phase": "06",
+  "generated_at_utc": "2026-12-22T00:47:37Z",
+  "generated_at_irst": "2026-12-22 04:15 IRST (UTC+3:30)",
+  "request_cap": 150,
+  "total_new_uncached_requests": 17,
+  "total_cache_hits": 12,
+  "total_logged_entries": 29,
+  "cap_utilization_pct": 11.33,
+  "total_cost_usd": 0.0,
+  "paid_services_used": 0,
+  "onchain_transactions_executed": 0,
+  "census_34407_re_fetched": false,
+  "by_agent": {
+    "P06-04-EconModel": {
+      "new_uncached_requests": 8,
+      "cache_hits": 0,
+      "total_logged_calls": 8,
+      "cost_usd": 0.0,
+      "sources": [
+        "https://pump.fun/docs/fees",
+        "https://api.github.com/repos/pump-fun/pump-public-docs/contents/docs",
+        "https://marketplace.dexscreener.com/product/token-info",
+        "https://marketplace.dexscreener.com/product/token-boosts",
+        "https://raw.githubusercontent.com/pump-fun/pump-public-docs/main/docs/FEE_PROGRAM_README.md",
+        "https://raw.githubusercontent.com/pump-fun/pump-public-docs/main/docs/PUMP_CREATOR_FEE_README.md",
+        "https://raw.githubusercontent.com/pump-fun/pump-public-docs/main/docs/PUMP_SWAP_CREATOR_FEE_README.md",
+        "https://api.coingecko.com/api/v3/simple/price?ids=solana&vs_currencies=usd"
+      ]
+    },
+    "P06-01-LaunchCost": {
+      "new_uncached_requests": 5,
+      "cache_hits": 6,
+      "total_logged_calls": 11,
+      "cost_usd": 0.0,
+      "sources": [
+        "https://pump.fun/docs/fees",
+        "https://api.github.com/repos/pump-fun/pump-public-docs/contents/docs",
+        "https://raw.githubusercontent.com/pump-fun/pump-public-docs/main/README.md",
+        "https://solana.com/developers/docs/core/fees",
+        "https://raw.githubusercontent.com/pump-fun/pump-public-docs/main/docs/PUMP_PROGRAM_README.md",
+        "https://raw.githubusercontent.com/pump-fun/pump-public-docs/main/docs/FEE_PROGRAM_README.md",
+        "https://raw.githubusercontent.com/pump-fun/pump-public-docs/main/docs/PUMP_CREATOR_FEE_README.md",
+        "https://raw.githubusercontent.com/pump-fun/pump-public-docs/main/docs/FAQ.md",
+        "https://raw.githubusercontent.com/pump-fun/pump-public-docs/main/docs/PUMP_SWAP_README.md"
+      ]
+    },
+    "P06-02-CreatorFees": {
+      "new_uncached_requests": 4,
+      "cache_hits": 6,
+      "total_logged_calls": 10,
+      "cost_usd": 0.0,
+      "sources": [
+        "https://pump.fun/docs/fees",
+        "https://raw.githubusercontent.com/pump-fun/pump-public-docs/main/docs/PUMP_CREATOR_FEE_README.md",
+        "https://raw.githubusercontent.com/pump-fun/pump-public-docs/main/docs/PUMP_PUBLIC_DOCS.md",
+        "https://raw.githubusercontent.com/pump-fun/pump-public-docs/main/docs/PUMP_SWAP_README.md",
+        "https://api.github.com/repos/pump-fun/pump-public-docs/contents/docs",
+        "https://raw.githubusercontent.com/pump-fun/pump-public-docs/main/docs/FEE_PROGRAM_README.md",
+        "https://raw.githubusercontent.com/pump-fun/pump-public-docs/main/docs/PUMP_SWAP_CREATOR_FEE_README.md",
+        "https://raw.githubusercontent.com/pump-fun/pump-public-docs/main/docs/PUMP_CASHBACK_README.md",
+        "https://raw.githubusercontent.com/pump-fun/pump-public-docs/main/docs/HOLDER_REWARDS_README.md",
+        "https://raw.githubusercontent.com/pump-fun/pump-public-docs/main/docs/BLOCK0_TAX.md"
+      ]
+    },
+    "P06-03-MarketDemand": {
+      "new_uncached_requests": 0,
+      "cache_hits": 0,
+      "total_logged_calls": 0,
+      "cost_usd": 0.0,
+      "sources": []
+    },
+    "Master-Synthesis": {
+      "new_uncached_requests": 0,
+      "cache_hits": 0,
+      "total_logged_calls": 0,
+      "cost_usd": 0.0,
+      "sources": []
+    }
+  },
+  "compliance_note": "All 17 new requests were free public documentation/price fetches (pump.fun/docs/fees, GitHub pump-public-docs, CoinGecko SOL/USD). 12 additional requests were served from the shared cache. Total cost = $0.00."
+}

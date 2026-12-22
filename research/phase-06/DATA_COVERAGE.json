@@ -1,0 +1,76 @@
+{
+  "phase": "06",
+  "title": "Token Launch Economics & First Two Hours Revenue",
+  "baseline_repository": "Mahaaam/dexscreener",
+  "baseline_sha": "53c669397bdf35bdce1df0850393ceda055ae52d",
+  "generated_at_utc": "2026-12-22T00:47:37Z",
+  "generated_at_irst": "2026-12-22 04:15 IRST (UTC+3:30)",
+  "sol_usd_reference_reconciliation": {
+    "live_modeling_reference_usd": 58.02,
+    "live_source": "CoinGecko public simple/price API (2026-12-22, used by Agent 04 & Master interactive model)",
+    "historical_audit_reference_usd": 59.85,
+    "historical_source": "Phase 01-03 on-chain forensic audit reference (used by Agent 01 & Agent 02)",
+    "reconciliation_policy": "Both rates are stated explicitly across master CSVs and the Excel model exposes SOL/USD as an editable input cell."
+  },
+  "datasets_and_sample_sizes": {
+    "phase_05_market_census": {
+      "n_tokens": 34407,
+      "valid_volume_tokens": 34405,
+      "migrated_tokens": 455,
+      "unique_creators": 6445,
+      "window": "24h & 1h snapshot (NOT true 2h launch-aligned volume)"
+    },
+    "phase_05a_paid_advertising": {
+      "n_paid_total": 92,
+      "n_profile_only": 80,
+      "n_profile_plus_boost": 12,
+      "n_verified_no_order_control": 160,
+      "selection_bias_warning": "Paid cohorts are strictly separated and never generalized to N=34,407."
+    },
+    "phase_05b_paid_profiles": {
+      "n_tokens": 92,
+      "verified_real_websites": 60,
+      "active_dedicated_websites": 39,
+      "observable_product_group_F": 14
+    },
+    "phase_01_to_03_forensic_tokens": {
+      "n_tokens": 10,
+      "tokens": [
+        "SixM",
+        "Rattle Client",
+        "RatX",
+        "BarkLM",
+        "CHIPS",
+        "RUCKUS",
+        "SANTARALLY",
+        "CATILITY",
+        "Rae",
+        "AppuBot"
+      ]
+    },
+    "phase_04_full_swap_logs": {
+      "sixm_swaps": 26273,
+      "chips_swaps": 5721
+    },
+    "official_fee_documentation": {
+      "source": "https://pump.fun/docs/fees (updated 2026-12-07) & pump-fun/pump-public-docs",
+      "pumpswap_sol_tiers": 25,
+      "pumpswap_usdc_tiers": 31
+    }
+  },
+  "reconciled_anomalies_and_epistemic_boundaries": {
+    "catility_creator_fee_reconciliation": "Phase 03 Master listed 0.0000 SOL; Agent 02 verified 2.725100 SOL ($163.32) actual on-chain claim at t+18.0m (sig mvfxmi9g..).",
+    "rae_creator_fee_reconciliation": "Phase 03 Master listed 4.5026 SOL; Agent 02 reclassified actual claimed/unclaimed as UNKNOWN because 4.502627 SOL was an H1 volume-implied estimate with CreateV2 creator fee redirected to AEJUsG..",
+    "sixm_epistemic_boundary": "Direct creator buy 0.282220 SOL (1% supply, locked) and 22-wallet same-slot 483511849 sweep convergence (242.767534 SOL to AmhNVheF->DpqgzCvd; 40.515848 SOL combined buy) are ESTABLISHED; pre-launch root funding of the 21 buyers (UNKNOWN) and single-person vs multi-party syndicate identity remain UNPROVEN."
+  },
+  "missing_data_inventory": [
+    "True launch-aligned 0-120m (first two hours) volume distribution across a large unbiased sample (N=34,407 only has 24h & 1h snapshot volumes, not launch-aligned 2h volumes).",
+    "Exact Hour-2 (60-120m) volume and trade counts for 7 of 10 Phase 03 tokens (only SixM, CHIPS, and Rattle Client have exact H2; others only have 1h-3h aggregates -> marked UNKNOWN).",
+    "Exact unclaimed creator-fee vault balances at t=15m/30m/60m/120m for 8 of 10 tokens and lifetime unclaimed balances for 8 of 10 tokens (only SixM 1.743289 SOL and RUCKUS 0.005919 SOL are verified on-chain).",
+    "Exact on-chain claim timestamps for RUCKUS within 0-120m (lifetime 2.213674 SOL verified, window split UNKNOWN) and actual claimed/unclaimed status for Rae (CreateV2 redirect to AEJUsG..).",
+    "Pre-launch root funding provenance of the 21 SixM slot-0/early buyers prior to their same-slot sweep convergence.",
+    "Actual USD prices paid (vs reference list tariffs $299 / $99-$3,999) and before/after boost volume time-series for 11 of 12 boosted tokens (UNAVAILABLE_FREE_API).",
+    "Controlled causal A/B experiment separating whether paid DEX Screener services cause higher volume or merely reflect post-hoc selection of tokens that already gained traction.",
+    "Off-chain costs (KOL/caller payments, art/branding, website hosting, custom bundler/sniper bot subscriptions) and realized creator P&L across the 6,445 creators beyond fee-only estimates."
+  ]
+}
